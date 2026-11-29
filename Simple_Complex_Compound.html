@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f1218;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Simple, Complex &amp; Compound | iOS Master Rules</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME (100% SELF-CONTAINED, ZERO EXTERNAL CDN)
+           ===================================================================== */
+        :root {
+            --bg-main: #0f1218;
+            --bg-card: #171c26;
+            --bg-card-revealed: #1c2230;
+            --bg-formula: #11151e;
+            --border-card: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-primary: #eef2f6;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Semantic Grammar Colors */
+            --c-simple: #34d399;
+            --bg-simple: rgba(52, 211, 153, 0.12);
+            --bd-simple: rgba(52, 211, 153, 0.28);
+
+            --c-complex: #60a5fa;
+            --bg-complex: rgba(96, 165, 250, 0.12);
+            --bd-complex: rgba(96, 165, 250, 0.28);
+
+            --c-compound: #fb7185;
+            --bg-compound: rgba(251, 113, 133, 0.12);
+            --bd-compound: rgba(251, 113, 133, 0.28);
+
+            --c-purple: #c084fc;
+            --bg-purple: rgba(192, 132, 252, 0.16);
+            --bd-purple: rgba(192, 132, 252, 0.34);
+
+            --c-cyan: #38bdf8;
+            --c-amber: #fbbf24;
+            --bg-amber: rgba(251, 191, 36, 0.10);
+            --bd-amber: rgba(251, 191, 36, 0.30);
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: #0f1218;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* =====================================================================
+           2. APP LAYOUT & BUTTERY SMOOTH NATIVE SCROLL CONTAINER
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .list-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 14px 120px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .list-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Top Compact Title Row on Rules Hub */
+        .hub-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 2px 4px 14px 4px;
+        }
+        .hub-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .hub-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .legend-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .lc-s { background: var(--bg-simple); color: var(--c-simple); border: 1px solid var(--bd-simple); }
+        .lc-cx { background: var(--bg-complex); color: var(--c-complex); border: 1px solid var(--bd-complex); }
+        .lc-cp { background: var(--bg-compound); color: var(--c-compound); border: 1px solid var(--bd-compound); }
+
+        /* =====================================================================
+           3. COMPACT RULE CARDS (MAIN TAB 1: ভিজ্যুয়াল রুলস)
+           ===================================================================== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            contain: layout style;
+            transition: transform 0.18s var(--spring), border-color 0.18s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.985);
+        }
+        .rule-card.clickable:hover {
+            border-color: rgba(96, 165, 250, 0.34);
+        }
+
+        .rule-head {
+            padding: 13px 14px 8px 14px;
+        }
+        .rule-head-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .rule-grad-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.01em;
+        }
+        .grad-1 { background: linear-gradient(135deg, #2563eb, #0891b2); }
+        .grad-2 { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+        .grad-3 { background: linear-gradient(135deg, #059669, #0d9488); }
+        .grad-4 { background: linear-gradient(135deg, #e11d48, #ea580c); }
+        .grad-5 { background: linear-gradient(135deg, #d97706, #dc2626); }
+        .grad-6 { background: linear-gradient(135deg, #0284c7, #4f46e5); }
+        .grad-7 { background: linear-gradient(135deg, #9333ea, #db2777); }
+
+        .new-pill {
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            border: 1px solid var(--bd-amber);
+        }
+
+        .rule-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .rule-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        /* Compact Dark Slate Formula Box */
+        .formula-box {
+            margin: 4px 12px 12px 12px;
+            padding: 10px 12px;
+            background: var(--bg-formula);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .f-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+        }
+        .f-tag {
+            flex-shrink: 0;
+            min-width: 82px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .f-tag-s { background: var(--bg-simple); color: var(--c-simple); border: 1px solid var(--bd-simple); }
+        .f-tag-cx { background: var(--bg-complex); color: var(--c-complex); border: 1px solid var(--bd-complex); }
+        .f-tag-cp { background: var(--bg-compound); color: var(--c-compound); border: 1px solid var(--bd-compound); }
+
+        .f-text {
+            flex: 1;
+            color: #dde5f0;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .f-text .hl-s { color: var(--c-simple); font-weight: 700; }
+        .f-text .hl-cx { color: var(--c-complex); font-weight: 700; }
+        .f-text .hl-cp { color: var(--c-compound); font-weight: 700; }
+
+        /* Slim Bottom Footer Row on Main Rules List */
+        .rule-footer {
+            padding: 9px 14px;
+            background: rgba(255, 255, 255, 0.025);
+            border-top: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .q-count-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--c-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .rule-open-link {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        .rule-card.clickable:hover .rule-open-link {
+            color: var(--c-complex);
+        }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW: STICKY GLASS NAV & COLLAPSIBLE HANDWRITTEN NOTES
+           ===================================================================== */
+        .sticky-nav {
+            position: sticky;
+            top: 4px;
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            pointer-events: none;
+        }
+        .glass-pill {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(24, 30, 42, 0.72);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            color: var(--c-complex);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s var(--spring), background 0.2s ease;
+        }
+        .glass-pill:active { transform: scale(0.93); }
+        .glass-pill.reveal-toggle { color: var(--c-amber); }
+        .glass-pill.reveal-toggle.active {
+            background: rgba(251, 113, 133, 0.85);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Collapsible Details Toggle Button (Starts Collapsed) */
+        .details-toggle-btn {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: rgba(251, 191, 36, 0.09);
+            border: 1px dashed rgba(251, 191, 36, 0.42);
+            color: #fde047;
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.18s var(--spring);
+        }
+        .details-toggle-btn:active { transform: scale(0.985); }
+        .details-toggle-btn.open {
+            background: rgba(251, 191, 36, 0.14);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .details-chevron {
+            transition: transform 0.25s var(--spring);
+            font-size: 0.9rem;
+        }
+        .details-toggle-btn.open .details-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Warm Yellow Handwritten-Style Collapsible Note Box */
+        .handwritten-note-box {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 15px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(254, 240, 138, 0.09), rgba(251, 191, 36, 0.04));
+            border: 1px dashed rgba(251, 191, 36, 0.38);
+            border-left: 4px solid #facc15;
+            color: #fef3c7;
+            font-size: 0.84rem;
+            line-height: 1.62;
+            animation: slideDown 0.24s var(--spring);
+        }
+        .handwritten-note-box.open {
+            display: block;
+        }
+        .handwritten-note-box p {
+            margin-bottom: 8px;
+        }
+        .handwritten-note-box p:last-child {
+            margin-bottom: 0;
+        }
+        .handwritten-note-box strong {
+            color: #fde047;
+        }
+        .hw-ex-line {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(15, 18, 24, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.20);
+            font-size: 0.81rem;
+            color: #e2e8f0;
+        }
+
+        .section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 4px 4px 10px 4px;
+        }
+        .section-bar-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-bar-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           5. FILTER BAR (ALL QUESTIONS TAB)
+           ===================================================================== */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-card);
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .filter-pill:active { transform: scale(0.94); }
+        .filter-pill.active-all { background: var(--c-cyan); color: #0f1218; border-color: var(--c-cyan); }
+        .filter-pill.active-Simple { background: var(--c-simple); color: #0f1218; border-color: var(--c-simple); }
+        .filter-pill.active-Complex { background: var(--c-complex); color: #0f1218; border-color: var(--c-complex); }
+        .filter-pill.active-Compound { background: var(--c-compound); color: #0f1218; border-color: var(--c-compound); }
+
+        .mini-reveal-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--bg-card-revealed);
+            color: var(--c-amber);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+        }
+        .mini-reveal-btn.active {
+            background: var(--c-compound);
+            color: #ffffff;
+            border-color: var(--c-compound);
+        }
+
+        /* =====================================================================
+           6. EXAM-STYLE INTERACTIVE QUESTION CARDS (ZERO SPOILERS BEFORE TAP)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 15px 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            contain: layout style;
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active { transform: scale(0.986); }
+        .q-card.revealed {
+            background: var(--bg-card-revealed);
+            border-color: rgba(96, 165, 250, 0.35);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-text-wrap {
+            flex: 1;
+            font-size: 1.01rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-num {
+            color: var(--c-cyan);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-bracket {
+            font-weight: 800;
+            margin-left: 5px;
+            white-space: nowrap;
+        }
+        .qb-Simple { color: var(--c-simple); }
+        .qb-Complex { color: var(--c-complex); }
+        .qb-Compound { color: var(--c-compound); }
+
+        /* Hidden BEFORE tap -> Appears INLINE right next to (Target) AFTER tap */
+        .rule-shortcut-pill {
+            display: none;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: var(--c-purple);
+            border: 1px solid var(--bd-purple);
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.16s var(--spring);
+        }
+        .rule-shortcut-pill:active { transform: scale(0.92); }
+        .q-card.revealed .rule-shortcut-pill {
+            display: inline-flex;
+        }
+
+        /* Favorite Star Button */
+        .fav-btn {
+            position: relative;
+            z-index: 20;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s var(--spring), color 0.2s ease, background 0.2s ease;
+        }
+        .fav-btn:active { transform: scale(0.84); }
+        .fav-btn.is-fav {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-hint {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .q-card.revealed .tap-hint { display: none; }
+
+        /* Revealed Answer & Meaning Area */
+        .reveal-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid var(--border-card);
+        }
+        .q-card.revealed .reveal-box {
+            display: block;
+            animation: slideDown 0.22s var(--spring);
+        }
+
+        .ans-card {
+            padding: 10px 13px;
+            border-radius: 13px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .ans-Simple { background: var(--bg-simple); border: 1px solid var(--bd-simple); color: #d1fae5; }
+        .ans-Simple b { color: var(--c-simple); }
+        .ans-Complex { background: var(--bg-complex); border: 1px solid var(--bd-complex); color: #dbeafe; }
+        .ans-Complex b { color: var(--c-complex); }
+        .ans-Compound { background: var(--bg-compound); border: 1px solid var(--bd-compound); color: #ffe4e6; }
+        .ans-Compound b { color: var(--c-compound); }
+
+        .ans-label {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+            margin-bottom: 3px;
+        }
+
+        .meaning-bar {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .bn-text {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--c-simple);
+        }
+        .bekkha-btn {
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--bg-complex);
+            color: var(--c-complex);
+            border: 1px solid var(--bd-complex);
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .bekkha-btn:active { transform: scale(0.92); }
+        .q-card.show-ex .bekkha-btn {
+            background: var(--c-complex);
+            color: #0f1218;
+        }
+
+        .bekkha-panel {
+            display: none;
+            margin-top: 10px;
+            padding: 11px 13px;
+            background: var(--bg-formula);
+            border-radius: 12px;
+            border-left: 3.5px solid var(--c-purple);
+            font-size: 0.86rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .bekkha-panel strong { color: var(--c-amber); }
+        .q-card.show-ex .bekkha-panel {
+            display: block;
+            animation: slideDown 0.22s var(--spring);
+        }
+
+        .random-btn {
+            margin-top: 13px;
+            width: 100%;
+            padding: 11px;
+            border-radius: 14px;
+            border: 1px solid var(--bd-purple);
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(96, 165, 250, 0.22));
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .random-btn:active { transform: scale(0.97); }
+
+        .empty-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* =====================================================================
+           7. FIXED iOS 18 LIQUID GLASS CHROME (DOCK, SPOTLIGHT, ROCKET, MODAL)
+           ===================================================================== */
+        .spotlight-sheet {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-160%);
+            width: calc(100% - 28px);
+            max-width: 680px;
+            background: rgba(23, 28, 38, 0.82);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+            transition: transform 0.34s var(--spring);
+        }
+        .spotlight-sheet.open {
+            transform: translateX(-50%) translateY(0);
+        }
+        .spotlight-sheet input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-family: inherit;
+        }
+        .spotlight-sheet input::placeholder { color: var(--text-muted); }
+        .spotlight-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.13);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ios-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 470px;
+            height: 68px;
+            background: linear-gradient(180deg, rgba(35, 42, 56, 0.65) 0%, rgba(18, 22, 32, 0.80) 100%);
+            backdrop-filter: blur(28px) saturate(200%);
+            -webkit-backdrop-filter: blur(28px) saturate(200%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 6px;
+            z-index: 900;
+        }
+        .dock-item {
+            background: transparent;
+            border: none;
+            color: rgba(226, 232, 240, 0.56);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 7px 10px;
+            border-radius: 26px;
+            cursor: pointer;
+            transition: all 0.24s var(--spring);
+        }
+        .dock-item svg { width: 21px; height: 21px; }
+        .dock-item span { font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+        .dock-item:active { transform: scale(0.88); }
+        .dock-item.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .dock-item.active svg { color: var(--c-complex); }
+
+        /* Assistive Rocket Button (pointer-events: none on wrapper so stars are never blocked) */
+        .rocket-wrap {
+            position: fixed;
+            bottom: 94px;
+            right: 16px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 9px;
+            z-index: 850;
+            pointer-events: none;
+        }
+        .rocket-trigger {
+            pointer-events: auto;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(30, 37, 50, 0.78);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.28s var(--spring), background 0.22s ease;
+        }
+        .rocket-wrap.open .rocket-trigger {
+            background: var(--c-complex);
+            color: #0f1218;
+            transform: rotate(45deg);
+        }
+        .rocket-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 26px;
+            background: rgba(24, 30, 42, 0.85);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.65) translateY(16px);
+            transform-origin: bottom center;
+            pointer-events: none;
+            transition: all 0.24s var(--spring);
+        }
+        .rocket-wrap.open .rocket-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+        .rocket-btn {
+            pointer-events: auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.10);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .rocket-btn:active { transform: scale(0.9); }
+
+        /* Jump-to-Number Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .modal-card {
+            width: 290px;
+            background: #1c2230;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 22px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+            transform: scale(0.88);
+            transition: transform 0.24s var(--spring);
+        }
+        .modal-overlay.open .modal-card { transform: scale(1); }
+        .modal-body { padding: 20px 18px 16px 18px; }
+        .modal-title { font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+        .modal-sub { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 12px; }
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-size: 0.96rem;
+            text-align: center;
+            outline: none;
+        }
+        .modal-actions { display: flex; border-top: 1px solid var(--border-card); }
+        .modal-actions button {
+            flex: 1;
+            padding: 13px;
+            background: transparent;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .m-cancel { color: var(--c-compound); border-right: 1px solid var(--border-card) !important; }
+        .m-go { color: var(--c-complex); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f1218;">
+    <div class="app-shell">
+
+        <!-- Spotlight Search Sheet -->
+        <div class="spotlight-sheet" id="spotlightSheet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="রুল (ISA-1, BAD, N.W.T) বা বাক্য খুঁজুন...">
+            <button type="button" class="spotlight-close" id="searchCloseBtn" aria-label="Close Search">✕</button>
+        </div>
+
+        <!-- Main Scrollable Area -->
+        <main class="list-container" id="appContent"></main>
+
+        <!-- Floating Assistive Rocket Button -->
+        <div class="rocket-wrap" id="rocketWrap">
+            <button type="button" class="rocket-trigger" id="rocketTrigger" aria-label="Quick Navigation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                </svg>
+            </button>
+            <div class="rocket-menu">
+                <button type="button" class="rocket-btn" id="rocketTopBtn" title="একদম উপরে">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                </button>
+                <button type="button" class="rocket-btn" id="rocketJumpBtn" title="নির্দিষ্ট নাম্বারে যান">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                </button>
+                <button type="button" class="rocket-btn" id="rocketBottomBtn" title="একদম নিচে">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom iOS 18 Liquid Glass Dock -->
+        <nav class="ios-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-item active" id="dockRules" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>ভিজ্যুয়াল রুলস</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockAll" data-tab="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>সব প্রশ্ন</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockFav" data-tab="fav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span id="dockFavLabel">প্রিয়</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockRandom" data-tab="random">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>র‍্যান্ডম</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockSearch" data-tab="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span>সার্চ</span>
+            </button>
+        </nav>
+
+        <!-- Jump-to-Number Modal -->
+        <div class="modal-overlay" id="jumpModal">
+            <div class="modal-card">
+                <div class="modal-body">
+                    <div class="modal-title">নির্দিষ্ট নাম্বারে যান</div>
+                    <div class="modal-sub" id="jumpModalSub">১ থেকে ২৮ এর মধ্যে নাম্বার লিখুন</div>
+                    <input type="number" class="modal-input" id="jumpNumberInput" min="1" placeholder="যেমন: 12">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="m-cancel" id="jumpCancelBtn">বাতিল</button>
+                    <button type="button" class="m-go" id="jumpConfirmBtn">যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE STORAGE HELPER (NEVER CRASHES IN SANDBOXED IFRAMES)
+            // =================================================================
+            var memStore = {};
+            function safeGet(key) {
+                try { return window.localStorage.getItem(key); }
+                catch (e) { return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null; }
+            }
+            function safeSet(key, val) {
+                memStore[key] = val;
+                try { window.localStorage.setItem(key, val); } catch (e) {}
+            }
+
+            // Bengali digit converter for neat badges
+            function toBnNum(n) {
+                var bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(n).replace(/\d/g, function (d) { return bn[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. MASTER RULES DATA (14 COMPACT RULES + COLLAPSIBLE DETAILS)
+            // =================================================================
+            var masterRules = [
+                {
+                    ruleId: "R1",
+                    numLabel: "Rule 01",
+                    shortName: "ISA-1",
+                    grad: "grad-1",
+                    isNew: false,
+                    title: "I.S.A - 1 (দুই পাশের Subject একই হলে)",
+                    subtitle: "একই কর্তা যুক্ত দুটি কাজ বা কারণ বোঝালে",
+                    keywords: ["isa-1", "being", "having", "v+ing", "since", "as", "when", "and", "because of"],
+                    formulas: [
+                        { type: "s", label: "Simple [I]", text: "<span class='hl-s'>Being / Having / Verb + ing</span> + বাকি অংশ" },
+                        { type: "cx", label: "Complex [S]", text: "<span class='hl-cx'>Since / As / When</span> + Subject + Verb + বাকি অংশ" },
+                        { type: "cp", label: "Compound [A]", text: "প্রথম Clause + <span class='hl-cp'>and</span> + দ্বিতীয় Clause" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> বাক্যের দুই পাশের Subject একই রকম হলে এই নিয়মটি ব্যবহৃত হবে।</p>" +
+                        "<p><strong>Simple করার Verb পরিবর্তন:</strong> am/is/are/was/were ➔ <strong>being</strong> | have/has/had ➔ <strong>having</strong> | মূল Verb ➔ <strong>Verb + ing</strong>।</p>" +
+                        "<p><strong>N.B. (বিশেষ দ্রষ্টব্য):</strong> Compound Sentence-এর দুই পাশের Subject একই হলে শেষের Subject-কে <em>common</em> রাখা যায় (দ্বিতীয়বার না লিখলেও চলে)। তবে Complex Sentence-এ দুই পাশেই আলাদা করে Subject লিখতে হয়।</p>" +
+                        "<p><strong>Exam Tip:</strong> কারণ বোঝালে Simple বাক্যে Being-এর বদলে অনেক সময় <strong>Because of + Possessive + being / Noun</strong> আসে (যেমন: <em>Because of his illness</em> ↔ <em>As he was ill</em>)।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> Seeing the police, the thief ran away.<br>• <strong>Complex:</strong> Since / As / When the thief saw the police, he ran away.<br>• <strong>Compound:</strong> The thief saw the police and ran away.</div>"
+                },
+                {
+                    ruleId: "R2",
+                    numLabel: "Rule 02",
+                    shortName: "SISA-2",
+                    grad: "grad-2",
+                    isNew: false,
+                    title: "S.I.S.A - 2 (দুই পাশের Subject ভিন্ন হলে)",
+                    subtitle: "দুটি Clause-এর কর্তা আলাদা হলে",
+                    keywords: ["sisa-2", "different subject", "being", "having", "when", "since", "as", "and"],
+                    formulas: [
+                        { type: "s", label: "Simple [Si]", text: "<span class='hl-s'>Subject + being / having / Verb + ing</span> + বাকি অংশ" },
+                        { type: "cx", label: "Complex [S]", text: "<span class='hl-cx'>Since / As / When</span> + প্রথম Clause, দ্বিতীয় Clause" },
+                        { type: "cp", label: "Compound [A]", text: "প্রথম Clause + <span class='hl-cp'>and</span> + দ্বিতীয় Clause" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> বাক্যের দুই পাশের Subject দুই রকম (ভিন্ন) হলে Simple করার সময় প্রথম Subject-টি বাদ দেওয়া যাবে না—Subject বসিয়ে তারপর <strong>being / having / Verb + ing</strong> বসাতে হবে।</p>" +
+                        "<p><strong>কারণ ও সময়:</strong> Complex করার সময় কারণ বোঝালে <strong>Since / As</strong> এবং সময় বোঝালে <strong>When</strong> বসে।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> The meeting being over, he went away.<br>• <strong>Complex:</strong> When the meeting was over, he went away.<br>• <strong>Compound:</strong> The meeting was over and he went away.</div>"
+                },
+                {
+                    ruleId: "R3",
+                    numLabel: "Rule 03",
+                    shortName: "ISA (উদ্দেশ্য)",
+                    grad: "grad-3",
+                    isNew: false,
+                    title: "I.S.A (উদ্দেশ্য বোঝালে)",
+                    subtitle: "কোনো কাজের উদ্দেশ্য বা লক্ষ্য (Purpose) প্রকাশ করলে",
+                    keywords: ["isa", "purpose", "উদ্দেশ্য", "to", "in order to", "so that", "can", "could", "may", "might"],
+                    formulas: [
+                        { type: "s", label: "Simple [I]", text: "<span class='hl-s'>to / in order to + V1</span>" },
+                        { type: "cx", label: "Complex [S]", text: "<span class='hl-cx'>so that</span> + Subject + <span class='hl-cx'>can / could + V1</span> + Object" },
+                        { type: "cp", label: "Compound [A]", text: "<span class='hl-cp'>and</span> + Subject + <span class='hl-cp'>can / could + V1</span> + Object" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> কোনো কাজের উদ্দেশ্য (Purpose) বোঝালে এই নিয়ম বসে। Present Tense হলে <strong>can</strong> এবং Past Tense হলে <strong>could</strong> বসে; উভয় ক্ষেত্রেই মূল Verb-এর Base Form (<strong>V1</strong>) বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> পরীক্ষায় <em>so that</em>-এর বদলে কখনো কখনো শুধু <strong>that + Subject + may / might</strong> দেখা যায়। যেমন: <em>Give me some water that I may drink.</em></p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> We eat in order to live.<br>• <strong>Complex:</strong> We eat so that we can live.<br>• <strong>Compound:</strong> We eat and we can live.</div>"
+                },
+                {
+                    ruleId: "R4",
+                    numLabel: "Rule 04",
+                    shortName: "BAD",
+                    grad: "grad-4",
+                    isNew: false,
+                    title: "B.A.D (বিপরীত ভাব বোঝালে)",
+                    subtitle: "দুটি Clause-এর মধ্যে বিপরীত ধারণা (Contrast) থাকলে",
+                    keywords: ["bad", "but", "though", "although", "despite", "in spite of", "poverty", "illness"],
+                    formulas: [
+                        { type: "cp", label: "Compound [B]", text: "প্রথম Clause + <span class='hl-cp'>but</span> + দ্বিতীয় Clause" },
+                        { type: "cx", label: "Complex [A]", text: "<span class='hl-cx'>Though / Although</span> + প্রথম Clause, দ্বিতীয় Clause" },
+                        { type: "s", label: "Simple [D]", text: "<span class='hl-s'>Despite / In spite of</span> + Possessive + <span class='hl-s'>being / having / V-ing</span> (বা Noun)" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> দুটি বিপরীত ভাবের Clause থাকলে B.A.D সূত্র ব্যবহৃত হয়। Simple করার সময় Subject-এর <strong>Possessive Form</strong> (<em>he → his, she → her, I → my, they → their</em>) বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> পরীক্ষায় <em>being + Adjective</em>-এর চেয়ে সরাসরি <strong>Noun Form</strong> বেশি আসে—যেমন: <em>poor → poverty</em>, <em>ill → illness</em>, <em>rich → riches/wealth</em>। উদাহরণ: <em>In spite of my illness, I went to school.</em></p>" +
+                        "<div class='hw-ex-line'>• <strong>Compound:</strong> He is poor but honest.<br>• <strong>Complex:</strong> Though / Although he is poor, he is honest.<br>• <strong>Simple:</strong> In spite of his being poor (বা his poverty), he is honest.</div>"
+                },
+                {
+                    ruleId: "R5",
+                    numLabel: "Rule 05",
+                    shortName: "Too...to",
+                    grad: "grad-5",
+                    isNew: false,
+                    title: "Too...to (অতিরিক্ত দুর্বলতা/অক্ষমতা)",
+                    subtitle: "কোনো গুণের আধিক্যের কারণে কাজ করতে না পারা বোঝালে",
+                    keywords: ["too...to", "tuta", "so...that", "very...and", "cannot", "could not"],
+                    formulas: [
+                        { type: "s", label: "Simple", text: "Sub + Verb + <span class='hl-s'>too</span> + Adj + <span class='hl-s'>to + V1</span>" },
+                        { type: "cx", label: "Complex", text: "Sub + Verb + <span class='hl-cx'>so</span> + Adj + <span class='hl-cx'>that</span> + Sub + <span class='hl-cx'>cannot / could not + V1</span>" },
+                        { type: "cp", label: "Compound", text: "Sub + Verb + <span class='hl-cp'>very</span> + Adj + <span class='hl-cp'>and</span> + Sub + <span class='hl-cp'>cannot / could not + V1</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম (Tuta নিয়ম):</strong> অতিরিক্ত দুর্বলতা বা কোনো কিছুর আধিক্যের কারণে কাজ করতে না পারা বোঝালে এই নিয়ম বসে। প্রথম অংশ Present Tense হলে <strong>cannot</strong> এবং Past Tense হলে <strong>could not + V1</strong> বসে।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> He was too weak to walk.<br>• <strong>Complex:</strong> He was so weak that he could not walk.<br>• <strong>Compound:</strong> He was very weak and he could not walk.</div>"
+                },
+                {
+                    ruleId: "R6",
+                    numLabel: "Rule 06",
+                    shortName: "GF-And",
+                    grad: "grad-3",
+                    isNew: false,
+                    title: "G.F - And (হ্যাঁ-বোধক শর্ত)",
+                    subtitle: "কোনো কাজ করলে ভালো ফলাফল হবে বোঝালে",
+                    keywords: ["gf-and", "by", "gerund", "if", "and"],
+                    formulas: [
+                        { type: "s", label: "Simple [G]", text: "<span class='hl-s'>By + Verb + ing</span> + বাকি অংশ" },
+                        { type: "cx", label: "Complex [F]", text: "<span class='hl-cx'>If</span> + Subject + Verb + Object, বাকি অংশ" },
+                        { type: "cp", label: "Compound [And]", text: "Verb + Object + <span class='hl-cp'>and</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> ইতিবাচক বা হ্যাঁ-বোধক শর্ত বোঝালে <strong>G (Gerund = By + V-ing)</strong>, <strong>F (If)</strong> এবং <strong>And</strong> সূত্র ব্যবহৃত হয়। Compound-এ বাক্যটি মূল Verb (Imperative) দিয়ে শুরু হয়।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> By working hard, you will shine in life.<br>• <strong>Complex:</strong> If you work hard, you will shine in life.<br>• <strong>Compound:</strong> Work hard and you will shine in life.</div>"
+                },
+                {
+                    ruleId: "R7",
+                    numLabel: "Rule 07",
+                    shortName: "W-if-Or",
+                    grad: "grad-4",
+                    isNew: false,
+                    title: "W - if - Or (না-বোধক শর্ত)",
+                    subtitle: "কোনো কাজ না করলে ক্ষতিকর ফল হবে বোঝালে",
+                    keywords: ["w-if-or", "without", "if", "do not", "unless", "or", "lest", "should"],
+                    formulas: [
+                        { type: "s", label: "Simple [W]", text: "<span class='hl-s'>Without + Verb + ing</span> + বাকি অংশ" },
+                        { type: "cx", label: "Complex [if]", text: "<span class='hl-cx'>If</span> + Sub + <span class='hl-cx'>do/does/did not + V1</span>, বাকি অংশ (অথবা <span class='hl-cx'>Unless</span>)" },
+                        { type: "cp", label: "Compound [Or]", text: "Verb + Object + <span class='hl-cp'>or</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>বিশেষ নিয়ম (*):</strong> Compound বাক্যে <strong>or</strong>-এর পর যদি শুধু একটি শব্দ (Verb) থাকে (যেমন: <em>Do or die</em>), তবে Simple ও Complex করার সময় দ্বিতীয় অংশে <strong>you will + উক্ত শব্দ</strong> লিখতে হবে।</p>" +
+                        "<p><strong>Exam Tip:</strong> Complex বাক্যে <em>If you do not</em>-এর বদলে <strong>Unless</strong> বসতে পারে (<em>Unless you work hard, you will fail</em>)। এছাড়া সতর্কতা বোঝাতে <strong>lest + Subject + should</strong> আসে—যেমন: <em>Walk carefully lest you should fall.</em></p>" +
+                        "<div class='hw-ex-line'>• <strong>Compound:</strong> Do or die.<br>• <strong>Complex:</strong> If you do not do, you will die.<br>• <strong>Simple:</strong> Without doing, you will die.</div>"
+                },
+                {
+                    ruleId: "R8",
+                    numLabel: "Rule 08",
+                    shortName: "It is/was",
+                    grad: "grad-6",
+                    isNew: false,
+                    title: "It is / was ... who / which",
+                    subtitle: "সাধারণ Simple বাক্যকে জোর দিয়ে Complex করা",
+                    keywords: ["it is", "it was", "who", "which", "health is wealth", "unity"],
+                    formulas: [
+                        { type: "s", label: "Simple", text: "<span class='hl-s'>Subject + Verb + Object</span>" },
+                        { type: "cx", label: "Complex", text: "<span class='hl-cx'>It is / was</span> + প্রথম শব্দ (Sub) + <span class='hl-cx'>who</span> (ব্যক্তি) / <span class='hl-cx'>which</span> (বস্তু) + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> <em>Subject + Verb + Object</em> যুক্ত সাধারণ Simple বাক্যকে Complex করতে শুরুতে <strong>It is / was</strong> + প্রথম শব্দ (Subject) + ব্যক্তি হলে <strong>who</strong>, বস্তু বা ধারণা হলে <strong>which</strong> + বাকি অংশ বসাতে হয়।</p>" +
+                        "<p><strong>লক্ষণীয় (N.B.):</strong> <em>who / which</em>-এর পরের Verb সবসময় তার ঠিক আগের Subject (Antecedent) অনুযায়ী বসে—যেমন: <em>It is I who <strong>am</strong></em>, <em>It is I who <strong>have</strong></em>।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> Health is wealth. ➔ <strong>Complex:</strong> It is health which is wealth.<br>• <strong>Simple:</strong> I am a student. ➔ <strong>Complex:</strong> It is I who am a student.</div>"
+                },
+                {
+                    ruleId: "R9",
+                    numLabel: "Rule 09",
+                    shortName: "Adjective",
+                    grad: "grad-1",
+                    isNew: false,
+                    title: "Adjective যুক্ত নিয়ম",
+                    subtitle: "Noun-এর আগে Adjective থাকলে Relative Clause করা",
+                    keywords: ["adjective", "poor man", "flying bird", "greedy", "who", "which"],
+                    formulas: [
+                        { type: "s", label: "Simple", text: "... + <span class='hl-s'>Adjective + Noun</span>" },
+                        { type: "cx", label: "Complex", text: "Adjective বাদ দিয়ে বাক্য + <span class='hl-cx'>who/which + am/is/are/was/were</span> + <span class='hl-cx'>Adjective</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> Simple বাক্য থেকে Adjective শব্দটি বাদ দিয়ে পুরো বাক্যটি লিখতে হবে; এরপর ব্যক্তি হলে <strong>who</strong> এবং বস্তু/প্রাণী হলে <strong>which</strong> + Tense অনুযায়ী <strong>am/is/are</strong> বা <strong>was/were</strong> + উক্ত Adjective বসাতে হয়।</p>" +
+                        "<p><strong>Exam Tip:</strong> পরীক্ষায় উল্টো নিয়ম (Complex ➔ Simple) বেশি আসে—যেমন: <em>The people who are greedy</em> ➔ <strong>The greedy people</strong>।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> I saw a flying bird.<br>• <strong>Complex:</strong> I saw a bird which was flying.</div>"
+                },
+                {
+                    ruleId: "R10",
+                    numLabel: "Rule 10",
+                    shortName: "-ly Adverb",
+                    grad: "grad-7",
+                    isNew: false,
+                    title: "-ly যুক্ত Adverb থাকলে",
+                    subtitle: "Truly, Surely, Certainly, Suddenly, Unfortunately ইত্যাদি",
+                    keywords: ["-ly", "adverb", "truly", "surely", "certainly", "falsely", "unfortunately", "fortunately", "suddenly", "surprisingly"],
+                    formulas: [
+                        { type: "s", label: "Simple", text: "<span class='hl-s'>Truly / Surely / Certainly / Suddenly / Unfortunately</span> + বাক্য" },
+                        { type: "cx", label: "Complex", text: "<span class='hl-cx'>It is / was</span> + (-ly বাদে মূল শব্দ) + <span class='hl-cx'>that</span> + বাকি অংশ" },
+                        { type: "cp", label: "Compound", text: "<span class='hl-cp'>It is / was</span> + (-ly বাদে মূল শব্দ) + <span class='hl-cp'>and</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> বাক্যের শুরুতে বা মাঝে <em>Truly, Surely, Certainly, Falsely, Unfortunately, Fortunately, Suddenly</em> থাকলে <strong>-ly</strong> বাদ দিয়ে মূল Adjective-টির আগে <strong>It is / was</strong> এবং পরে Complex-এ <strong>that</strong> ও Compound-এ <strong>and</strong> বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> এই তালিকায় <strong>Surprisingly</strong> শব্দটিও পরীক্ষায় আসে—যেমন: <em>Surprisingly, he passed.</em> ➔ <em>It is surprising that he passed.</em></p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> Surely he will come.<br>• <strong>Complex:</strong> It is sure that he will come.<br>• <strong>Compound:</strong> It is sure and he will come.</div>"
+                },
+                {
+                    ruleId: "R11",
+                    numLabel: "Rule 11",
+                    shortName: "N.W.T",
+                    grad: "grad-2",
+                    isNew: true,
+                    title: "N.W.T (Noun Clause — পরীক্ষায় সবচেয়ে বেশি আসে)",
+                    subtitle: "Object বা Noun Phrase ভেঙে what / where / who / that করা",
+                    keywords: ["n.w.t", "nwt", "noun clause", "what", "where", "who", "that", "birthplace", "his name", "guilt"],
+                    formulas: [
+                        { type: "s", label: "Simple [N]", text: "Sub + Verb + <span class='hl-s'>Possessive + Noun</span> (অথবা <span class='hl-s'>Obj + to be + Adj</span>)" },
+                        { type: "cx", label: "Complex [W/T]", text: "Sub + Verb + <span class='hl-cx'>what / where / who / that</span> + Sub + Verb" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> Simple বাক্যের Object অংশে কোনো Noun Phrase (যেমন: <em>his name, his birthplace, the truth, his guilt, him to be honest</em>) থাকলে অর্থ অনুযায়ী <strong>what</strong> (বিষয়), <strong>where</strong> (স্থান), <strong>who</strong> (ব্যক্তি) বা <strong>that</strong> দিয়ে Complex করতে হয়।</p>" +
+                        "<p><strong>Exam Tip:</strong> বিগত সালের প্রশ্নে এই একটি নিয়ম থেকেই সবচেয়ে বেশি (৪০টি) প্রশ্ন এসেছে! উল্টো রূপান্তরও (<em>That he is honest is known to all</em> ➔ <em>His honesty is known to all</em>) খুব গুরুত্বপূর্ণ।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> I know his birthplace. ➔ <strong>Complex:</strong> I know where he was born.<br>• <strong>Simple:</strong> I know him to be honest. ➔ <strong>Complex:</strong> I know that he is honest.</div>"
+                },
+                {
+                    ruleId: "R12",
+                    numLabel: "Rule 12",
+                    shortName: "R.P.W",
+                    grad: "grad-6",
+                    isNew: true,
+                    title: "R.P.W (Relative Clause ও Present Participle)",
+                    subtitle: "বাক্যের মাঝে Noun বা Object-এর পর সরাসরি Verb + ing থাকলে",
+                    keywords: ["r.p.w", "rpw", "relative clause", "participle", "working", "crying", "reading", "who", "when"],
+                    formulas: [
+                        { type: "s", label: "Simple [P]", text: "Noun / Object + <span class='hl-s'>Verb + ing</span> + বাকি অংশ" },
+                        { type: "cx", label: "Complex [R/W]", text: "Noun + <span class='hl-cx'>who / which</span> + Verb (অথবা Obj + <span class='hl-cx'>when</span> + Sub + was/were + V-ing)" },
+                        { type: "cp", label: "Compound [And]", text: "প্রথম Clause + <span class='hl-cp'>and</span> + দ্বিতীয় Clause" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> বাক্যের মাঝে কোনো Noun বা Object-এর পর সরাসরি <strong>Verb + ing</strong> থাকলে ব্যক্তি বোঝালে <strong>who</strong>, বস্তু/প্রাণী বোঝালে <strong>which</strong> এবং চলমান কাজ বোঝালে <strong>when + Sub + was/were + V-ing</strong> দিয়ে Complex করতে হয়।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> The man working hard can shine in life.<br>• <strong>Complex:</strong> The man who works hard can shine in life.<br>• <strong>Simple:</strong> I saw him reading. ➔ <strong>Complex:</strong> I saw him when he was reading.</div>"
+                },
+                {
+                    ruleId: "R13",
+                    numLabel: "Rule 13",
+                    shortName: "T.A.S",
+                    grad: "grad-3",
+                    isNew: true,
+                    title: "T.A.S (সময়, বয়স ও ঋতু)",
+                    subtitle: "When যুক্ত বাক্যে চলমান কাজ, বয়স বা ঋতু/বেলা বোঝালে",
+                    keywords: ["t.a.s", "tas", "time", "age", "season", "at the time of", "at the age of", "in spring", "when"],
+                    formulas: [
+                        { type: "s", label: "Simple [T/A/S]", text: "<span class='hl-s'>At the time of</span> + Poss + V-ing / <span class='hl-s'>At the age of</span> + বয়স / <span class='hl-s'>In</span> + ঋতু" },
+                        { type: "cx", label: "Complex", text: "<span class='hl-cx'>When</span> + Sub + was/were + V-ing / বয়স (অথবা <span class='hl-cx'>When it is/was</span> + ঋতু/বেলা)" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> Complex বাক্যে <strong>When</strong> দিয়ে নির্দিষ্ট চলমান কাজ (Time), বয়স (Age) বা ঋতু/বেলা (Season) বোঝালে Simple করার সময় সরাসরি V-ing না বসিয়ে ৩টি নির্দিষ্ট ফ্রেজ বসে:</p>" +
+                        "<p>• <strong>T (Time):</strong> At the time of + Possessive + V-ing<br>• <strong>A (Age):</strong> At the age of + বয়স<br>• <strong>S (Season):</strong> In + ঋতু / At + বেলা (evening, night)</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> At the age of four, he left his village. ➔ <strong>Complex:</strong> When he was four, he left his village.<br>• <strong>Simple:</strong> In spring, the cuckoo sings. ➔ <strong>Complex:</strong> When it is spring, the cuckoo sings.</div>"
+                },
+                {
+                    ruleId: "R14",
+                    numLabel: "Rule 14",
+                    shortName: "B.N.A",
+                    grad: "grad-7",
+                    isNew: true,
+                    title: "B.N.A (Besides / Not only...but also / Neither...nor)",
+                    subtitle: "একই ব্যক্তির দুটি গুণ বা কাজ একসাথে বোঝালে",
+                    keywords: ["b.n.a", "bna", "besides", "not only", "but also", "neither", "nor", "and"],
+                    formulas: [
+                        { type: "s", label: "Simple [B]", text: "<span class='hl-s'>Besides + being / V-ing</span> + প্রথম অংশ, দ্বিতীয় অংশ" },
+                        { type: "cp", label: "Compound [N/A]", text: "Sub + Verb + <span class='hl-cp'>not only...but also</span> / <span class='hl-cp'>and</span> (নেগেটিভ: Neither...nor ➔ <span class='hl-cp'>and...not</span>)" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> একই ব্যক্তির দুটি গুণ বা কাজ একসাথে বোঝালে Simple-এ <strong>Besides + being / V-ing</strong> এবং Compound-এ <strong>not only ... but also</strong> বা <strong>and</strong> বসে।</p>" +
+                        "<p><strong>Negative নিয়ম:</strong> দুটিই না-বোধক হলে <strong>Neither ... nor</strong> তুলে দিয়ে দুটি Subject-কে <strong>and</strong> দিয়ে যুক্ত করে Verb-এর সাথে <strong>not</strong> বসাতে হয়।</p>" +
+                        "<div class='hw-ex-line'>• <strong>Simple:</strong> Besides being rich, he is learned. ➔ <strong>Compound:</strong> He is not only rich but also learned.<br>• <strong>Simple:</strong> Neither Rahim nor his brothers are working here. ➔ <strong>Compound:</strong> Rahim and his brothers are not working here.</div>"
+                }
+            ];
+
+            var ruleMap = {};
+            masterRules.forEach(function (r) { ruleMap[r.ruleId] = r; });
+
+            // =================================================================
+            // 3. DEMO PRACTICE DATABASE (28 QUESTIONS — 2 PER RULE)
+            //    Drop your 218-question CSV database right into this array next!
+            // =================================================================
+            var transformationData = [
+                        // ==================== PART 1 (Questions 1 - 30) ====================
+        { id: 1, ruleId: "R4", target: "Simple", question: "He is poor but honest.", answer: "<b>In spite of his being poor</b>, he is honest. (অথবা: <b>In spite of his poverty</b>, he is honest.)", bn: "দরিদ্র হওয়া সত্ত্বেও সে সৎ।", ex: "<strong>BAD:</strong> Compound-এ <b>but</b> থাকলে Simple-এ <b>In spite of / Despite + Possessive (his) + being + Adj</b> (অথবা Noun: <i>poverty</i>) বসে।" },
+        { id: 2, ruleId: "R1", target: "Simple", question: "He finished his exercise and put away his books.", answer: "<b>Finishing</b> his exercise, he put away his books.", bn: "তার অনুশীলনী শেষ করে সে বইগুলো গুছিয়ে রাখল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (He) এবং <b>and</b> থাকায় প্রথম মূল Verb (finished)-এর সাথে <b>ing</b> যুক্ত করে <b>Finishing</b> বসেছে।" },
+        { id: 3, ruleId: "R1", target: "Complex", question: "Going home, I found my father asleep.", answer: "<b>When I went</b> home, I found my father asleep.", bn: "বাড়ি গিয়ে আমি আমার বাবাকে ঘুমন্ত অবস্থায় পেলাম।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (I) এবং সময় বোঝাচ্ছে, তাই <b>When + Subject (I) + Past Verb (went)</b> বসেছে (দ্বিতীয় অংশে Past Tense <i>found</i> আছে)।" },
+        { id: 4, ruleId: "R1", target: "Compound", question: "Seeing the police, the thief ran away.", answer: "The thief <b>saw</b> the police <b>and</b> ran away.", bn: "চোরটি পুলিশকে দেখল এবং পালিয়ে গেল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (the thief) হওয়ায় দ্বিতীয় অংশের Subject কমন রাখা হয়েছে এবং মাঝখানে <b>and</b> বসেছে।" },
+        { id: 5, ruleId: "R12", target: "Complex", question: "The man working hard can shine in life.", answer: "The man <b>who works</b> hard can shine in life.", bn: "যে মানুষ কঠোর পরিশ্রম করে সে জীবনে উন্নতি করতে পারে।", ex: "<strong>R.P.W:</strong> ব্যক্তিবাচক Noun (<i>The man</i>)-এর পর সরাসরি <b>Verb+ing (working)</b> থাকায় <b>who + Present Verb (works)</b> দিয়ে Complex করা হয়েছে।" },
+        { id: 6, ruleId: "R13", target: "Simple", question: "When I was eating, he came.", answer: "<b>At the time of my eating</b>, he came.", bn: "আমার খাওয়ার সময় সে এসেছিল।", ex: "<strong>T.A.S (Time):</strong> <b>When + Sub + was/were + V-ing</b> দিয়ে চলমান কাজের সময় বোঝালে Simple-এ <b>At the time of + Possessive (my) + V-ing</b> বসে।" },
+        { id: 7, ruleId: "R11", target: "Complex", question: "I know his name.", answer: "I know <b>what his name is</b>.", bn: "আমি জানি তার নাম কী।", ex: "<strong>N.W.T:</strong> Object অংশে <b>Possessive + Noun (his name)</b> থাকায় সেটিকে ভেঙে <b>what + his name + is</b> করা হয়েছে।" },
+        { id: 8, ruleId: "R6", target: "Complex", question: "By working hard, you can succeed in life.", answer: "<b>If you work</b> hard, you can succeed in life.", bn: "যদি তুমি কঠোর পরিশ্রম করো, তবে জীবনে সফল হতে পারবে।", ex: "<strong>GF-And:</strong> Simple বাক্যে <b>By + Verb+ing</b> (হ্যাঁ-বোধক শর্ত) থাকায় Complex-এ <b>If + Subject + Verb</b> বসেছে।" },
+        { id: 9, ruleId: "R1", target: "Compound", question: "Taking care of Pat, Rohan got a dollar.", answer: "Rohan <b>took</b> care of Pat <b>and</b> got a dollar.", bn: "প্যাটের যত্ন নিয়ে রোহান এক ডলার পেয়েছিল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (Rohan) এবং দ্বিতীয় অংশ Past Tense (<i>got</i>) হওয়ায় <b>Taking → took</b> হয়ে মাঝখানে <b>and</b> বসেছে।" },
+        { id: 10, ruleId: "R4", target: "Complex", question: "He is poor but honest.", answer: "<b>Though / Although</b> he is poor, he is honest.", bn: "যদিও সে দরিদ্র, তবুও সে সৎ।", ex: "<strong>BAD:</strong> Compound-এ বিপরীত ভাবের <b>but</b> থাকায় Complex করতে শুরুতে <b>Though / Although</b> বসেছে এবং উভয় অংশে Subject (he) লেখা হয়েছে।" },
+        { id: 11, ruleId: "R4", target: "Simple", question: "Though he is poor, he is honest.", answer: "<b>In spite of his being poor</b>, he is honest. (অথবা: <b>In spite of his poverty</b>, he is honest.)", bn: "দরিদ্র হওয়া সত্ত্বেও সে সৎ।", ex: "<strong>BAD:</strong> <b>Though / Although</b> তুলে দিয়ে <b>In spite of / Despite + Possessive (his) + being + Adj</b> (অথবা Noun: <i>poverty</i>) বসে।" },
+        { id: 12, ruleId: "R6", target: "Compound", question: "If you work hard, you will shine in life.", answer: "<b>Work hard and</b> you will shine in life.", bn: "কঠোর পরিশ্রম করো এবং জীবনে উন্নতি করবে।", ex: "<strong>GF-And:</strong> <b>If + হ্যাঁ-বোধক শর্ত</b> থাকলে Compound করার সময় <i>If you</i> বাদ দিয়ে সরাসরি <b>Verb (Work hard) + and + বাকি অংশ</b> বসে।" },
+        { id: 13, ruleId: "R3", target: "Complex", question: "We eat in order to live.", answer: "We eat <b>so that we can</b> live.", bn: "আমরা খাই যাতে বাঁচতে পারি।", ex: "<strong>ISA (উদ্দেশ্য):</strong> উদ্দেশ্য বোঝাতে <b>in order to + V1</b> থাকলে Complex-এ <b>so that + Sub + can + V1</b> বসে (Present Tense হওয়ায় <i>can</i>)।" },
+        { id: 14, ruleId: "R5", target: "Complex", question: "You are too young to understand.", answer: "You are <b>so</b> young <b>that you cannot</b> understand.", bn: "তুমি এতই ছোট যে বুঝতে পারবে না।", ex: "<strong>Too...to:</strong> <b>too</b>-এর জায়গায় <b>so</b> এবং <b>to</b>-এর জায়গায় <b>that + Sub (you) + cannot</b> বসেছে (Present Tense হওয়ায় <i>cannot</i>)।" },
+        { id: 15, ruleId: "R3", target: "Complex", question: "I want a car to drive.", answer: "I want a car <b>so that I can</b> drive.", bn: "আমি একটি গাড়ি চাই যাতে আমি চালাতে পারি।", ex: "<strong>ISA (উদ্দেশ্য):</strong> উদ্দেশ্য বোঝাতে <b>to + V1 (to drive)</b> থাকায় <b>so that + Sub (I) + can + V1</b> বসেছে।" },
+        { id: 16, ruleId: "R7", target: "Compound", question: "You must avoid fat but to lose weight.", answer: "You must avoid fat <b>or you will not</b> lose weight.", bn: "তোমাকে অবশ্যই চর্বি এড়িয়ে চলতে হবে নতুবা ওজন কমবে না।", ex: "<strong>W-if-Or:</strong> নেতিবাচক শর্ত বা সতর্কতা বোঝাতে <b>or + বিপরীত ফলাফল (you will not lose weight)</b> দিয়ে Compound করা হয়েছে।" },
+        { id: 17, ruleId: "R10", target: "Compound", question: "Truly they will give us shelter.", answer: "<b>It is true and</b> they will give us shelter.", bn: "এটা সত্য এবং তারা আমাদের আশ্রয় দেবে।", ex: "<strong>-ly Adverb:</strong> <b>Truly</b> থেকে <i>-ly</i> বাদ দিয়ে <b>It is true + and + বাকি অংশ</b> বসেছে। (অথবা: <i>They will give us shelter and it is true.</i>)" },
+        { id: 18, ruleId: "R12", target: "Complex", question: "I saw him reading.", answer: "I saw him <b>when he was reading</b>. (অথবা: I saw <b>that he was reading</b>.)", bn: "আমি তাকে দেখেছিলাম যখন সে পড়ছিল।", ex: "<strong>R.P.W:</strong> Object (<i>him</i>)-এর পর সরাসরি <b>V+ing (reading)</b> থাকলে <b>when + Sub + was/were + V-ing</b> (অথবা <i>that</i> clause) দিয়ে Complex হয়।" },
+        { id: 19, ruleId: "R11", target: "Complex", question: "I know her name.", answer: "I know <b>what her name is</b>.", bn: "আমি জানি তার নাম কী।", ex: "<strong>N.W.T:</strong> Object অংশে <b>her name</b> থাকায় সেটিকে ভেঙে <b>what + her name + is</b> করা হয়েছে।" },
+        { id: 20, ruleId: "R4", target: "Compound", question: "Though he is poor, he is honest.", answer: "He is poor <b>but</b> honest.", bn: "সে দরিদ্র কিন্তু সৎ।", ex: "<strong>BAD:</strong> <b>Though</b> তুলে দিয়ে দুটি Clause-এর মাঝে <b>but</b> বসেছে এবং একই Subject (he) কমন রাখা হয়েছে।" },
+        { id: 21, ruleId: "R13", target: "Complex", question: "At evening, I went out.", answer: "<b>When it was evening</b>, I went out.", bn: "যখন সন্ধ্যা ছিল, আমি বাইরে বের হয়েছিলাম।", ex: "<strong>T.A.S (Season/বেলা):</strong> দিনের বেলা (<i>At evening</i>) বোঝালে <b>When it is/was + বেলা</b> বসে। পরের অংশে <i>went</i> (Past) থাকায় <b>was</b> বসেছে।" },
+        { id: 22, ruleId: "R6", target: "Compound", question: "If you read more, you can succeed.", answer: "<b>Read more and</b> you can succeed.", bn: "বেশি পড়ো এবং তুমি সফল হতে পারবে।", ex: "<strong>GF-And:</strong> <b>If + হ্যাঁ-বোধক শর্ত</b> থাকলে Compound-এ <i>If you</i> বাদ দিয়ে <b>Verb (Read more) + and + বাকি অংশ</b> বসে।" },
+        { id: 23, ruleId: "R11", target: "Simple", question: "I know that he is honest.", answer: "I know <b>him to be honest</b>.", bn: "আমি তাকে সৎ হিসেবে জানি।", ex: "<strong>N.W.T:</strong> <b>that + Sub (he) + is + Adj</b> থাকলে Simple-এ <b>that</b> তুলে দিয়ে <b>Object (him) + to be + Adj</b> বসে।" },
+        { id: 24, ruleId: "R10", target: "Complex", question: "Certainly, he will come.", answer: "<b>It is certain that</b> he will come.", bn: "এটা নিশ্চিত যে সে আসবে।", ex: "<strong>-ly Adverb:</strong> <b>Certainly</b> থেকে <i>-ly</i> বাদ দিয়ে মূল শব্দ <b>certain</b> নিয়ে <b>It is certain + that + বাকি অংশ</b> বসানো হয়েছে।" },
+        { id: 25, ruleId: "R13", target: "Complex", question: "In spring the cuckoo sings.", answer: "<b>When it is spring</b>, the cuckoo sings.", bn: "যখন বসন্তকাল আসে, তখন কোকিল ডাকে।", ex: "<strong>T.A.S (Season):</strong> ঋতু (<i>In spring</i>) থাকলে Complex-এ <b>When it is/was + ঋতু</b> বসে। <i>sings</i> Present হওয়ায় <b>is</b> বসেছে।" },
+        { id: 26, ruleId: "R4", target: "Simple", question: "He did not get a good job although he had qualification.", answer: "<b>In spite of his having qualification</b>, he did not get a good job.", bn: "যোগ্যতা থাকা সত্ত্বেও সে একটি ভালো চাকরি পায়নি।", ex: "<strong>BAD:</strong> <b>although</b>-এর বদলে <b>In spite of + Possessive (his) + had → having</b> বসেছে।" },
+        { id: 27, ruleId: "R5", target: "Complex", question: "The man is too weak to work.", answer: "The man is <b>so</b> weak <b>that he cannot</b> work.", bn: "লোকটি এতই দুর্বল যে কাজ করতে পারে না।", ex: "<strong>Too...to:</strong> <b>too...to</b> বদলে <b>so...that + he + cannot</b> হয়েছে। (Compound চাইলে: <i>The man is very weak and he cannot work.</i>)" },
+        { id: 28, ruleId: "R4", target: "Compound", question: "In spite of his being ill, he can run fast.", answer: "He is ill <b>but</b> he can run fast.", bn: "সে অসুস্থ কিন্তু দ্রুত দৌড়াতে পারে।", ex: "<strong>BAD:</strong> <b>In spite of</b> তুলে দিয়ে <i>his being ill → He is ill</i> (Present Tense, কারণ পরের অংশে <i>can</i> আছে) এবং মাঝে <b>but</b> বসেছে।" },
+        { id: 29, ruleId: "R7", target: "Complex", question: "Do or die.", answer: "<b>If you do not</b> do, <b>you will</b> die.", bn: "যদি তুমি না করো, তবে মারা যাবে।", ex: "<strong>W-if-Or (বিশেষ নিয়ম):</strong> <b>or</b>-এর পর শুধু একটি শব্দ (<i>die</i>) থাকায় দ্বিতীয় অংশে <b>you will + die</b> এবং শুরুতে <b>If you do not + do</b> বসেছে।" },
+        { id: 30, ruleId: "R11", target: "Complex", question: "He is honest and we know it.", answer: "We know <b>that he is honest</b>.", bn: "আমরা জানি যে সে সৎ।", ex: "<strong>N.W.T:</strong> <i>we know it</i>-এর <b>it</b> তুলে দিয়ে <b>We know + that + he is honest</b> গঠন করা হয়েছে।" },
+        // ==================== PART 2 (Questions 31 - 60) ====================
+        { id: 31, ruleId: "R1", target: "Compound", question: "Being poor, he leads a simple life.", answer: "He <b>is</b> poor <b>and</b> leads a simple life.", bn: "সে দরিদ্র এবং সাধারণ জীবনযাপন করে।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (he)। <b>Being</b> উঠে Present Tense অনুযায়ী <b>is</b> (যেহেতু পরের অংশে <i>leads</i> আছে) এবং মাঝে <b>and</b> বসেছে।" },
+        { id: 32, ruleId: "R9", target: "Complex", question: "I helped a meritorious boy.", answer: "I helped a boy <b>who was meritorious</b>.", bn: "আমি একটি ছেলেকে সাহায্য করেছিলাম যে মেধাবী ছিল।", ex: "<strong>Adjective যুক্ত:</strong> Adjective (<i>meritorious</i>) বাদ দিয়ে পুরোটা লিখে ব্যক্তি বোঝানোয় <b>who + Past (was) + meritorious</b> বসেছে।" },
+        { id: 33, ruleId: "R5", target: "Simple", question: "He is so weak that he cannot walk.", answer: "He is <b>too</b> weak <b>to</b> walk.", bn: "সে হাঁটার জন্য অত্যন্ত দুর্বল।", ex: "<strong>Too...to:</strong> <b>so</b>-এর বদলে <b>too</b> এবং <b>that + he + cannot</b> তুলে দিয়ে <b>to + V1 (walk)</b> বসেছে।" },
+        { id: 34, ruleId: "R1", target: "Compound", question: "Drinking water, he wanted to save money.", answer: "He <b>drank</b> water <b>and</b> wanted to save money.", bn: "সে পানি পান করল এবং টাকা বাঁচাতে চাইল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (he) এবং পরের অংশ Past (<i>wanted</i>) হওয়ায় <b>Drinking → drank</b> হয়ে মাঝখানে <b>and</b> বসেছে।" },
+        { id: 35, ruleId: "R10", target: "Compound", question: "Surely, he will come.", answer: "<b>It is sure and</b> he will come.", bn: "এটা নিশ্চিত এবং সে আসবে।", ex: "<strong>-ly Adverb:</strong> <b>Surely</b> থেকে <i>-ly</i> বাদ দিয়ে <b>It is sure + and + বাকি অংশ</b> বসেছে।" },
+        { id: 36, ruleId: "R13", target: "Simple", question: "When he was four, he left his village.", answer: "<b>At the age of four</b>, he left his village.", bn: "চার বছর বয়সে সে তার গ্রাম ছেড়েছিল।", ex: "<strong>T.A.S (Age):</strong> <b>When + Sub + was + বয়স</b> থাকলে Simple-এ <b>At the age of + বয়স</b> বসে।" },
+        { id: 37, ruleId: "R5", target: "Complex", question: "He is too weak to walk.", answer: "He is <b>so</b> weak <b>that he cannot</b> walk.", bn: "সে এতই দুর্বল যে হাঁটতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে <b>so...that + he + cannot</b> বসেছে।" },
+        { id: 38, ruleId: "R4", target: "Compound", question: "In spite of his poverty, he is honest.", answer: "He is poor <b>but</b> honest.", bn: "সে দরিদ্র কিন্তু সৎ।", ex: "<strong>BAD:</strong> <b>In spite of</b> তুলে দিয়ে Noun (<i>poverty</i>)-কে Adjective (<i>poor</i>) করে মাঝে <b>but</b> বসানো হয়েছে।" },
+        { id: 39, ruleId: "R10", target: "Compound", question: "Suddenly his father died.", answer: "<b>It was sudden and</b> his father died.", bn: "এটা আকস্মিক ছিল এবং তার বাবা মারা গেলেন।", ex: "<strong>-ly Adverb:</strong> পরের অংশ Past (<i>died</i>) থাকায় <b>It was + sudden (-ly বাদে) + and + বাকি অংশ</b> বসেছে।" },
+        { id: 40, ruleId: "R3", target: "Complex", question: "He works hard to shine in life.", answer: "He works hard <b>so that he can</b> shine in life.", bn: "সে কঠোর পরিশ্রম করে যাতে জীবনে উন্নতি করতে পারে।", ex: "<strong>ISA (উদ্দেশ্য):</strong> Present Tense (<i>works</i>) ও <b>to + V1</b> থাকায় <b>so that + he + can + V1</b> বসেছে।" },
+        { id: 41, ruleId: "R12", target: "Complex", question: "Give me my walking stick.", answer: "Give me my stick <b>by which I walk</b>.", bn: "আমাকে আমার লাঠিটি দাও যা দিয়ে আমি হাঁটি।", ex: "<strong>R.P.W:</strong> <i>walking stick</i> (হাঁটার লাঠি) বস্তু হওয়ায় <b>which</b> ব্যবহার করে <b>stick by which I walk</b> করা হয়েছে।" },
+        { id: 42, ruleId: "R11", target: "Simple", question: "I know that he is wise.", answer: "I know <b>him to be wise</b>.", bn: "আমি তাকে জ্ঞানী হিসেবে জানি।", ex: "<strong>N.W.T:</strong> <b>that + he + is + Adj</b> তুলে দিয়ে Simple-এ <b>Object (him) + to be + wise</b> বসেছে।" },
+        { id: 43, ruleId: "R7", target: "Complex", question: "Speak the truth or you will not be successful.", answer: "<b>If you do not</b> speak the truth, you will not be successful.", bn: "যদি তুমি সত্য কথা না বলো, তবে সফল হবে না।", ex: "<strong>W-if-Or:</strong> Compound-এ <b>or</b> থাকায় Complex-এ শুরুতে <b>If you do not + V1</b> বসেছে।" },
+        { id: 44, ruleId: "R9", target: "Complex", question: "Buy a red pen for me.", answer: "Buy a pen for me <b>which is red</b>.", bn: "আমার জন্য একটি কলম কেনো যেটি লাল।", ex: "<strong>Adjective যুক্ত:</strong> <i>red</i> বাদ দিয়ে পুরোটা লিখে বস্তু (<i>pen</i>) বোঝানোয় <b>which + is + red</b> বসেছে।" },
+        { id: 45, ruleId: "R9", target: "Complex", question: "We all like an honest person.", answer: "We all like a person <b>who is honest</b>.", bn: "আমরা সবাই এমন ব্যক্তিকে পছন্দ করি যিনি সৎ।", ex: "<strong>Adjective যুক্ত:</strong> <i>honest</i> বাদ দিয়ে ব্যক্তি (<i>person</i>) বোঝানোয় <b>who + is + honest</b> বসেছে।" },
+        { id: 46, ruleId: "R9", target: "Simple", question: "Mother Teresa opened a home for the children who were orphans.", answer: "Mother Teresa opened a home for <b>orphan children</b>. (অথবা: ...for <b>orphans</b>.)", bn: "মাদার তেরেসা এতিম শিশুদের জন্য একটি আশ্রম খুলেছিলেন।", ex: "<strong>Adjective যুক্ত (উল্টো):</strong> <b>who were</b> তুলে দিয়ে <i>orphans</i>-কে সরাসরি Noun-এর আগে বা মূল Noun হিসেবে বসানো হয়েছে।" },
+        { id: 47, ruleId: "R3", target: "Simple", question: "Every wise man wants the war to stop.", answer: "Every wise man wants <b>to stop</b> the war.", bn: "প্রতিটি জ্ঞানী মানুষ যুদ্ধ থামাতে চায়।", ex: "<strong>ISA (Infinitive):</strong> বাক্যটি আরও সহজ Simple গঠনে <b>wants + to + V1 (to stop) + Object</b> করা হয়েছে।" },
+        { id: 48, ruleId: "R12", target: "Compound", question: "I saw him going to market.", answer: "I saw him <b>and</b> he was going to market.", bn: "আমি তাকে দেখলাম এবং সে বাজারে যাচ্ছিল।", ex: "<strong>R.P.W:</strong> Object (<i>him</i>)-এর পর <b>going</b> থাকায় <b>and + he was going</b> দিয়ে দুটি Clause যুক্ত করা হয়েছে।" },
+        { id: 49, ruleId: "R7", target: "Simple", question: "Move or die.", answer: "<b>Without moving</b>, <b>you will</b> die.", bn: "নড়াচড়া করা ছাড়া তুমি মারা যাবে।", ex: "<strong>W-if-Or (বিশেষ নিয়ম):</strong> শুরুতে <b>Without + V-ing</b> এবং <b>or</b>-এর পর একটি শব্দ (<i>die</i>) থাকায় <b>you will die</b> বসেছে।" },
+        { id: 50, ruleId: "R2", target: "Simple", question: "The ceremony was over and the guests were going to the feast.", answer: "The ceremony <b>being</b> over, the guests were going to the feast.", bn: "অনুষ্ঠান শেষ হওয়ায় অতিথিরা ভোজসভায় যাচ্ছিলেন।", ex: "<strong>SISA-2:</strong> দুই পাশের Subject ভিন্ন (<i>The ceremony</i> ও <i>the guests</i>), তাই প্রথম Subject রেখে <b>was → being</b> এবং <b>and</b> তুলে কমা বসেছে।" },
+        { id: 51, ruleId: "R11", target: "Simple", question: "I know on which day he joined.", answer: "I know <b>his joining day</b>.", bn: "আমি তার যোগদানের দিন জানি।", ex: "<strong>N.W.T:</strong> <b>on which day he joined</b> (Noun Clause)-কে সংক্ষিপ্ত করে <b>Possessive (his) + joining day</b> করা হয়েছে।" },
+        { id: 52, ruleId: "R9", target: "Complex", question: "My father bought me a nice bag.", answer: "My father bought me a bag <b>which was nice</b>.", bn: "আমার বাবা আমাকে একটি ব্যাগ কিনে দিয়েছিলেন যেটি সুন্দর ছিল।", ex: "<strong>Adjective যুক্ত:</strong> <i>nice</i> বাদ দিয়ে বস্তু (<i>bag</i>) ও Past Tense (<i>bought</i>) হওয়ায় <b>which + was + nice</b> বসেছে।" },
+        { id: 53, ruleId: "R3", target: "Compound", question: "He worked very hard so that he could succeed in life.", answer: "He worked very hard <b>and he could succeed</b> in life. (অথবা: ...<b>and</b> succeeded in life.)", bn: "সে খুব কঠোর পরিশ্রম করেছিল এবং জীবনে সফল হতে পেরেছিল।", ex: "<strong>ISA (উদ্দেশ্য):</strong> <b>so that</b> তুলে দিয়ে মাঝে <b>and + Sub + could + V1</b> (অথবা সংক্ষেপে <i>and succeeded</i>) বসেছে।" },
+        { id: 54, ruleId: "R7", target: "Complex", question: "Without reading attentively, you will not pass the exam.", answer: "<b>If you do not</b> read attentively, you will not pass the exam.", bn: "যদি তুমি মনোযোগ দিয়ে না পড়ো, তবে পরীক্ষায় পাস করবে না।", ex: "<strong>W-if-Or:</strong> <b>Without + V-ing</b> থাকলে Complex-এ <b>If + Sub (you) + do not + V1 (read)</b> বসে।" },
+        { id: 55, ruleId: "R2", target: "Simple", question: "The sun had set and I came back home.", answer: "The sun <b>having</b> set, I came back home.", bn: "সূর্য অস্ত যাওয়ায় আমি বাড়ি ফিরে এলাম।", ex: "<strong>SISA-2:</strong> দুই পাশের Subject ভিন্ন (<i>The sun</i> ও <i>I</i>), তাই <i>The sun</i> রেখে <b>had → having</b> এবং <b>and</b> তুলে কমা বসেছে।" },
+        { id: 56, ruleId: "R10", target: "Simple", question: "He will help me and it is true.", answer: "<b>Truly</b> he will help me.", bn: "সত্যিই সে আমাকে সাহায্য করবে।", ex: "<strong>-ly Adverb:</strong> <b>and it is true</b> তুলে দিয়ে <i>true</i>-এর সাথে <b>-ly</b> যুক্ত করে শুরুতে <b>Truly</b> বসানো হয়েছে।" },
+        { id: 57, ruleId: "R1", target: "Simple", question: "I closed the door and went to the bedroom.", answer: "<b>Closing</b> the door, I went to the bedroom.", bn: "দরজা বন্ধ করে আমি শোবার ঘরে গেলাম।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (I), তাই প্রথম Verb (<i>closed</i>)-এর সাথে <b>ing (Closing)</b> এবং <b>and</b> তুলে কমা বসেছে।" },
+        { id: 58, ruleId: "R1", target: "Compound", question: "Putting out the lamp, I went to bed.", answer: "I <b>put out</b> the lamp <b>and</b> went to bed.", bn: "বাতি নিভিয়ে দিয়ে আমি ঘুমাতে গেলাম।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (I) এবং পরের অংশ Past (<i>went</i>) হওয়ায় <b>Putting → put</b> (put-এর Past রূপও put) হয়ে মাঝে <b>and</b> বসেছে।" },
+        { id: 59, ruleId: "R9", target: "Simple", question: "The people who are greedy are responsible for price spiral.", answer: "<b>The greedy people</b> are responsible for price spiral.", bn: "লোভী মানুষেরা দ্রব্যমূল্য বৃদ্ধির জন্য দায়ী।", ex: "<strong>Adjective যুক্ত (উল্টো):</strong> <b>who are</b> তুলে দিয়ে Adjective (<i>greedy</i>)-কে সরাসরি Noun (<i>people</i>)-এর আগে বসানো হয়েছে।" },
+        { id: 60, ruleId: "R11", target: "Complex", question: "I know you.", answer: "I know <b>who you are</b>. (অথবা: <b>It is I who</b> know you.)", bn: "আমি জানি তুমি কে।", ex: "<strong>N.W.T / It is:</strong> Object (<i>you</i>) ব্যক্তি হওয়ায় <b>who you are</b> দিয়ে Noun Clause করা হয়েছে (Rule-8 অনুযায়ী <i>It is I who know you</i>-ও সঠিক)।" },
+        // ==================== PART 3 (Questions 61 - 90) ====================
+        { id: 61, ruleId: "R7", target: "Complex", question: "Move or die.", answer: "<b>If you do not</b> move, <b>you will</b> die.", bn: "যদি তুমি না নড়ো, তবে মারা যাবে।", ex: "<strong>W-if-Or (বিশেষ নিয়ম):</strong> <b>or</b>-এর পর শুধু একটি শব্দ (<i>die</i>) থাকায় দ্বিতীয় অংশে <b>you will die</b> এবং শুরুতে <b>If you do not + move</b> বসেছে।" },
+        { id: 62, ruleId: "R11", target: "Complex", question: "I know his intention.", answer: "I know <b>what his intention is</b>.", bn: "আমি জানি তার উদ্দেশ্য কী।", ex: "<strong>N.W.T:</strong> Object অংশে <b>his intention</b> থাকায় সেটিকে ভেঙে <b>what + his intention + is</b> করা হয়েছে।" },
+        { id: 63, ruleId: "R1", target: "Compound", question: "Putting out the light, I went to bed.", answer: "I <b>put out</b> the light <b>and</b> went to bed.", bn: "আলো নিভিয়ে দিয়ে আমি ঘুমাতে গেলাম।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (I) এবং পরের অংশ Past (<i>went</i>) হওয়ায় <b>Putting → put</b> হয়ে মাঝে <b>and</b> বসেছে।" },
+        { id: 64, ruleId: "R4", target: "Simple", question: "Though he is poor, he is happy.", answer: "<b>In spite of his being poor</b>, he is happy. (অথবা: <b>In spite of his poverty</b>, he is happy.)", bn: "দরিদ্র হওয়া সত্ত্বেও সে সুখী।", ex: "<strong>BAD:</strong> <b>Though</b> তুলে দিয়ে <b>In spite of + Possessive (his) + being + Adj</b> (অথবা Noun: <i>poverty</i>) বসেছে।" },
+        { id: 65, ruleId: "R9", target: "Compound", question: "He had a basket full of caps.", answer: "He had a basket <b>and it was</b> full of caps.", bn: "তার একটি ঝুড়ি ছিল এবং সেটি টুপিতে ভরা ছিল।", ex: "<strong>Adjective যুক্ত:</strong> <i>full of caps</i> অংশটিকে আলাদা Clause করে <b>and + it was (Past) + full of caps</b> যুক্ত করা হয়েছে।" },
+        { id: 66, ruleId: "R11", target: "Simple", question: "I expect that I shall get a prize.", answer: "I expect <b>to get</b> a prize.", bn: "আমি একটি পুরস্কার পাওয়ার আশা করি।", ex: "<strong>N.W.T / Infinitive:</strong> দুই পাশের Subject একই (I) হওয়ায় <b>that + I shall</b> তুলে দিয়ে সরাসরি <b>to + V1 (to get)</b> বসেছে।" },
+        { id: 67, ruleId: "R13", target: "Complex", question: "I saw him at the time of playing.", answer: "I saw him <b>when he was playing</b>.", bn: "আমি তাকে দেখেছিলাম যখন সে খেলছিল।", ex: "<strong>T.A.S (Time):</strong> <b>at the time of + V-ing</b> থাকলে Complex-এ <b>when + Sub (he) + was + V-ing</b> বসে (আগে Past <i>saw</i> থাকায় <i>was</i>)।" },
+        { id: 68, ruleId: "R10", target: "Compound", question: "Surprisingly he made a good result.", answer: "<b>It was surprising and</b> he made a good result. (অথবা: I was surprised <b>and</b> he made a good result.)", bn: "এটা অবাক করার মতো ছিল এবং সে ভালো ফলাফল করেছিল।", ex: "<strong>-ly Adverb:</strong> <b>Surprisingly</b> থেকে <i>-ly</i> বাদ দিয়ে পরের অংশ Past (<i>made</i>) হওয়ায় <b>It was surprising + and</b> বসেছে।" },
+        { id: 69, ruleId: "R8", target: "Complex", question: "Unity is strength.", answer: "<b>It is</b> unity <b>which</b> is strength.", bn: "একতাই বল।", ex: "<strong>It is...who/which:</strong> <i>Unity</i> বস্তু/ধারণা হওয়ায় <b>It is + Subject (unity) + which + বাকি অংশ</b> বসেছে।" },
+        { id: 70, ruleId: "R1", target: "Simple", question: "When she finished the speech, she left the place.", answer: "<b>Finishing</b> the speech, she left the place.", bn: "বক্তৃতা শেষ করে সে জায়গাটি ত্যাগ করল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (she), তাই <b>When + she</b> বাদ দিয়ে প্রথম Verb (<i>finished</i>)-এর সাথে <b>ing (Finishing)</b> বসেছে।" },
+        { id: 71, ruleId: "R1", target: "Simple", question: "When the thief saw the police, he ran away.", answer: "<b>Seeing</b> the police, the thief ran away.", bn: "পুলিশকে দেখে চোরটি পালিয়ে গেল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (the thief), তাই প্রথম অংশে <b>Seeing</b> এবং দ্বিতীয় অংশে মূল Subject <b>the thief</b> বসেছে।" },
+        { id: 72, ruleId: "R7", target: "Compound", question: "Without working hard, you will not prosper in life.", answer: "<b>Work hard or</b> you will not prosper in life.", bn: "কঠোর পরিশ্রম করো নতুবা জীবনে উন্নতি করতে পারবে না।", ex: "<strong>W-if-Or:</strong> <b>Without + V-ing</b> তুলে দিয়ে সরাসরি <b>Verb (Work hard) + or + বাকি অংশ</b> বসেছে।" },
+        { id: 73, ruleId: "R12", target: "Simple", question: "I saw that he was reading.", answer: "I saw <b>him reading</b>.", bn: "আমি তাকে পড়তে দেখলাম।", ex: "<strong>R.P.W:</strong> <b>that + he + was + V-ing</b> তুলে দিয়ে <b>Object (him) + V-ing (reading)</b> বসেছে।" },
+        { id: 74, ruleId: "R5", target: "Complex", question: "Ratan is too frail to move.", answer: "Ratan is <b>so</b> frail <b>that he cannot</b> move.", bn: "রতন এতই দুর্বল যে নড়াচড়া করতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে <b>so...that + he + cannot</b> বসেছে।" },
+        { id: 75, ruleId: "R12", target: "Simple", question: "I saw a boy who was speaking loudly.", answer: "I saw a boy <b>speaking</b> loudly.", bn: "আমি একটি ছেলেকে জোরে কথা বলতে দেখলাম।", ex: "<strong>R.P.W:</strong> Relative Clause-এর <b>who was</b> তুলে দিয়ে সরাসরি <b>V-ing (speaking)</b> রাখা হয়েছে।" },
+        { id: 76, ruleId: "R11", target: "Compound", question: "I am sure of his success.", answer: "I am sure <b>and</b> he will succeed.", bn: "আমি নিশ্চিত এবং সে সফল হবে।", ex: "<strong>N.W.T:</strong> <i>of his success</i>-কে ভেঙে স্বাধীন Clause (<i>he will succeed</i>) করে মাঝে <b>and</b> বসানো হয়েছে।" },
+        { id: 77, ruleId: "R4", target: "Compound", question: "Though he was rich, he led a very simple life.", answer: "He was rich <b>but</b> led a very simple life.", bn: "সে ধনী ছিল কিন্তু খুব সাধারণ জীবনযাপন করত।", ex: "<strong>BAD:</strong> <b>Though</b> তুলে দিয়ে মাঝে <b>but</b> বসেছে এবং একই Subject (he) দ্বিতীয় অংশে কমন রাখা হয়েছে।" },
+        { id: 78, ruleId: "R5", target: "Complex", question: "The boy is very weak and he cannot walk.", answer: "The boy is <b>so</b> weak <b>that</b> he cannot walk.", bn: "ছেলেটি এতই দুর্বল যে সে হাঁটতে পারে না।", ex: "<strong>Too...to:</strong> Compound-এর <b>very...and</b> বদলে Complex-এ <b>so...that</b> বসেছে।" },
+        { id: 79, ruleId: "R11", target: "Complex", question: "He confessed his crime.", answer: "He confessed <b>that he had committed a crime</b>. (অথবা: He confessed <b>that he was guilty</b>.)", bn: "সে স্বীকার করল যে সে অপরাধ করেছিল।", ex: "<strong>N.W.T:</strong> Object (<i>his crime</i>)-কে ভেঙে <b>that + Sub (he) + Past Perfect (had committed a crime)</b> করা হয়েছে।" },
+        { id: 80, ruleId: "R1", target: "Complex", question: "It was very cold, so I wore a sweater.", answer: "<b>As / Since</b> it was very cold, I wore a sweater.", bn: "যেহেতু খুব ঠান্ডা ছিল, তাই আমি সোয়েটার পরেছিলাম।", ex: "<strong>ISA-1:</strong> কারণ বোঝানোয় Compound-এর <b>so</b> তুলে দিয়ে শুরুতে <b>As / Since</b> বসানো হয়েছে।" },
+        { id: 81, ruleId: "R1", target: "Compound", question: "Being sick, I went to the doctor.", answer: "I <b>was</b> sick <b>and</b> went to the doctor.", bn: "আমি অসুস্থ ছিলাম এবং ডাক্তারের কাছে গিয়েছিলাম।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (I) এবং পরের অংশ Past (<i>went</i>) হওয়ায় <b>Being → was</b> হয়ে মাঝে <b>and</b> বসেছে।" },
+        { id: 82, ruleId: "R7", target: "Simple", question: "Unless you know the answer, you will not win.", answer: "<b>Without knowing</b> the answer, you will not win.", bn: "উত্তর জানা ছাড়া তুমি জিততে পারবে না।", ex: "<strong>W-if-Or (Exam Tip):</strong> <b>Unless</b> (<i>If you do not</i> অর্থে) থাকলে Simple-এ <b>Without + V-ing (knowing)</b> বসে।" },
+        { id: 83, ruleId: "R11", target: "Complex", question: "I know her previous success stories.", answer: "I know <b>what her previous success stories are</b>.", bn: "আমি জানি তার আগের সাফল্যের গল্পগুলো কী।", ex: "<strong>N.W.T:</strong> Object অংশটি Plural (<i>stories</i>) হওয়ায় <b>what + her previous success stories + are</b> বসেছে।" },
+        { id: 84, ruleId: "R7", target: "Compound", question: "You cannot succeed if you do not work hard.", answer: "<b>Work hard or</b> you cannot succeed.", bn: "কঠোর পরিশ্রম করো নতুবা সফল হতে পারবে না।", ex: "<strong>W-if-Or:</strong> <b>if you do not + V1</b> অংশটিকে শুরুতে এনে <b>Work hard + or + বাকি অংশ</b> করা হয়েছে।" },
+        { id: 85, ruleId: "R14", target: "Simple", question: "Neither Rahim nor his brothers are working here.", answer: "Rahim <b>and</b> his brothers are <b>not</b> working here.", bn: "রহিম এবং তার ভাইয়েরা এখানে কাজ করছে না।", ex: "<strong>B.N.A (Negative):</strong> <b>Neither...nor</b> তুলে দিয়ে দুটি Subject-কে <b>and</b> দিয়ে যুক্ত করে Verb-এর সাথে <b>not</b> বসানো হয়েছে।" },
+        { id: 86, ruleId: "R4", target: "Complex", question: "The man is rich but not happy.", answer: "<b>Though / Although</b> the man is rich, he is not happy.", bn: "যদিও লোকটি ধনী, তবুও সে সুখী নয়।", ex: "<strong>BAD:</strong> <b>but</b> তুলে দিয়ে শুরুতে <b>Though / Although</b> এবং দ্বিতীয় অংশে Subject (<i>he is</i>) যুক্ত করা হয়েছে।" },
+        { id: 87, ruleId: "R11", target: "Complex", question: "Tell me the truth.", answer: "Tell me <b>what the truth is</b>.", bn: "আমাকে বলো সত্যটা কী।", ex: "<strong>N.W.T:</strong> Object (<i>the truth</i>)-কে ভেঙে <b>what + the truth + is</b> (Noun Clause) করা হয়েছে।" },
+        { id: 88, ruleId: "R14", target: "Compound", question: "Besides being rich, he is learned.", answer: "He is <b>not only</b> rich <b>but also</b> learned.", bn: "ধনী হওয়ার পাশাপাশি সে শিক্ষিতও।", ex: "<strong>B.N.A:</strong> একই ব্যক্তির দুটি গুণ বোঝাতে <b>Besides being</b> তুলে দিয়ে <b>not only...but also</b> বসেছে।" },
+        { id: 89, ruleId: "R12", target: "Simple", question: "He kept the promise that he had made.", answer: "He kept <b>his promise</b>.", bn: "সে তার প্রতিজ্ঞা রেখেছিল।", ex: "<strong>R.P.W:</strong> অতিরিক্ত Relative Clause (<i>that he had made</i>) বাদ দিয়ে <i>the promise</i>-কে <b>his promise</b> করে Simple করা হয়েছে।" },
+        { id: 90, ruleId: "R11", target: "Complex", question: "I know him.", answer: "I know <b>who he is</b>.", bn: "আমি জানি সে কে।", ex: "<strong>N.W.T:</strong> Object (<i>him</i>) ব্যক্তি হওয়ায় সেটিকে ভেঙে <b>who + he + is</b> (Noun Clause) করা হয়েছে।" },
+        // ==================== PART 4 (Questions 91 - 120) ====================
+        { id: 91, ruleId: "R11", target: "Simple", question: "I know that he is a poet.", answer: "I know <b>him to be a poet</b>.", bn: "আমি তাকে একজন কবি হিসেবে জানি।", ex: "<strong>N.W.T:</strong> <b>that + he + is + a poet</b> তুলে দিয়ে Simple-এ <b>Object (him) + to be + a poet</b> বসেছে।" },
+        { id: 92, ruleId: "R3", target: "Simple", question: "Give me some water that I may drink.", answer: "Give me some water <b>to drink</b>.", bn: "আমাকে পান করার জন্য কিছু পানি দাও।", ex: "<strong>ISA (উদ্দেশ্য - Exam Tip):</strong> <b>that + Sub + may + V1</b> (উদ্দেশ্য) তুলে দিয়ে Simple-এ সরাসরি <b>to + V1 (to drink)</b> বসেছে।" },
+        { id: 93, ruleId: "R9", target: "Complex", question: "An industrious boy will shine in life.", answer: "A boy <b>who is industrious</b> will shine in life.", bn: "যে ছেলে পরিশ্রমী, সে জীবনে উন্নতি করবে।", ex: "<strong>Adjective যুক্ত:</strong> <i>industrious</i> বাদ দিয়ে ব্যক্তি (<i>boy</i>) বোঝানোয় <b>who + is + industrious</b> বসানো হয়েছে।" },
+        { id: 94, ruleId: "R7", target: "Compound", question: "You must give up smoking to avoid suffering.", answer: "You must give up smoking <b>or</b> you will suffer.", bn: "তোমাকে অবশ্যই ধূমপান ছাড়তে হবে নতুবা তুমি ভুগবে।", ex: "<strong>W-if-Or:</strong> নেতিবাচক ফলাফল বা সতর্কতা বোঝাতে <b>to avoid suffering</b>-কে ভেঙে <b>or + you will suffer</b> করা হয়েছে।" },
+        { id: 95, ruleId: "R7", target: "Compound", question: "If you do not do, you will die.", answer: "<b>Do or die.</b> (অথবা: <b>Do or</b> you will die.)", bn: "করো নতুবা মরো।", ex: "<strong>W-if-Or (বিশেষ নিয়ম):</strong> <b>If you do not</b> তুলে দিয়ে মূল Verb (<i>Do</i>) + <b>or</b> + <i>die</i> বসেছে।" },
+        { id: 96, ruleId: "R1", target: "Compound", question: "Sitting under the tree, he wrote a poem.", answer: "He <b>sat</b> under the tree <b>and</b> wrote a poem.", bn: "সে গাছের নিচে বসল এবং একটি কবিতা লিখল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (he) এবং পরের অংশ Past (<i>wrote</i>) হওয়ায় <b>Sitting → sat</b> হয়ে মাঝে <b>and</b> বসেছে।" },
+        { id: 97, ruleId: "R9", target: "Complex", question: "He is a meritorious boy.", answer: "He is a boy <b>who is meritorious</b>.", bn: "সে এমন একটি ছেলে যে মেধাবী।", ex: "<strong>Adjective যুক্ত:</strong> <i>meritorious</i> বাদ দিয়ে পুরোটা লিখে ব্যক্তি (<i>boy</i>) ও Present Tense হওয়ায় <b>who + is + meritorious</b> বসেছে।" },
+        { id: 98, ruleId: "R3", target: "Simple", question: "I accepted the invitation and visited the beach.", answer: "I accepted the invitation <b>to visit</b> the beach.", bn: "আমি সমুদ্রসৈকত ভ্রমণের জন্য আমন্ত্রণটি গ্রহণ করেছিলাম।", ex: "<strong>ISA (উদ্দেশ্য):</strong> আমন্ত্রণ গ্রহণের উদ্দেশ্য ছিল ভ্রমণ করা, তাই <b>and + visited</b> তুলে দিয়ে <b>to + V1 (to visit)</b> বসেছে।" },
+        { id: 99, ruleId: "R4", target: "Simple", question: "Though he was weak, he went to school.", answer: "<b>In spite of his being weak</b>, he went to school. (অথবা: <b>In spite of his weakness</b>, he went to school.)", bn: "দুর্বল হওয়া সত্ত্বেও সে স্কুলে গিয়েছিল।", ex: "<strong>BAD:</strong> <b>Though</b> তুলে দিয়ে <b>In spite of + Possessive (his) + being + Adj</b> (অথবা Noun: <i>weakness</i>) বসেছে।" },
+        { id: 100, ruleId: "R1", target: "Complex", question: "Seeing the police, the thief ran away.", answer: "<b>When / Since / As</b> the thief <b>saw</b> the police, he ran away.", bn: "যখন চোরটি পুলিশকে দেখল, তখন সে পালিয়ে গেল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (the thief) এবং পরের অংশ Past (<i>ran</i>) হওয়ায় <b>When + the thief + saw</b> বসেছে।" },
+        { id: 101, ruleId: "R9", target: "Complex", question: "Ahbab is a good student.", answer: "Ahbab is a student <b>who is good</b>.", bn: "আহবাব এমন একজন ছাত্র যে ভালো।", ex: "<strong>Adjective যুক্ত:</strong> <i>good</i> বাদ দিয়ে ব্যক্তি (<i>student</i>) বোঝানোয় <b>who + is + good</b> বসেছে।" },
+        { id: 102, ruleId: "R13", target: "Complex", question: "He called me at the time of eating.", answer: "He called me <b>when I was eating</b>.", bn: "সে আমাকে ডেকেছিল যখন আমি খাচ্ছিলাম।", ex: "<strong>T.A.S (Time):</strong> <b>at the time of + V-ing</b> থাকলে Complex-এ <b>when + Sub + was + V-ing</b> বসে (আগে Past <i>called</i> থাকায় <i>was</i>)।" },
+        { id: 103, ruleId: "R5", target: "Complex", question: "She is too weak to move.", answer: "She is <b>so</b> weak <b>that she cannot</b> move.", bn: "সে এতই দুর্বল যে নড়াচড়া করতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে <b>so...that + she + cannot</b> বসেছে।" },
+        { id: 104, ruleId: "R7", target: "Complex", question: "Work hard or you will fail.", answer: "<b>If you do not</b> work hard, you will fail.", bn: "যদি তুমি কঠোর পরিশ্রম না করো, তবে ব্যর্থ হবে।", ex: "<strong>W-if-Or:</strong> Compound-এ <b>or</b> থাকায় Complex-এ শুরুতে <b>If you do not + V1 (work hard)</b> বসেছে।" },
+        { id: 105, ruleId: "R11", target: "Simple", question: "I know where he was born.", answer: "I know <b>his birthplace</b>.", bn: "আমি তার জন্মস্থান জানি।", ex: "<strong>N.W.T:</strong> <b>where he was born</b> (স্থানবাচক Noun Clause)-কে সংক্ষেপে <b>Possessive (his) + birthplace</b> করা হয়েছে।" },
+        { id: 106, ruleId: "R11", target: "Simple", question: "That he is honest is known to all.", answer: "<b>His honesty</b> is known to all.", bn: "তার সততা সবার জানা।", ex: "<strong>N.W.T:</strong> Subject অংশে থাকা <b>That he is honest</b>-কে সংক্ষিপ্ত করে <b>Possessive (His) + Noun (honesty)</b> করা হয়েছে।" },
+        { id: 107, ruleId: "R9", target: "Simple", question: "The boy was diligent, so the teacher praised him.", answer: "The teacher praised <b>the diligent boy</b>.", bn: "শিক্ষক পরিশ্রমী ছেলেটির প্রশংসা করেছিলেন।", ex: "<strong>Adjective যুক্ত:</strong> <i>The boy was diligent</i>-এর Adjective (<i>diligent</i>)-কে সরাসরি <i>boy</i>-এর আগে বসিয়ে এক বাক্যে Simple করা হয়েছে।" },
+        { id: 108, ruleId: "R7", target: "Complex", question: "Work hard or you cannot prosper in life.", answer: "<b>If you do not</b> work hard, you cannot prosper in life. (অথবা: <b>Unless you</b> work hard, ...)", bn: "যদি তুমি কঠোর পরিশ্রম না করো, তবে জীবনে উন্নতি করতে পারবে না।", ex: "<strong>W-if-Or (Exam Tip):</strong> <b>or</b> তুলে দিয়ে শুরুতে <b>If you do not</b> অথবা <b>Unless you</b> বসিয়ে Complex করা হয়েছে।" },
+        { id: 109, ruleId: "R13", target: "Compound", question: "Twenty years ago, I was living in Paris.", answer: "<b>It was twenty years ago and</b> I was living in Paris.", bn: "এটা বিশ বছর আগের কথা এবং আমি প্যারিসে বাস করছিলাম।", ex: "<strong>T.A.S (Time):</strong> সময়ের ফ্রেজ (<i>Twenty years ago</i>)-কে আলাদা Clause (<b>It was twenty years ago</b>) করে মাঝে <b>and</b> বসানো হয়েছে।" },
+        { id: 110, ruleId: "R4", target: "Complex", question: "In spite of his working hard, he failed in the examination.", answer: "<b>Though / Although</b> he <b>worked</b> hard, he failed in the examination.", bn: "যদিও সে কঠোর পরিশ্রম করেছিল, তবুও সে পরীক্ষায় ব্যর্থ হয়েছিল।", ex: "<strong>BAD:</strong> <b>In spite of</b> তুলে দিয়ে <b>Though + he + Past Verb (worked)</b> বসেছে (দ্বিতীয় অংশে <i>failed</i> Past হওয়ায়)।" },
+        { id: 111, ruleId: "R12", target: "Complex", question: "People living in glass houses ought not to throw stones.", answer: "People <b>who live</b> in glass houses ought not to throw stones.", bn: "যারা কাঁচের ঘরে বাস করে, তাদের ঢিল ছোড়া উচিত নয়।", ex: "<strong>R.P.W:</strong> ব্যক্তিবাচক Noun (<i>People</i>)-এর পর <b>living (V-ing)</b> থাকায় <b>who + Present Verb (live)</b> বসেছে।" },
+        { id: 112, ruleId: "R14", target: "Compound", question: "Don't be a borrower. Don't be a lender.", answer: "<b>Neither</b> be a borrower <b>nor</b> be a lender.", bn: "ঋণগ্রহীতাও হয়ো না, ঋণদাতাও হয়ো না।", ex: "<strong>B.N.A (Negative):</strong> দুটি না-বোধক আদেশকে একসাথে যুক্ত করতে <b>Neither ... nor</b> ব্যবহার করে Compound করা হয়েছে।" },
+        { id: 113, ruleId: "R4", target: "Complex", question: "He is poor but happy.", answer: "<b>Though / Although</b> he is poor, he is happy.", bn: "যদিও সে দরিদ্র, তবুও সে সুখী।", ex: "<strong>BAD:</strong> <b>but</b> তুলে দিয়ে শুরুতে <b>Though / Although</b> এবং দ্বিতীয় অংশে Subject (<i>he is</i>) লেখা হয়েছে।" },
+        { id: 114, ruleId: "R9", target: "Simple", question: "He has bought a car which is expensive.", answer: "He has bought <b>an expensive car</b>.", bn: "সে একটি দামি গাড়ি কিনেছে।", ex: "<strong>Adjective যুক্ত (উল্টো):</strong> <b>which is</b> তুলে দিয়ে Adjective (<i>expensive</i>)-কে <i>car</i>-এর আগে বসানো হয়েছে (Vowel থাকায় <i>a → an</i>)।" },
+        { id: 115, ruleId: "R12", target: "Complex", question: "I lost this pen yesterday.", answer: "<b>This is the pen which</b> I lost yesterday.", bn: "এটিই সেই কলম যেটি আমি গতকাল হারিয়েছিলাম।", ex: "<strong>R.P.W:</strong> বস্তুবাচক Object (<i>this pen</i>)-কে গুরুত্ব দিয়ে <b>This is the pen + which + বাকি অংশ</b> করে Complex করা হয়েছে।" },
+        { id: 116, ruleId: "R12", target: "Complex", question: "I saw a boy crying.", answer: "I saw a boy <b>who was crying</b>.", bn: "আমি একটি ছেলেকে দেখলাম যে কাঁদছিল।", ex: "<strong>R.P.W:</strong> ব্যক্তিবাচক Object (<i>a boy</i>)-এর পর <b>crying (V-ing)</b> এবং আগে Past (<i>saw</i>) থাকায় <b>who was crying</b> বসেছে।" },
+        { id: 117, ruleId: "R12", target: "Compound", question: "He who came here is my brother.", answer: "He came here <b>and</b> he is my brother.", bn: "সে এখানে এসেছিল এবং সে আমার ভাই।", ex: "<strong>R.P.W:</strong> Relative Pronoun (<b>who</b>) তুলে দিয়ে দুটি Clause-এর মাঝে <b>and</b> বসিয়ে Compound করা হয়েছে।" },
+        { id: 118, ruleId: "R11", target: "Complex", question: "I prayed for your job.", answer: "I prayed <b>that you might get a job</b>.", bn: "আমি প্রার্থনা করেছিলাম যেন তুমি একটি চাকরি পাও।", ex: "<strong>N.W.T:</strong> <i>for your job</i>-কে ভেঙে <b>that + you + might get a job</b> (আগে Past <i>prayed</i> থাকায় <i>might</i>) করা হয়েছে।" },
+        { id: 119, ruleId: "R11", target: "Simple", question: "He admitted that he was guilty.", answer: "He admitted <b>his guilt</b>.", bn: "সে তার দোষ স্বীকার করেছিল।", ex: "<strong>N.W.T:</strong> <b>that he was guilty</b> (Noun Clause)-কে সংক্ষিপ্ত করে <b>Possessive (his) + Noun (guilt)</b> করা হয়েছে।" },
+        { id: 120, ruleId: "R6", target: "Compound", question: "You will pass if you work hard.", answer: "<b>Work hard and</b> you will pass.", bn: "কঠোর পরিশ্রম করো এবং তুমি পাস করবে।", ex: "<strong>GF-And:</strong> <b>if you work hard</b> (হ্যাঁ-বোধক শর্ত)-কে শুরুতে এনে <b>Work hard + and + you will pass</b> করা হয়েছে।" },
+        // ==================== PART 5 (Questions 121 - 150) ====================
+        { id: 121, ruleId: "R1", target: "Simple", question: "He was ill, so he missed an important meeting.", answer: "<b>Because of his being ill</b>, he missed an important meeting. (অথবা: <b>Being ill</b>, he missed an important meeting.)", bn: "অসুস্থতার কারণে সে একটি গুরুত্বপূর্ণ মিটিং মিস করেছিল।", ex: "<strong>ISA-1 (Exam Tip):</strong> দুই পাশের Subject একই (he) এবং কারণ বোঝাচ্ছে, তাই <b>Being ill</b> অথবা <b>Because of + Possessive (his) + being ill / illness</b> বসেছে।" },
+        { id: 122, ruleId: "R3", target: "Complex", question: "We eat to live.", answer: "We eat <b>so that we can</b> live.", bn: "আমরা খাই যাতে বাঁচতে পারি।", ex: "<strong>ISA (উদ্দেশ্য):</strong> Present Tense (<i>eat</i>) ও উদ্দেশ্য বোঝাতে <b>to + V1</b> থাকায় <b>so that + we + can + live</b> বসেছে।" },
+        { id: 123, ruleId: "R3", target: "Compound", question: "In order to stay healthy, you need to exercise regularly.", answer: "You need to exercise regularly <b>and you can</b> stay healthy. (অথবা: ...<b>and</b> stay healthy.)", bn: "তোমার নিয়মিত ব্যায়াম করা প্রয়োজন এবং তুমি সুস্থ থাকতে পারবে।", ex: "<strong>ISA (উদ্দেশ্য):</strong> <b>In order to</b> তুলে দিয়ে মূল কাজটি আগে এনে <b>and + Sub + can + V1</b> (অথবা সংক্ষেপে <i>and stay healthy</i>) বসেছে।" },
+        { id: 124, ruleId: "R5", target: "Complex", question: "He was too weak to attend the examination.", answer: "He was <b>so</b> weak <b>that he could not</b> attend the examination.", bn: "সে এতই দুর্বল ছিল যে পরীক্ষায় অংশগ্রহণ করতে পারেনি।", ex: "<strong>Too...to:</strong> Past Tense (<i>was</i>) থাকায় <b>too...to</b> বদলে <b>so...that + he + could not</b> বসেছে।" },
+        { id: 125, ruleId: "R7", target: "Compound", question: "In case of your failure to move, you will die.", answer: "<b>Move or</b> you will die.", bn: "নড়াচড়া করো নতুবা মারা যাবে।", ex: "<strong>W-if-Or:</strong> <i>In case of your failure to</i> (না করলে অর্থে) তুলে দিয়ে সরাসরি <b>Verb (Move) + or + you will die</b> বসেছে।" },
+        { id: 126, ruleId: "R3", target: "Simple", question: "I accepted the invitation and visited the place.", answer: "I accepted the invitation <b>to visit</b> the place.", bn: "আমি জায়গাটি ভ্রমণের জন্য আমন্ত্রণটি গ্রহণ করেছিলাম।", ex: "<strong>ISA (উদ্দেশ্য):</strong> উদ্দেশ্য বোঝাতে <b>and + visited</b> তুলে দিয়ে <b>to + V1 (to visit)</b> বসেছে।" },
+        { id: 127, ruleId: "R14", target: "Compound", question: "Besides going to the book fair, I bought a number of books.", answer: "I went to the book fair <b>and</b> bought a number of books. (অথবা: I <b>not only</b> went to the book fair <b>but also</b> bought a number of books.)", bn: "আমি বইমেলায় গিয়েছিলাম এবং অনেকগুলো বই কিনেছিলাম।", ex: "<strong>B.N.A:</strong> <b>Besides + V-ing</b> তুলে দিয়ে Past Tense অনুযায়ী <b>went ... and bought</b> (অথবা <i>not only...but also</i>) বসেছে।" },
+        { id: 128, ruleId: "R4", target: "Compound", question: "In spite of his being healthy, he is lazy.", answer: "He is healthy <b>but</b> lazy.", bn: "সে স্বাস্থ্যবান কিন্তু অলস।", ex: "<strong>BAD:</strong> <b>In spite of</b> তুলে দিয়ে <i>his being healthy → He is healthy</i> এবং বিপরীত ভাবের <b>but</b> বসেছে।" },
+        { id: 129, ruleId: "R9", target: "Complex", question: "An honest man will get his reward.", answer: "The man <b>who is honest</b> will get his reward.", bn: "যে মানুষ সৎ, সে তার পুরস্কার পাবে।", ex: "<strong>Adjective যুক্ত:</strong> <i>honest</i> বাদ দিয়ে ব্যক্তি (<i>man</i>) বোঝানোয় <b>who + is + honest</b> বসানো হয়েছে।" },
+        { id: 130, ruleId: "R3", target: "Compound", question: "You must avoid fat to lose weight.", answer: "You must avoid fat <b>and you can</b> lose weight.", bn: "তোমাকে অবশ্যই চর্বি এড়িয়ে চলতে হবে এবং তুমি ওজন কমাতে পারবে।", ex: "<strong>ISA (উদ্দেশ্য):</strong> <b>to + V1 (to lose)</b> তুলে দিয়ে Compound-এ <b>and + Sub (you) + can + V1</b> বসেছে।" },
+        { id: 131, ruleId: "R3", target: "Complex", question: "Give me some water to drink.", answer: "Give me some water <b>so that I can</b> drink.", bn: "আমাকে কিছু পানি দাও যাতে আমি পান করতে পারি।", ex: "<strong>ISA (উদ্দেশ্য):</strong> উদ্দেশ্য বোঝাতে <b>to + V1 (to drink)</b> থাকায় <b>so that + I + can + drink</b> বসেছে।" },
+        { id: 132, ruleId: "R7", target: "Complex", question: "Without reading attentively, you will not pass the examination.", answer: "<b>If you do not</b> read attentively, you will not pass the examination.", bn: "যদি তুমি মনোযোগ দিয়ে না পড়ো, তবে পরীক্ষায় পাস করবে না।", ex: "<strong>W-if-Or:</strong> <b>Without + V-ing</b> থাকলে Complex-এ <b>If you do not + V1 (read)</b> বসে।" },
+        { id: 133, ruleId: "R6", target: "Simple", question: "The old man killed the bird and brought bad luck to the crew.", answer: "<b>By killing</b> the bird, the old man brought bad luck to the crew.", bn: "পাখিটিকে হত্যা করে বৃদ্ধ লোকটি নাবিকদের জন্য দুর্ভাগ্য ডেকে এনেছিল।", ex: "<strong>GF-And / ISA-1:</strong> কাজের মাধ্যম বোঝাতে প্রথম Verb-এর আগে <b>By + V-ing (By killing)</b> এবং <b>and</b> তুলে কমা বসেছে।" },
+        { id: 134, ruleId: "R5", target: "Compound", question: "Father is too weak to walk.", answer: "Father is <b>very</b> weak <b>and he cannot</b> walk.", bn: "বাবা খুব দুর্বল এবং তিনি হাঁটতে পারেন না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে Compound-এ <b>very...and + he + cannot</b> বসেছে।" },
+        { id: 135, ruleId: "R1", target: "Complex", question: "The thief ran away seeing the police.", answer: "The thief ran away <b>when he saw</b> the police.", bn: "চোরটি পালিয়ে গেল যখন সে পুলিশকে দেখল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (the thief) এবং প্রথম অংশ Past (<i>ran</i>) হওয়ায় <b>seeing → when he saw</b> বসেছে।" },
+        { id: 136, ruleId: "R5", target: "Complex", question: "The old man is too weak to move.", answer: "The old man is <b>so</b> weak <b>that he cannot</b> move.", bn: "বৃদ্ধ লোকটি এতই দুর্বল যে নড়াচড়া করতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে <b>so...that + he + cannot</b> বসেছে।" },
+        { id: 137, ruleId: "R11", target: "Complex", question: "He admitted his guilt.", answer: "He admitted <b>that he was guilty</b>.", bn: "সে স্বীকার করেছিল যে সে দোষী ছিল।", ex: "<strong>N.W.T:</strong> Object (<i>his guilt</i>)-কে ভেঙে <b>that + he + was (Past) + guilty</b> করা হয়েছে।" },
+        { id: 138, ruleId: "R13", target: "Simple", question: "When it is spring, the cuckoo sings.", answer: "<b>In spring</b>, the cuckoo sings.", bn: "বসন্তকালে কোকিল ডাকে।", ex: "<strong>T.A.S (Season):</strong> <b>When it is + ঋতু</b> থাকলে Simple-এ সরাসরি <b>In + ঋতু (In spring)</b> বসে।" },
+        { id: 139, ruleId: "R12", target: "Simple", question: "He who came here is my brother.", answer: "<b>My brother</b> came here.", bn: "আমার ভাই এখানে এসেছিল।", ex: "<strong>R.P.W:</strong> Relative Clause (<i>He who ... is</i>) বাদ দিয়ে মূল পরিচয় (<i>My brother</i>)-কে সরাসরি Subject করে Simple করা হয়েছে।" },
+        { id: 140, ruleId: "R7", target: "Compound", question: "If you do not study well, you cannot pass the exam.", answer: "<b>Study well or</b> you cannot pass the exam.", bn: "ভালো করে পড়াশোনা করো নতুবা পরীক্ষায় পাস করতে পারবে না।", ex: "<strong>W-if-Or:</strong> <b>If you do not</b> তুলে দিয়ে সরাসরি <b>Verb (Study well) + or + বাকি অংশ</b> বসেছে।" },
+        { id: 141, ruleId: "R9", target: "Complex", question: "They are peace loving.", answer: "They are the people <b>who are peace loving</b>. (অথবা: They are the people <b>who love peace</b>.)", bn: "তারা এমন মানুষ যারা শান্তিপ্রিয়।", ex: "<strong>Adjective যুক্ত:</strong> <i>peace loving</i> Adjective-টিকে ভেঙে ব্যক্তি বোঝানোয় <b>who are peace loving / who love peace</b> করা হয়েছে।" },
+        { id: 142, ruleId: "R3", target: "Complex", question: "We work hard to attain success in our life.", answer: "We work hard <b>so that we can</b> attain success in our life.", bn: "আমরা কঠোর পরিশ্রম করি যাতে জীবনে সাফল্য অর্জন করতে পারি।", ex: "<strong>ISA (উদ্দেশ্য):</strong> Present Tense (<i>work</i>) ও <b>to + V1</b> থাকায় <b>so that + we + can + V1</b> বসেছে।" },
+        { id: 143, ruleId: "R4", target: "Simple", question: "Although he is poor, he is lazy.", answer: "<b>In spite of his being poor</b>, he is lazy. (অথবা: <b>In spite of being poor</b>, he is lazy.)", bn: "দরিদ্র হওয়া সত্ত্বেও সে অলস।", ex: "<strong>BAD:</strong> <b>Although</b> তুলে দিয়ে <b>In spite of + (his) + being + poor</b> বসেছে।" },
+        { id: 144, ruleId: "R7", target: "Compound", question: "Walk carefully lest you should fall.", answer: "Walk carefully <b>or you will</b> fall.", bn: "সাবধানে হাঁটো নতুবা পড়ে যাবে।", ex: "<strong>W-if-Or (Exam Tip):</strong> <b>lest + Sub + should</b> (সতর্কতা) থাকলে Compound-এ <b>or + Sub + will + V1</b> বসে।" },
+        { id: 145, ruleId: "R4", target: "Simple", question: "He is healthy but lazy.", answer: "<b>In spite of his being healthy</b>, he is lazy.", bn: "স্বাস্থ্যবান হওয়া সত্ত্বেও সে অলস।", ex: "<strong>BAD:</strong> <b>but</b> তুলে দিয়ে শুরুতে <b>In spite of + Possessive (his) + being + healthy</b> বসেছে।" },
+        { id: 146, ruleId: "R4", target: "Simple", question: "Although I was ill, I attended the meeting.", answer: "<b>In spite of my being ill</b>, I attended the meeting. (অথবা: <b>In spite of my illness</b>, I attended the meeting.)", bn: "অসুস্থ থাকা সত্ত্বেও আমি মিটিংয়ে উপস্থিত ছিলাম।", ex: "<strong>BAD:</strong> <b>Although</b> তুলে দিয়ে <b>In spite of + Possessive (my) + being ill / illness</b> বসেছে।" },
+        { id: 147, ruleId: "R13", target: "Compound", question: "At the age of 50 he died.", answer: "He was fifty years old <b>and</b> he died.", bn: "তার বয়স ছিল ৫০ বছর এবং তিনি মারা গিয়েছিলেন।", ex: "<strong>T.A.S (Age):</strong> <b>At the age of 50</b>-কে পূর্ণাঙ্গ Clause (<i>He was fifty years old</i>) করে মাঝে <b>and</b> বসানো হয়েছে।" },
+        { id: 148, ruleId: "R1", target: "Simple", question: "We started early. We arrived in time.", answer: "<b>Starting</b> early, we arrived in time.", bn: "তাড়াতাড়ি রওনা দিয়ে আমরা সময়মতো পৌঁছালাম।", ex: "<strong>ISA-1:</strong> দুই বাক্যের Subject একই (We), তাই প্রথম Verb (<i>started</i>)-এর সাথে <b>ing (Starting)</b> যুক্ত করে একটি Simple বাক্য করা হয়েছে।" },
+        { id: 149, ruleId: "R1", target: "Compound", question: "As he was ill, he did not go to school.", answer: "He was ill <b>and</b> did not go to school.", bn: "সে অসুস্থ ছিল এবং স্কুলে যায়নি।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (he), তাই <b>As</b> তুলে দিয়ে মাঝে <b>and</b> বসেছে এবং দ্বিতীয় Subject কমন রাখা হয়েছে।" },
+        { id: 150, ruleId: "R4", target: "Compound", question: "In spite of his wealth, he is unhappy.", answer: "He is wealthy <b>but</b> unhappy.", bn: "সে সম্পদশালী কিন্তু অসুখী।", ex: "<strong>BAD:</strong> <b>In spite of</b> তুলে দিয়ে Noun (<i>wealth</i>)-কে Adjective (<i>wealthy</i>) করে মাঝে <b>but</b> বসানো হয়েছে।" },
+        // ==================== PART 6 (Questions 151 - 169 - FINAL) ====================
+        { id: 151, ruleId: "R7", target: "Complex", question: "Work hard or you cannot prosper.", answer: "<b>If you do not</b> work hard, you cannot prosper.", bn: "যদি তুমি কঠোর পরিশ্রম না করো, তবে উন্নতি করতে পারবে না।", ex: "<strong>W-if-Or:</strong> Compound-এ <b>or</b> থাকায় Complex-এ শুরুতে <b>If you do not + V1 (work hard)</b> বসেছে।" },
+        { id: 152, ruleId: "R9", target: "Complex", question: "He has a good memory.", answer: "He has a memory <b>which is good</b>.", bn: "তার একটি স্মৃতিশক্তি আছে যেটি ভালো।", ex: "<strong>Adjective যুক্ত:</strong> <i>good</i> বাদ দিয়ে বস্তু/ধারণা (<i>memory</i>) ও Present Tense হওয়ায় <b>which + is + good</b> বসেছে।" },
+        { id: 153, ruleId: "R1", target: "Compound", question: "He failed his driving test.", answer: "He performed poorly in his driving test <b>and</b> was given a fail. (অথবা: He took his driving test <b>and</b> failed.)", bn: "সে তার ড্রাইভিং টেস্টে খারাপ করেছিল এবং ফেল করেছিল।", ex: "<strong>ISA-1 (সাধারণ Compound):</strong> একটি Simple বাক্যকে অর্থ অনুযায়ী দুটি স্বাধীন Clause-এ ভেঙে মাঝখানে <b>and</b> বসানো হয়েছে।" },
+        { id: 154, ruleId: "R7", target: "Complex", question: "Waste not, want not.", answer: "<b>If you do not</b> waste, you will not be in want.", bn: "অপচয় না করলে অভাব হবে না।", ex: "<strong>W-if-Or:</strong> প্রবাদ বাক্যটিতে না-বোধক শর্ত বোঝাচ্ছে, তাই শুরুতে <b>If you do not + waste</b> এবং পরের অংশে <b>you will not be in want</b> বসেছে।" },
+        { id: 155, ruleId: "R11", target: "Compound", question: "We can prove that the earth is round.", answer: "The earth is round <b>and</b> we can prove it.", bn: "পৃথিবী গোলাকার এবং আমরা তা প্রমাণ করতে পারি।", ex: "<strong>N.W.T:</strong> <b>that</b> তুলে দিয়ে <i>The earth is round</i>-কে আগে এনে মাঝখানে <b>and</b> দিয়ে দুটি Clause যুক্ত করা হয়েছে।" },
+        { id: 156, ruleId: "R11", target: "Simple", question: "I do not know where he was born.", answer: "I do not know <b>his birthplace</b>.", bn: "আমি তার জন্মস্থান জানি না।", ex: "<strong>N.W.T:</strong> <b>where he was born</b> (স্থানবাচক Noun Clause)-কে সংক্ষেপে <b>Possessive (his) + birthplace</b> করা হয়েছে।" },
+        { id: 157, ruleId: "R5", target: "Compound", question: "He is too weak to walk.", answer: "He is <b>very</b> weak <b>and he cannot</b> walk.", bn: "সে খুব দুর্বল এবং হাঁটতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে Compound-এ <b>very...and + he + cannot</b> বসেছে।" },
+        { id: 158, ruleId: "R9", target: "Complex", question: "He is a rich man.", answer: "He is a man <b>who is rich</b>.", bn: "সে এমন একজন মানুষ যে ধনী।", ex: "<strong>Adjective যুক্ত:</strong> <i>rich</i> বাদ দিয়ে ব্যক্তি (<i>man</i>) ও Present Tense হওয়ায় <b>who + is + rich</b> বসেছে।" },
+        { id: 159, ruleId: "R9", target: "Compound", question: "I know this old man.", answer: "This is an old man <b>and</b> I know him.", bn: "ইনি একজন বৃদ্ধ মানুষ এবং আমি তাঁকে চিনি।", ex: "<strong>সাধারণ Compound:</strong> বাক্যটিকে দুটি স্বাধীন Clause-এ ভেঙে মাঝখানে <b>and</b> বসিয়ে Compound করা হয়েছে।" },
+        { id: 160, ruleId: "R5", target: "Complex", question: "This boy is too weak to walk.", answer: "This boy is <b>so</b> weak <b>that he cannot</b> walk.", bn: "এই ছেলেটি এতই দুর্বল যে হাঁটতে পারে না।", ex: "<strong>Too...to:</strong> Present Tense (<i>is</i>) থাকায় <b>too...to</b> বদলে <b>so...that + he + cannot</b> বসেছে।" },
+        { id: 161, ruleId: "R7", target: "Compound", question: "If you do not move, you will die.", answer: "<b>Move or</b> you will die. (অথবা: <b>Move or die.</b>)", bn: "নড়াচড়া করো নতুবা মারা যাবে।", ex: "<strong>W-if-Or:</strong> <b>If you do not</b> তুলে দিয়ে সরাসরি <b>Verb (Move) + or + you will die</b> বসেছে।" },
+        { id: 162, ruleId: "R1", target: "Simple", question: "When the dog found me, it acted crazy.", answer: "<b>Finding</b> me, the dog acted crazy.", bn: "আমাকে দেখে কুকুরটি পাগলের মতো আচরণ করল।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (the dog), তাই <b>When + Subject</b> বাদ দিয়ে প্রথম Verb (<i>found</i>)-এর সাথে <b>ing (Finding)</b> বসেছে।" },
+        { id: 163, ruleId: "R11", target: "Compound", question: "I am sure it is a mistake.", answer: "I am sure <b>and</b> it is a mistake.", bn: "আমি নিশ্চিত এবং এটি একটি ভুল।", ex: "<strong>N.W.T:</strong> দুটি অংশের মাঝে <b>and</b> বসিয়ে দুটি স্বাধীন Clause হিসেবে Compound করা হয়েছে।" },
+        { id: 164, ruleId: "R11", target: "Complex", question: "I know his birthplace.", answer: "I know <b>where he was born</b>. (অথবা: I know <b>the place where he was born</b>.)", bn: "আমি জানি সে কোথায় জন্মেছিল।", ex: "<strong>N.W.T:</strong> স্থানবাচক Noun (<i>his birthplace</i>)-কে ভেঙে <b>where he was born</b> (Noun Clause) করা হয়েছে।" },
+        { id: 165, ruleId: "R1", target: "Complex", question: "Something is done and it cannot be undone.", answer: "<b>When</b> something is done, it cannot be undone.", bn: "কোনো কিছু একবার হয়ে গেলে তা আর ফিরিয়ে আনা যায় না।", ex: "<strong>ISA-1:</strong> দুই পাশের Subject একই (something/it), তাই <b>and</b> তুলে দিয়ে শুরুতে <b>When</b> বসিয়ে Complex করা হয়েছে।" },
+        { id: 166, ruleId: "R11", target: "Simple", question: "He was involved in dacoity and he confessed it.", answer: "He confessed <b>to being involved</b> in dacoity.", bn: "সে ডাকাতিতে জড়িত থাকার কথা স্বীকার করেছিল।", ex: "<strong>N.W.T:</strong> <b>confessed</b>-এর পর <i>to + V-ing (being involved)</i> ব্যবহার করে দুটি Clause-কে এক বাক্যে Simple করা হয়েছে।" },
+        { id: 167, ruleId: "R11", target: "Compound", question: "What is lotted cannot be blotted.", answer: "It is lotted <b>and</b> cannot be blotted.", bn: "ভাগ্যের লিখন না যায় খণ্ডন।", ex: "<strong>N.W.T:</strong> <b>What</b> তুলে দিয়ে শুরুতে <b>It</b> বসিয়ে দুটি অংশের মাঝে <b>and</b> দিয়ে Compound করা হয়েছে।" },
+        { id: 168, ruleId: "R9", target: "Simple", question: "The woman who is arrested is a spy.", answer: "<b>The arrested woman</b> is a spy.", bn: "গ্রেপ্তার হওয়া মহিলাটি একজন গুপ্তচর।", ex: "<strong>Adjective যুক্ত (উল্টো):</strong> <b>who is</b> তুলে দিয়ে Past Participle Adjective (<i>arrested</i>)-কে সরাসরি <i>woman</i>-এর আগে বসানো হয়েছে।" },
+        { id: 169, ruleId: "R8", target: "Complex", question: "The porter was very fortunate.", answer: "<b>It was</b> the porter <b>who</b> was very fortunate.", bn: "কুলিটি খুবই ভাগ্যবান ছিল।", ex: "<strong>It is...who/which:</strong> Past Tense (<i>was</i>) ও ব্যক্তি (<i>the porter</i>) হওয়ায় <b>It was + the porter + who + বাকি অংশ</b> বসেছে।" }
+
+         
+                   ];
+
+            // =================================================================
+            // 4. APPLICATION STATE & DOM REFERENCES
+            // =================================================================
+            var FAV_KEY = "scc_ios_master_favs_v3";
+            var favorites = [];
+            try {
+                var rawFav = safeGet(FAV_KEY);
+                if (rawFav) {
+                    var parsedFav = JSON.parse(rawFav);
+                    if (Array.isArray(parsedFav)) favorites = parsedFav;
+                }
+            } catch (e) { favorites = []; }
+
+            var state = {
+                tab: "rules",          // 'rules' | 'all' | 'fav' | 'random'
+                activeRuleId: null,    // e.g. 'R1' when inside Rule Detail View
+                allFilter: "all",      // 'all' | 'Simple' | 'Complex' | 'Compound'
+                revealAll: false,
+                savedRulesScroll: 0,
+                lastRandomId: null
+            };
+
+            var appContent = document.getElementById("appContent");
+            var spotlightSheet = document.getElementById("spotlightSheet");
+            var searchInput = document.getElementById("searchInput");
+            var searchCloseBtn = document.getElementById("searchCloseBtn");
+            var rocketWrap = document.getElementById("rocketWrap");
+            var rocketTrigger = document.getElementById("rocketTrigger");
+            var jumpModal = document.getElementById("jumpModal");
+            var jumpModalSub = document.getElementById("jumpModalSub");
+            var jumpNumberInput = document.getElementById("jumpNumberInput");
+            var dockFavLabel = document.getElementById("dockFavLabel");
+
+            function updateFavBadge() {
+                dockFavLabel.textContent = favorites.length > 0 ? ("প্রিয় (" + toBnNum(favorites.length) + ")") : "প্রিয়";
+            }
+
+            function setDockActive(tabName) {
+                var items = document.querySelectorAll(".dock-item");
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].getAttribute("data-tab") === "search") continue;
+                    items[i].classList.toggle("active", items[i].getAttribute("data-tab") === tabName);
+                }
+            }
+
+            // =================================================================
+            // 5. HTML BUILDERS (COMPACT FORMULA BOX & EXAM-STYLE QUESTION CARD)
+            // =================================================================
+            function buildFormulaBoxHTML(rule) {
+                var rows = "";
+                for (var i = 0; i < rule.formulas.length; i++) {
+                    var f = rule.formulas[i];
+                    rows +=
+                        '<div class="f-row">' +
+                            '<span class="f-tag f-tag-' + f.type + '">' + f.label + '</span>' +
+                            '<span class="f-text">' + f.text + '</span>' +
+                        '</div>';
+                }
+                return '<div class="formula-box">' + rows + '</div>';
+            }
+
+            function buildQuestionCardHTML(item, serialNum, isRandom) {
+                var isFav = favorites.indexOf(item.id) !== -1;
+                var rule = ruleMap[item.ruleId];
+                var shortCode = rule ? rule.shortName : item.ruleId;
+                var revealedCls = state.revealAll ? " revealed show-ex" : "";
+                var bekkhaTxt = state.revealAll ? "🔼 লুকান" : "💡 ব্যাখ্যা";
+
+                return (
+                    '<article class="q-card' + revealedCls + '" id="qcard-' + serialNum + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-text-wrap">' +
+                                '<span class="q-num">#' + serialNum + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-bracket qb-' + item.target + '">(' + item.target + ')</span>' +
+                                '<button type="button" class="rule-shortcut-pill" data-open-rule="' + item.ruleId + '" title="রুলটি দেখুন">' + shortCode + '</button>' +
+                            '</div>' +
+                            '<button type="button" class="fav-btn' + (isFav ? ' is-fav' : '') + '" data-fav-id="' + item.id + '" aria-label="Favorite">' +
+                                '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (isFav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2">' +
+                                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+
+                        '<div class="tap-hint">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>' +
+
+                        '<div class="reveal-box">' +
+                            '<div class="ans-card ans-' + item.target + '">' +
+                                '<span class="ans-label">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="meaning-bar">' +
+                                '<div class="bn-text">🇧🇩 ' + item.bn + '</div>' +
+                                '<button type="button" class="bekkha-btn">' + bekkhaTxt + '</button>' +
+                            '</div>' +
+                            '<div class="bekkha-panel">' + item.ex + '</div>' +
+                        '</div>' +
+
+                        (isRandom
+                            ? '<button type="button" class="random-btn" id="nextRandomBtn">🎲 নতুন প্রশ্ন</button>'
+                            : '') +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHub(restoreScroll) {
+                state.activeRuleId = null;
+
+                var html =
+                    '<div class="hub-top">' +
+                        '<div>' +
+                            '<h1 class="hub-title">Simple, Complex &amp; Compound</h1>' +
+                            '<p class="hub-sub">১৪টি মাস্টার রুল • ট্যাপ করে বিস্তারিত ও প্র্যাকটিস দেখুন</p>' +
+                        '</div>' +
+                        '<div class="legend-row">' +
+                            '<span class="legend-chip lc-s">Simple</span>' +
+                            '<span class="legend-chip lc-cx">Complex</span>' +
+                            '<span class="legend-chip lc-cp">Compound</span>' +
+                        '</div>' +
+                    '</div>';
+
+                masterRules.forEach(function (rule) {
+                    var qCount = transformationData.filter(function (q) { return q.ruleId === rule.ruleId; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.ruleId + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-head-top">' +
+                                    '<span class="rule-grad-badge ' + rule.grad + '">' + rule.numLabel + ' • ' + rule.shortName + '</span>' +
+                                    (rule.isNew ? '<span class="new-pill">নতুন</span>' : '') +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                                '<p class="rule-subtitle">' + rule.subtitle + '</p>' +
+                            '</div>' +
+                            buildFormulaBoxHTML(rule) +
+                            '<div class="rule-footer">' +
+                                '<span class="q-count-badge">' + toBnNum(qCount) + 'টি প্রশ্ন</span>' +
+                                '<span class="rule-open-link">বিস্তারিত ও প্র্যাকটিস ›</span>' +
+                            '</div>' +
+                        '</section>';
+                });
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = restoreScroll ? state.savedRulesScroll : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                var rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.savedRulesScroll = appContent.scrollTop;
+                }
+                var prevScroll = appContent.scrollTop;
+                state.activeRuleId = ruleId;
+
+                var questions = transformationData.filter(function (q) { return q.ruleId === ruleId; });
+
+                var html =
+                    '<div class="sticky-nav">' +
+                        '<button type="button" class="glass-pill" id="backToRulesBtn">‹ ভিজ্যুয়াল রুলস</button>' +
+                        '<button type="button" class="glass-pill reveal-toggle' + (state.revealAll ? ' active' : '') + '" id="ruleRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-head-top">' +
+                                '<span class="rule-grad-badge ' + rule.grad + '">' + rule.numLabel + ' • ' + rule.shortName + '</span>' +
+                                (rule.isNew ? '<span class="new-pill">নতুন</span>' : '') +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '<p class="rule-subtitle">' + rule.subtitle + '</p>' +
+                        '</div>' +
+                        buildFormulaBoxHTML(rule) +
+                    '</section>' +
+
+                    /* Collapsible Handwritten Details Toggle (Starts Collapsed!) */
+                    '<button type="button" class="details-toggle-btn" id="toggleRuleDetailsBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="details-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="handwritten-note-box" id="ruleDetailsBox">' +
+                        rule.detailHTML +
+                    '</div>' +
+
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">📝 এই নিয়মের প্রশ্নাবলি (ডাটাবেজ)</span>' +
+                        '<span class="section-bar-sub">' + toBnNum(questions.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (questions.length === 0) {
+                    html += '<div class="empty-msg">এই নিয়মের ডাটাবেজে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div>';
+                } else {
+                    questions.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllQuestions(keepScroll) {
+                state.activeRuleId = null;
+                var prevScroll = appContent.scrollTop;
+
+                var cAll = transformationData.length;
+                var cS = transformationData.filter(function (q) { return q.target === "Simple"; }).length;
+                var cCx = transformationData.filter(function (q) { return q.target === "Complex"; }).length;
+                var cCp = transformationData.filter(function (q) { return q.target === "Compound"; }).length;
+
+                var list = transformationData.filter(function (q) {
+                    return state.allFilter === "all" ? true : q.target === state.allFilter;
+                });
+
+                var html =
+                    '<div class="filter-bar">' +
+                        '<div class="filter-group">' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + cAll + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Simple' ? ' active-Simple' : '') + '" data-filter="Simple">Simple (' + cS + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Complex' ? ' active-Complex' : '') + '" data-filter="Complex">Complex (' + cCx + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Compound' ? ' active-Compound' : '') + '" data-filter="Compound">Compound (' + cCp + ')</button>' +
+                        '</div>' +
+                        '<button type="button" class="mini-reveal-btn' + (state.revealAll ? ' active' : '') + '" id="listRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-msg">কোনো প্রশ্ন পাওয়া যায়নি।</div>';
+                } else {
+                    list.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderFavorites() {
+                state.activeRuleId = null;
+                var favList = transformationData.filter(function (q) {
+                    return favorites.indexOf(q.id) !== -1;
+                });
+
+                var html =
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">⭐ প্রিয় প্রশ্নসমূহ (' + toBnNum(favList.length) + 'টি)</span>' +
+                        '<button type="button" class="mini-reveal-btn' + (state.revealAll ? ' active' : '') + '" id="favRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>';
+
+                if (favList.length === 0) {
+                    html += '<div class="empty-msg">এখনো কোনো প্রশ্ন প্রিয় তালিকায় যোগ করা হয়নি।<br>যেকোনো প্রশ্নের ডানপাশের ⭐ স্টার বাটনে ট্যাপ করে সেভ করুন।</div>';
+                } else {
+                    favList.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = 0;
+            }
+
+            function renderRandomQuestion() {
+                state.activeRuleId = null;
+                state.revealAll = false;
+                if (transformationData.length === 0) {
+                    appContent.innerHTML = '<div class="empty-msg">ডাটাবেজে কোনো প্রশ্ন নেই।</div>';
+                    return;
+                }
+
+                var idx = Math.floor(Math.random() * transformationData.length);
+                if (transformationData.length > 1 && transformationData[idx].id === state.lastRandomId) {
+                    idx = (idx + 1) % transformationData.length;
+                }
+                var item = transformationData[idx];
+                state.lastRandomId = item.id;
+
+                var html =
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">🎲 র‍্যান্ডম চ্যালেঞ্জ</span>' +
+                        '<span class="section-bar-sub">আগে নিজে ভাবুন, তারপর ট্যাপ করুন</span>' +
+                    '</div>' +
+                    buildQuestionCardHTML(item, idx + 1, true);
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = 0;
+            }
+
+            function renderSearchResults(rawQuery) {
+                var qText = rawQuery.trim().toLowerCase();
+                if (!qText) {
+                    renderCurrentTab();
+                    return;
+                }
+
+                var matchedRules = masterRules.filter(function (r) {
+                    return (
+                        r.shortName.toLowerCase().indexOf(qText) !== -1 ||
+                        r.title.toLowerCase().indexOf(qText) !== -1 ||
+                        r.subtitle.toLowerCase().indexOf(qText) !== -1 ||
+                        r.keywords.some(function (k) { return k.toLowerCase().indexOf(qText) !== -1; })
+                    );
+                });
+
+                var matchedQuestions = transformationData.filter(function (item) {
+                    var r = ruleMap[item.ruleId];
+                    var rShort = r ? r.shortName.toLowerCase() : "";
+                    return (
+                        item.question.toLowerCase().indexOf(qText) !== -1 ||
+                        item.answer.toLowerCase().indexOf(qText) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qText) !== -1 ||
+                        item.target.toLowerCase().indexOf(qText) !== -1 ||
+                        rShort.indexOf(qText) !== -1 ||
+                        String(item.id) === qText
+                    );
+                });
+
+                var safeLabel = rawQuery.trim().replace(/</g, "&lt;");
+                var html =
+                    '<div class="section-bar" style="padding-top:52px;">' +
+                        '<span class="section-bar-title">🔍 "' + safeLabel + '"</span>' +
+                        '<span class="section-bar-sub">' + toBnNum(matchedRules.length) + ' রুল • ' + toBnNum(matchedQuestions.length) + ' প্রশ্ন</span>' +
+                    '</div>';
+
+                matchedRules.forEach(function (rule) {
+                    var qCount = transformationData.filter(function (q) { return q.ruleId === rule.ruleId; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.ruleId + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-head-top">' +
+                                    '<span class="rule-grad-badge ' + rule.grad + '">' + rule.numLabel + ' • ' + rule.shortName + '</span>' +
+                                    '<span class="q-count-badge">' + toBnNum(qCount) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '</div>' +
+                            buildFormulaBoxHTML(rule) +
+                        '</section>';
+                });
+
+                matchedQuestions.forEach(function (q, idx) {
+                    html += buildQuestionCardHTML(q, idx + 1, false);
+                });
+
+                if (matchedRules.length === 0 && matchedQuestions.length === 0) {
+                    html += '<div class="empty-msg">কোনো রুল বা প্রশ্ন পাওয়া যায়নি।</div>';
+                }
+
+                appContent.innerHTML = html;
+            }
+
+            function renderCurrentTab() {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, false);
+                    else renderRulesHub(false);
+                } else if (state.tab === "all") {
+                    renderAllQuestions(false);
+                } else if (state.tab === "fav") {
+                    renderFavorites();
+                } else if (state.tab === "random") {
+                    renderRandomQuestion();
+                }
+            }
+
+            // =================================================================
+            // 7. EVENT HANDLERS (DELEGATED FOR FAST, BUG-FREE INTERACTION)
+            // =================================================================
+            appContent.addEventListener("click", function (e) {
+                var el = e.target;
+
+                // Back to Rules Hub
+                if (el.closest("#backToRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHub(true);
+                    else renderCurrentTab();
+                    return;
+                }
+
+                // Reveal All toggles
+                if (el.closest("#ruleRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+                if (el.closest("#listRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderAllQuestions(true);
+                    return;
+                }
+                if (el.closest("#favRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderFavorites();
+                    return;
+                }
+
+                // Collapsible Handwritten Rule Details Toggle
+                var detBtn = el.closest("#toggleRuleDetailsBtn");
+                if (detBtn) {
+                    var box = document.getElementById("ruleDetailsBox");
+                    if (box) {
+                        var isOpen = box.classList.toggle("open");
+                        detBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Filter Pills on All Questions
+                var fBtn = el.closest(".filter-pill");
+                if (fBtn) {
+                    state.allFilter = fBtn.getAttribute("data-filter");
+                    renderAllQuestions(false);
+                    return;
+                }
+
+                // Next Random Question
+                if (el.closest("#nextRandomBtn")) {
+                    e.stopPropagation();
+                    renderRandomQuestion();
+                    return;
+                }
+
+                // Favorite Star Toggle
+                var favBtn = el.closest(".fav-btn");
+                if (favBtn) {
+                    e.stopPropagation();
+                    var qid = Number(favBtn.getAttribute("data-fav-id"));
+                    var idx = favorites.indexOf(qid);
+                    var svg = favBtn.querySelector("svg");
+                    if (idx !== -1) {
+                        favorites.splice(idx, 1);
+                        favBtn.classList.remove("is-fav");
+                        if (svg) svg.setAttribute("fill", "none");
+                    } else {
+                        favorites.push(qid);
+                        favBtn.classList.add("is-fav");
+                        if (svg) svg.setAttribute("fill", "currentColor");
+                    }
+                    safeSet(FAV_KEY, JSON.stringify(favorites));
+                    updateFavBadge();
+                    if (state.tab === "fav" && !state.activeRuleId && !searchInput.value.trim()) {
+                        renderFavorites();
+                    }
+                    return;
+                }
+
+                // Inline Purple Rule Shortcut Pill (Appears after card tap)
+                var pill = el.closest(".rule-shortcut-pill");
+                if (pill) {
+                    e.stopPropagation();
+                    var targetRuleId = pill.getAttribute("data-open-rule");
+                    closeSearch(false);
+                    state.revealAll = false;
+                    renderRuleDetail(targetRuleId, false);
+                    return;
+                }
+
+                // Explanation ("💡 ব্যাখ্যা") Button
+                var bBtn = el.closest(".bekkha-btn");
+                if (bBtn) {
+                    e.stopPropagation();
+                    var card = bBtn.closest(".q-card");
+                    if (card) {
+                        var shown = card.classList.toggle("show-ex");
+                        bBtn.textContent = shown ? "🔼 লুকান" : "💡 ব্যাখ্যা";
+                    }
+                    return;
+                }
+
+                // Do not collapse card when selecting text inside explanation
+                if (el.closest(".bekkha-panel")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Clicking a Compact Rule Card on Hub / Search
+                var rCard = el.closest(".rule-card.clickable");
+                if (rCard) {
+                    var openId = rCard.getAttribute("data-open-rule");
+                    closeSearch(false);
+                    state.revealAll = false;
+                    renderRuleDetail(openId, false);
+                    return;
+                }
+
+                // Tapping a Question Card -> Toggle Reveal
+                var qCard = el.closest(".q-card");
+                if (qCard) {
+                    if (qCard.classList.contains("revealed")) {
+                        qCard.classList.remove("revealed", "show-ex");
+                        var btn = qCard.querySelector(".bekkha-btn");
+                        if (btn) btn.textContent = "💡 ব্যাখ্যা";
+                    } else {
+                        qCard.classList.add("revealed");
+                    }
+                }
+            });
+
+            // Bottom Liquid Glass Dock
+            document.querySelector(".ios-dock").addEventListener("click", function (e) {
+                var item = e.target.closest(".dock-item");
+                if (!item) return;
+                var tab = item.getAttribute("data-tab");
+
+                if (tab === "search") {
+                    toggleSearch();
+                    return;
+                }
+
+                closeSearch(false);
+                state.tab = tab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                setDockActive(tab);
+                renderCurrentTab();
+            });
+
+            // Spotlight Search
+            function toggleSearch() {
+                var isOpen = spotlightSheet.classList.toggle("open");
+                document.getElementById("dockSearch").classList.toggle("active", isOpen);
+                if (isOpen) {
+                    setTimeout(function () { searchInput.focus(); }, 120);
+                } else if (searchInput.value) {
+                    searchInput.value = "";
+                    renderCurrentTab();
+                }
+            }
+
+            function closeSearch(shouldRerender) {
+                spotlightSheet.classList.remove("open");
+                document.getElementById("dockSearch").classList.remove("active");
+                if (searchInput.value) {
+                    searchInput.value = "";
+                    if (shouldRerender) renderCurrentTab();
+                }
+            }
+
+            searchInput.addEventListener("input", function () {
+                renderSearchResults(searchInput.value);
+            });
+            searchCloseBtn.addEventListener("click", function () {
+                closeSearch(true);
+            });
+
+            // Rocket Menu
+            rocketTrigger.addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.toggle("open");
+            });
+
+            document.getElementById("rocketTopBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                appContent.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            document.getElementById("rocketBottomBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                appContent.scrollTo({ top: appContent.scrollHeight, behavior: "smooth" });
+            });
+
+            document.getElementById("rocketJumpBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                jumpModalSub.textContent = "১ থেকে " + toBnNum(transformationData.length) + " এর মধ্যে নাম্বার লিখুন";
+                jumpNumberInput.max = String(transformationData.length);
+                jumpModal.classList.add("open");
+                setTimeout(function () { jumpNumberInput.focus(); }, 120);
+            });
+
+            function closeJumpModal() {
+                jumpModal.classList.remove("open");
+                jumpNumberInput.value = "";
+            }
+
+            function confirmJump() {
+                var num = parseInt(jumpNumberInput.value, 10);
+                closeJumpModal();
+                if (!num || num < 1 || num > transformationData.length) return;
+
+                closeSearch(false);
+                state.tab = "all";
+                state.allFilter = "all";
+                state.activeRuleId = null;
+                setDockActive("all");
+                renderAllQuestions(false);
+
+                setTimeout(function () {
+                    var targetCard = document.getElementById("qcard-" + num);
+                    if (targetCard) {
+                        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                        targetCard.style.borderColor = "#60a5fa";
+                        setTimeout(function () { targetCard.style.borderColor = ""; }, 1400);
+                    }
+                }, 90);
+            }
+
+            document.getElementById("jumpCancelBtn").addEventListener("click", closeJumpModal);
+            document.getElementById("jumpConfirmBtn").addEventListener("click", confirmJump);
+            jumpNumberInput.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") confirmJump();
+            });
+            jumpModal.addEventListener("click", function (e) {
+                if (e.target === jumpModal) closeJumpModal();
+            });
+
+            document.addEventListener("click", function () {
+                rocketWrap.classList.remove("open");
+            });
+
+            // =================================================================
+            // 8. INITIALIZE APP
+            // =================================================================
+            function init() {
+                updateFavBadge();
+                renderRulesHub(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
