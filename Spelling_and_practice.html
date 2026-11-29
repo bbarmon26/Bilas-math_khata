@@ -415,6 +415,7 @@
         
     </div>
 
+
 <script>
     // Database with Bengali and English Spelling Correction Sets
     const db = [
@@ -1214,7 +1215,7 @@
             searchInput.placeholder = "বানান খুঁজুন...";
         }
 
-        renderStudyList();
+        renderStudyList(searchInput.value.trim());
         studyListDom.scrollTo({ top: 0 });
     }
 
@@ -1222,10 +1223,19 @@
         return db.filter(item => (item.lang || 'bn') === currentLang);
     }
 
-    function getFavs() { return JSON.parse(localStorage.getItem('bilas_favs') || '[]'); }
-    function setFavs(favs) { localStorage.setItem('bilas_favs', JSON.stringify(favs)); }
-    function getLastRead() { return localStorage.getItem('bilas_last_read'); }
-    function setLastRead(id) { localStorage.setItem('bilas_last_read', id); }
+    // বাংলা ও ইংরেজির জন্য আলাদা আলাদা ফেভারিট এবং লাস্ট রিড সেভ হবে
+    function getFavs() { 
+        return JSON.parse(localStorage.getItem('bilas_favs_' + currentLang) || '[]'); 
+    }
+    function setFavs(favs) { 
+        localStorage.setItem('bilas_favs_' + currentLang, JSON.stringify(favs)); 
+    }
+    function getLastRead() { 
+        return localStorage.getItem('bilas_last_read_' + currentLang); 
+    }
+    function setLastRead(id) { 
+        localStorage.setItem('bilas_last_read_' + currentLang, id); 
+    }
 
     function renderStudyList(filterText = '') {
         studyListDom.innerHTML = '';
@@ -1297,12 +1307,17 @@
         if (favs.includes(id)) {
             favs = favs.filter(fid => fid !== id);
             starElement.classList.remove('active');
-            if(showingFavsOnly) renderStudyList();
         } else {
             favs.push(id);
             starElement.classList.add('active');
         }
+        
+        // আগে সেভ করে তারপর লিস্ট আপডেট করা হচ্ছে
         setFavs(favs);
+        
+        if (showingFavsOnly) {
+            renderStudyList(document.getElementById('searchInput').value.trim());
+        }
     }
 
     function filterStudyList() {
@@ -1320,7 +1335,7 @@
             favBtn.style.background = 'rgba(251, 191, 36, 0.08)';
             favBtn.style.borderColor = 'var(--glass-border)';
         }
-        renderStudyList(document.getElementById('searchInput').value);
+        renderStudyList(document.getElementById('searchInput').value.trim());
     }
 
     function goToLastRead() {
