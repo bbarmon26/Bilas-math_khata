@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f1218;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Degree (মাত্রা) | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME (100% SELF-CONTAINED, ZERO EXTERNAL CDN)
+           ===================================================================== */
+        :root {
+            --bg-main: #0f1218;
+            --bg-card: #171c26;
+            --bg-card-revealed: #1c2230;
+            --bg-formula: #12161f;
+            --border-card: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-primary: #e8edf5;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Semantic Degree Colors */
+            --c-pos: #34d399;
+            --bg-pos: rgba(52, 211, 153, 0.12);
+            --bd-pos: rgba(52, 211, 153, 0.28);
+
+            --c-comp: #38bdf8;
+            --bg-comp: rgba(56, 189, 248, 0.12);
+            --bd-comp: rgba(56, 189, 248, 0.28);
+
+            --c-sup: #fb7185;
+            --bg-sup: rgba(251, 113, 133, 0.12);
+            --bd-sup: rgba(251, 113, 133, 0.28);
+
+            --c-purple: #c084fc;
+            --bg-purple: rgba(192, 132, 252, 0.16);
+            --bd-purple: rgba(192, 132, 252, 0.34);
+
+            --c-amber: #fbbf24;
+            --bg-amber: rgba(251, 191, 36, 0.08);
+            --bd-amber: rgba(251, 191, 36, 0.30);
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: #0f1218;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* =====================================================================
+           2. APP LAYOUT & BUTTERY SMOOTH 60FPS SCROLL CONTAINER
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .list-container {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 14px 120px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .list-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Compact Hub Title Row */
+        .hub-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 2px 4px 14px 4px;
+        }
+        .hub-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .hub-sub {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .legend-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .lc-pos { background: var(--bg-pos); color: var(--c-pos); border: 1px solid var(--bd-pos); }
+        .lc-comp { background: var(--bg-comp); color: var(--c-comp); border: 1px solid var(--bd-comp); }
+        .lc-sup { background: var(--bg-sup); color: var(--c-sup); border: 1px solid var(--bd-sup); }
+
+        /* =====================================================================
+           3. COMPACT VISUAL RULE CARDS (HOME TAB)
+           ===================================================================== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            contain: layout style;
+            transition: transform 0.18s var(--spring), border-color 0.18s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.985);
+        }
+        .rule-card.clickable:hover {
+            border-color: rgba(56, 189, 248, 0.34);
+        }
+
+        .rule-head {
+            padding: 13px 14px 8px 14px;
+        }
+        .rule-head-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .rule-badges-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .rule-grad-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+        .grad-0 { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+        .grad-1 { background: linear-gradient(135deg, #0284c7, #2563eb); }
+        .grad-2 { background: linear-gradient(135deg, #059669, #0d9488); }
+        .grad-3 { background: linear-gradient(135deg, #e11d48, #db2777); }
+        .grad-4 { background: linear-gradient(135deg, #9333ea, #2563eb); }
+        .grad-5 { background: linear-gradient(135deg, #d97706, #ea580c); }
+
+        .shortcut-chip {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: var(--c-purple);
+            border: 1px solid var(--bd-purple);
+        }
+
+        .rule-title {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .rule-subtitle {
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        /* Compact Dark Slate Formula Box */
+        .formula-box {
+            margin: 4px 12px 12px 12px;
+            padding: 10px 12px;
+            background: var(--bg-formula);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .f-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.8rem;
+            line-height: 1.48;
+        }
+        .f-tag {
+            flex-shrink: 0;
+            min-width: 82px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 0.69rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .f-tag-pos { background: var(--bg-pos); color: var(--c-pos); border: 1px solid var(--bd-pos); }
+        .f-tag-comp { background: var(--bg-comp); color: var(--c-comp); border: 1px solid var(--bd-comp); }
+        .f-tag-sup { background: var(--bg-sup); color: var(--c-sup); border: 1px solid var(--bd-sup); }
+        .f-tag-purp { background: var(--bg-purple); color: var(--c-purple); border: 1px solid var(--bd-purple); }
+        .f-tag-amb { background: var(--bg-amber); color: var(--c-amber); border: 1px solid var(--bd-amber); }
+
+        .f-text {
+            flex: 1;
+            color: #dde5f0;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .f-text .hl-pos { color: var(--c-pos); font-weight: 700; }
+        .f-text .hl-comp { color: var(--c-comp); font-weight: 700; }
+        .f-text .hl-sup { color: var(--c-sup); font-weight: 700; }
+        .f-text .hl-amb { color: var(--c-amber); font-weight: 700; }
+
+        /* Slim Bottom Footer Row on Main Rules List */
+        .rule-footer {
+            padding: 9px 14px;
+            background: rgba(255, 255, 255, 0.025);
+            border-top: 1px solid var(--border-card);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .q-count-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--c-comp);
+            background: var(--bg-comp);
+            border: 1px solid var(--bd-comp);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .rule-open-link {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        .rule-card.clickable:hover .rule-open-link {
+            color: var(--c-comp);
+        }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW: STICKY GLASS NAV & COLLAPSIBLE HANDWRITTEN NOTE
+           ===================================================================== */
+        .sticky-nav {
+            position: sticky;
+            top: 4px;
+            z-index: 70;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 14px;
+            pointer-events: none;
+        }
+        .glass-pill {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            background: rgba(24, 30, 42, 0.74);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            color: var(--c-comp);
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s var(--spring), background 0.2s ease;
+        }
+        .glass-pill:active { transform: scale(0.93); }
+        .glass-pill.reveal-toggle { color: var(--c-amber); }
+        .glass-pill.reveal-toggle.active {
+            background: rgba(251, 113, 133, 0.86);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Collapsible Details Button (Collapsed by Default) */
+        .details-toggle-btn {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: var(--c-amber);
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.18s var(--spring);
+        }
+        .details-toggle-btn:active { transform: scale(0.985); }
+        .details-toggle-btn.open {
+            background: rgba(251, 191, 36, 0.13);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .details-chevron {
+            font-size: 0.92rem;
+            font-weight: 800;
+        }
+
+        /* Warm Amber Handwritten-Style Collapsible Note Box */
+        .handwritten-note-box {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 15px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(251, 191, 36, 0.04));
+            border: 1px dashed rgba(251, 191, 36, 0.36);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.84rem;
+            line-height: 1.62;
+            animation: slideDown 0.24s var(--spring);
+        }
+        .handwritten-note-box.open {
+            display: block;
+        }
+        .handwritten-note-box p {
+            margin-bottom: 8px;
+        }
+        .handwritten-note-box p:last-child {
+            margin-bottom: 0;
+        }
+        .handwritten-note-box strong {
+            color: #fde047;
+        }
+        .hw-ex-line {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(15, 18, 24, 0.55);
+            border: 1px solid rgba(251, 191, 36, 0.20);
+            font-size: 0.81rem;
+            color: #e2e8f0;
+        }
+
+        .section-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 4px 4px 10px 4px;
+        }
+        .section-bar-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-bar-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           5. FILTER BAR (ALL QUESTIONS TAB)
+           ===================================================================== */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-card);
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .filter-pill:active { transform: scale(0.94); }
+        .filter-pill.active-all { background: var(--c-purple); color: #0f1218; border-color: var(--c-purple); }
+        .filter-pill.active-Positive { background: var(--c-pos); color: #0f1218; border-color: var(--c-pos); }
+        .filter-pill.active-Comparative { background: var(--c-comp); color: #0f1218; border-color: var(--c-comp); }
+        .filter-pill.active-Superlative { background: var(--c-sup); color: #0f1218; border-color: var(--c-sup); }
+
+        .mini-reveal-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            background: var(--bg-card-revealed);
+            color: var(--c-amber);
+            border: 1px solid var(--border-strong);
+            cursor: pointer;
+        }
+        .mini-reveal-btn.active {
+            background: var(--c-sup);
+            color: #ffffff;
+            border-color: var(--c-sup);
+        }
+
+        /* =====================================================================
+           6. EXAM-STYLE INTERACTIVE QUESTION CARDS (ZERO SPOILERS BEFORE TAP)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            padding: 15px 16px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            contain: layout style;
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active { transform: scale(0.986); }
+        .q-card.revealed {
+            background: var(--bg-card-revealed);
+            border-color: rgba(56, 189, 248, 0.35);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-text-wrap {
+            flex: 1;
+            font-size: 1.01rem;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-num {
+            color: var(--c-comp);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-bracket {
+            font-weight: 800;
+            margin-left: 5px;
+            white-space: nowrap;
+        }
+        .qb-Positive { color: var(--c-pos); }
+        .qb-Comparative { color: var(--c-comp); }
+        .qb-Superlative { color: var(--c-sup); }
+
+        /* Hidden BEFORE tap -> Appears INLINE right next to (Target) AFTER tap */
+        .rule-shortcut-pill {
+            display: none;
+            align-items: center;
+            vertical-align: middle;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: var(--c-purple);
+            border: 1px solid var(--bd-purple);
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: transform 0.16s var(--spring);
+        }
+        .rule-shortcut-pill:active { transform: scale(0.92); }
+        .q-card.revealed .rule-shortcut-pill {
+            display: inline-flex;
+        }
+
+        /* Favorite Star Button */
+        .fav-btn {
+            position: relative;
+            z-index: 20;
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            border: 1px solid var(--border-card);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s var(--spring), color 0.2s ease, background 0.2s ease;
+        }
+        .fav-btn:active { transform: scale(0.84); }
+        .fav-btn.is-fav {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-hint {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .q-card.revealed .tap-hint { display: none; }
+
+        /* Revealed Answer & Meaning Area */
+        .reveal-box {
+            display: none;
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid var(--border-card);
+        }
+        .q-card.revealed .reveal-box {
+            display: block;
+            animation: slideDown 0.22s var(--spring);
+        }
+
+        .ans-card {
+            padding: 10px 13px;
+            border-radius: 13px;
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .ans-Positive {
+            background: var(--bg-pos);
+            border: 1px solid var(--bd-pos);
+            border-left: 4px solid var(--c-pos);
+            color: #d1fae5;
+        }
+        .ans-Positive b { color: var(--c-pos); }
+
+        .ans-Comparative {
+            background: var(--bg-comp);
+            border: 1px solid var(--bd-comp);
+            border-left: 4px solid var(--c-comp);
+            color: #e0f2fe;
+        }
+        .ans-Comparative b { color: var(--c-comp); }
+
+        .ans-Superlative {
+            background: var(--bg-sup);
+            border: 1px solid var(--bd-sup);
+            border-left: 4px solid var(--c-sup);
+            color: #ffe4e6;
+        }
+        .ans-Superlative b { color: var(--c-sup); }
+
+        .ans-label {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.85;
+            margin-bottom: 3px;
+        }
+
+        .meaning-bar {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .bn-text {
+            flex: 1;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--c-pos);
+        }
+        .bekkha-btn {
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--bg-comp);
+            color: var(--c-comp);
+            border: 1px solid var(--bd-comp);
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .bekkha-btn:active { transform: scale(0.92); }
+        .q-card.show-ex .bekkha-btn {
+            background: var(--c-comp);
+            color: #0f1218;
+        }
+
+        .bekkha-panel {
+            display: none;
+            margin-top: 10px;
+            padding: 11px 13px;
+            background: var(--bg-formula);
+            border-radius: 12px;
+            border-left: 3.5px solid var(--c-purple);
+            font-size: 0.86rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .bekkha-panel strong { color: var(--c-amber); }
+        .q-card.show-ex .bekkha-panel {
+            display: block;
+            animation: slideDown 0.22s var(--spring);
+        }
+
+        .random-btn {
+            margin-top: 13px;
+            width: 100%;
+            padding: 11px;
+            border-radius: 14px;
+            border: 1px solid var(--bd-purple);
+            background: linear-gradient(135deg, rgba(192, 132, 252, 0.22), rgba(56, 189, 248, 0.22));
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .random-btn:active { transform: scale(0.97); }
+
+        .empty-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* =====================================================================
+           7. FIXED iOS 18 LIQUID GLASS CHROME (DOCK, SPOTLIGHT, ROCKET, MODAL)
+           ===================================================================== */
+        .spotlight-sheet {
+            position: fixed;
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-160%);
+            width: calc(100% - 28px);
+            max-width: 680px;
+            background: rgba(23, 28, 38, 0.82);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 22px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1000;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+            transition: transform 0.34s var(--spring);
+        }
+        .spotlight-sheet.open {
+            transform: translateX(-50%) translateY(0);
+        }
+        .spotlight-sheet input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 0.94rem;
+            font-family: inherit;
+        }
+        .spotlight-sheet input::placeholder { color: var(--text-muted); }
+        .spotlight-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.13);
+            color: var(--text-primary);
+            font-size: 0.82rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ios-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 470px;
+            height: 68px;
+            background: linear-gradient(180deg, rgba(35, 42, 56, 0.65) 0%, rgba(18, 22, 32, 0.80) 100%);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 6px;
+            z-index: 900;
+        }
+        .dock-item {
+            background: transparent;
+            border: none;
+            color: rgba(226, 232, 240, 0.56);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            padding: 7px 10px;
+            border-radius: 26px;
+            cursor: pointer;
+            transition: all 0.24s var(--spring);
+        }
+        .dock-item svg { width: 21px; height: 21px; }
+        .dock-item span { font-size: 0.64rem; font-weight: 700; white-space: nowrap; }
+        .dock-item:active { transform: scale(0.88); }
+        .dock-item.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .dock-item.active svg { color: var(--c-comp); }
+
+        /* Assistive Rocket Button (pointer-events: none on container so stars are never blocked) */
+        .rocket-wrap {
+            position: fixed;
+            bottom: 94px;
+            right: 16px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 9px;
+            z-index: 850;
+            pointer-events: none;
+        }
+        .rocket-trigger {
+            pointer-events: auto;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(30, 37, 50, 0.78);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.28s var(--spring), background 0.22s ease;
+        }
+        .rocket-wrap.open .rocket-trigger {
+            background: var(--c-comp);
+            color: #0f1218;
+            transform: rotate(45deg);
+        }
+        .rocket-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding: 8px;
+            border-radius: 26px;
+            background: rgba(24, 30, 42, 0.85);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.65) translateY(16px);
+            transform-origin: bottom center;
+            pointer-events: none;
+            transition: all 0.24s var(--spring);
+        }
+        .rocket-wrap.open .rocket-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            pointer-events: auto;
+        }
+        .rocket-btn {
+            pointer-events: auto;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.10);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .rocket-btn:active { transform: scale(0.9); }
+
+        /* Jump-to-Number Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        .modal-card {
+            width: 290px;
+            background: rgba(28, 34, 48, 0.88);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 22px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+            transform: scale(0.88);
+            transition: transform 0.24s var(--spring);
+        }
+        .modal-overlay.open .modal-card { transform: scale(1); }
+        .modal-body { padding: 20px 18px 16px 18px; }
+        .modal-title { font-size: 1rem; font-weight: 800; color: var(--text-primary); margin-bottom: 4px; }
+        .modal-sub { font-size: 0.76rem; color: var(--text-secondary); margin-bottom: 12px; }
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-main);
+            color: var(--text-primary);
+            font-size: 0.96rem;
+            text-align: center;
+            outline: none;
+        }
+        .modal-actions { display: flex; border-top: 1px solid var(--border-card); }
+        .modal-actions button {
+            flex: 1;
+            padding: 13px;
+            background: transparent;
+            border: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .m-cancel { color: var(--c-sup); border-right: 1px solid var(--border-card) !important; }
+        .m-go { color: var(--c-comp); }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f1218;">
+    <div class="app-shell">
+
+        <!-- Floating iOS Spotlight Search Sheet -->
+        <div class="spotlight-sheet" id="spotlightSheet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" placeholder="রুল (সভই MA, দাদা-৩, ২য়ের তুলনা), বাক্য বা নাম্বার খুঁজুন...">
+            <button type="button" class="spotlight-close" id="searchCloseBtn" aria-label="Close Search">✕</button>
+        </div>
+
+        <!-- Main Scrollable Content Area -->
+        <main class="list-container" id="appContent"></main>
+
+        <!-- Floating Assistive Rocket Menu -->
+        <div class="rocket-wrap" id="rocketWrap">
+            <button type="button" class="rocket-trigger" id="rocketTrigger" aria-label="Quick Navigation">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                </svg>
+            </button>
+            <div class="rocket-menu">
+                <button type="button" class="rocket-btn" id="rocketTopBtn" title="একদম উপরে">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+                </button>
+                <button type="button" class="rocket-btn" id="rocketJumpBtn" title="নির্দিষ্ট নাম্বারে যান">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                </button>
+                <button type="button" class="rocket-btn" id="rocketBottomBtn" title="একদম নিচে">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bottom Fixed iOS 18 Liquid Glass Dock -->
+        <nav class="ios-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-item active" id="dockRules" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>ভিজ্যুয়াল রুলস</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockAll" data-tab="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>সব প্রশ্ন</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockFav" data-tab="fav">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span id="dockFavLabel">প্রিয়</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockRandom" data-tab="random">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>র‍্যান্ডম</span>
+            </button>
+
+            <button type="button" class="dock-item" id="dockSearch" data-tab="search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <span>সার্চ</span>
+            </button>
+        </nav>
+
+        <!-- Jump-to-Number Modal -->
+        <div class="modal-overlay" id="jumpModal">
+            <div class="modal-card">
+                <div class="modal-body">
+                    <div class="modal-title">নির্দিষ্ট নাম্বারে যান</div>
+                    <div class="modal-sub" id="jumpModalSub">১ থেকে ১৪ এর মধ্যে নাম্বার লিখুন</div>
+                    <input type="number" class="modal-input" id="jumpNumberInput" min="1" placeholder="যেমন: 5">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="m-cancel" id="jumpCancelBtn">বাতিল</button>
+                    <button type="button" class="m-go" id="jumpConfirmBtn">যান</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE LOCALSTORAGE HELPER (NEVER CRASHES IN RESTRICTED IFRAMES)
+            // =================================================================
+            var memStore = {};
+            function safeGet(key) {
+                try { return window.localStorage.getItem(key); }
+                catch (e) { return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null; }
+            }
+            function safeSet(key, val) {
+                memStore[key] = val;
+                try { window.localStorage.setItem(key, val); } catch (e) {}
+            }
+
+            // Convert digits to Bengali numerals
+            function toBnNum(n) {
+                var bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(n).replace(/\d/g, function (d) { return bn[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. EXACT 6 MASTER RULES FOR DEGREE (COMPACT + COLLAPSIBLE NOTES)
+            // =================================================================
+            var masterRules = [
+                {
+                    ruleId: "R0",
+                    badge: "Basic Rule",
+                    shortName: "Basic + Syllable",
+                    grad: "grad-0",
+                    title: "ডিগ্রি চেনার মূল সূত্র ও উচ্চারণ (Syllable) নিয়ম",
+                    subtitle: "Singular বনাম Plural গ্রুপ এবং er/est বনাম more/most",
+                    keywords: ["basic", "syllable", "singular", "plural", "more", "most", "er", "est", "irregular"],
+                    formulas: [
+                        { type: "pos", label: "Singular গ্রুপ", text: "Sup: <span class='hl-sup'>the + est</span> ↔ Comp: <span class='hl-comp'>than any other</span> ↔ Pos: <span class='hl-pos'>No other</span> (Verb Singular)" },
+                        { type: "comp", label: "Plural গ্রুপ", text: "Sup: <span class='hl-sup'>one of the + est</span> ↔ Comp: <span class='hl-comp'>than many/most other</span> ↔ Pos: <span class='hl-pos'>Very few</span> (Verb Plural)" },
+                        { type: "amb", label: "Syllable নিয়ম", text: "১ বার উচ্চারিত = <span class='hl-comp'>er</span> / <span class='hl-sup'>est</span> (tall→taller→tallest) | ১-এর অধিক = <span class='hl-comp'>more</span> / <span class='hl-sup'>most</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল কথা:</strong> Degree মূলত <strong>Adjective</strong> (বিশেষণ) নিয়ে কাজ করে।</p>" +
+                        "<p><strong>Verb-এর নিয়ম:</strong> Singular গ্রুপে (<em>No other / the + est / than any other</em>) Verb সর্বদা <strong>Singular (is/was)</strong> এবং Plural গ্রুপে (<em>Very few / one of the / than many other</em>) Verb সর্বদা <strong>Plural (are/were)</strong> হয়।</p>" +
+                        "<p><strong>Syllable (উচ্চারণ) নিয়ম:</strong> কোনো Adjective ১-এর অধিক বারে উচ্চারিত হলে (যেমন: <em>Beau-ti-ful, Use-ful, Won-der-ful</em>) তার শেষে <em>er/est</em> যোগ না করে আগে Comparative-এ <strong>more</strong> এবং Superlative-এ <strong>most</strong> বসে।</p>" +
+                        "<p><strong>ব্যতিক্রমী (Irregular) Adjective:</strong> good–better–best, bad/ill–worse–worst, little–less–least, much/many–more–most।</p>"
+                },
+                {
+                    ruleId: "R1",
+                    badge: "টেকনিক-১",
+                    shortName: "সভই MA",
+                    grad: "grad-1",
+                    title: "Comparative করার শর্টকাট (সভই MA)",
+                    subtitle: "Superlative বা Positive থেকে Comparative রূপান্তর",
+                    keywords: ["সভই", "ma", "comparative", "than any other", "than most other", "than all other", "of all"],
+                    formulas: [
+                        { type: "comp", label: "সংকেত", text: "<strong>স</strong> = Subject | <strong>ভ</strong> = Verb | <strong>ই</strong> = <span class='hl-comp'>Adj₂ (er / more + Adj)</span>" },
+                        { type: "purp", label: "MA", text: "<span class='hl-comp'>than many/most other</span> (Plural) অথবা <span class='hl-comp'>than any other</span> (Singular) + বাকি অংশ" },
+                        { type: "comp", label: "পূর্ণ গঠন", text: "Sub + Verb + <span class='hl-comp'>Adj₂ + than any/most/all other</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> <em>the + est</em> বা <em>No other</em> থাকলে ➔ <strong>than any other</strong> + Singular Noun বসে। আর <em>one of the + est</em> বা <em>Very few</em> থাকলে ➔ <strong>than many / most other</strong> + Plural Noun বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> Superlative-এ <strong>of all</strong> থাকলে (যেমন: <em>most useful of all metals</em>) Comparative-এ <strong>than all other</strong> + Plural Noun বসে।</p>" +
+                        "<div class='hw-ex-line'>• He is the tallest boy. ➔ <strong>He is taller than any other boy.</strong><br>• Cricket is one of the most interesting games. ➔ <strong>Cricket is more interesting than most other games.</strong></div>"
+                },
+                {
+                    ruleId: "R2",
+                    badge: "টেকনিক-২",
+                    shortName: "N/Va - Va³s",
+                    grad: "grad-2",
+                    title: "Positive করার শর্টকাট (N/Va - Va³s)",
+                    subtitle: "Superlative বা Comparative থেকে Positive রূপান্তর",
+                    keywords: ["n/va", "va3s", "positive", "no other", "very few", "as...as", "of any"],
+                    formulas: [
+                        { type: "pos", label: "সংকেত", text: "<strong>N/V</strong> = <span class='hl-pos'>No other / Very few</span> | <strong>a</strong> = Adj-এর পরের পুরো অংশ | <strong>V</strong> = Verb" },
+                        { type: "purp", label: "a³ ও s", text: "<strong>a³</strong> = <span class='hl-pos'>as/so + Adj₁ + as</span> | <strong>s</strong> = ১ম Subject" },
+                        { type: "pos", label: "পূর্ণ গঠন", text: "<span class='hl-pos'>No other / Very few</span> + Adj-এর পরের অংশ + Verb + <span class='hl-pos'>as/so + Adj₁ + as</span> + Subject" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> <em>the + est</em> বা <em>than any other</em> থাকলে ➔ শুরুতে <strong>No other</strong> এবং Verb Singular (<strong>is/was</strong>) বসে।</p>" +
+                        "<p>আর <em>one of the + est</em> বা <em>than many/most other</em> থাকলে ➔ শুরুতে <strong>Very few</strong> এবং Verb Plural (<strong>are/were</strong>) বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> <em>the worst of any pollution</em> জাতীয় <strong>of any</strong> থাকলে তা উঠে সরাসরি <strong>No other pollution</strong> বসে।</p>" +
+                        "<div class='hw-ex-line'>• He is the tallest boy. ➔ <strong>No other boy is as tall as he.</strong><br>• Nazrul is one of the greatest poets. ➔ <strong>Very few poets are as great as Nazrul.</strong></div>"
+                },
+                {
+                    ruleId: "R3",
+                    badge: "টেকনিক-৩",
+                    shortName: "দাদা-৩",
+                    grad: "grad-3",
+                    title: "Superlative করার শর্টকাট (দাদা-৩)",
+                    subtitle: "Comparative বা Positive থেকে Superlative রূপান্তর",
+                    keywords: ["দাদা-৩", "dada", "superlative", "the", "one of the", "est", "most"],
+                    formulas: [
+                        { type: "sup", label: "শুরুতে", text: "<span class='hl-sup'>Sub + Verb</span> বসে (Comparative ও Superlative উভয় ক্ষেত্রেই)" },
+                        { type: "purp", label: "দাদা-৩", text: "<strong>দা</strong> = <span class='hl-sup'>the</span> (Singular) | <strong>দা</strong> = <span class='hl-sup'>one of the</span> (Plural) | <strong>৩</strong> = Adj-এর ৩য় রূপ" },
+                        { type: "sup", label: "পূর্ণ গঠন", text: "Sub + Verb + <span class='hl-sup'>the / one of the + Adj₃</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> <em>No other</em> বা <em>than any other</em> থাকলে ➔ <strong>the + Adj₃</strong> + Singular Noun বসে।</p>" +
+                        "<p>আর <em>Very few</em> বা <em>than many/most other</em> থাকলে ➔ <strong>one of the + Adj₃</strong> + Plural Noun বসে।</p>" +
+                        "<div class='hw-ex-line'>• Iron is more useful than any other metal. ➔ <strong>Iron is the most useful metal.</strong><br>• Very few flowers are as beautiful as the rose. ➔ <strong>The rose is one of the most beautiful flowers.</strong></div>"
+                },
+                {
+                    ruleId: "R4",
+                    badge: "টেকনিক-৪ (নতুন)",
+                    shortName: "২য়ের তুলনা",
+                    grad: "grad-4",
+                    title: "দুই ব্যক্তি বা বস্তুর মধ্যে তুলনা (as...as ↔ than)",
+                    subtitle: "অনেকের সাথে নয় — মাত্র ২ জনের মধ্যে তুলনা হলে",
+                    keywords: ["২য়ের তুলনা", "two", "as...as", "so...as", "than", "not", "swap"],
+                    formulas: [
+                        { type: "pos", label: "Positive", text: "২য় Sub + Verb + <span class='hl-pos'>(not) + so/as + Adj₁ + as</span> + ১ম Sub" },
+                        { type: "comp", label: "Comparative", text: "২য় Sub + Verb + <span class='hl-comp'>(not) + Adj₂ + than</span> + ১ম Sub" },
+                        { type: "amb", label: "মূল মন্ত্র", text: "<span class='hl-amb'>Subject অদলবদল হবে</span> + হ্যাঁ-বোধক হলে <strong>not</strong> বসবে, না-বোধক হলে <strong>not</strong> উঠবে!" }
+                    ],
+                    detailHTML:
+                        "<p><strong>নিয়ম:</strong> মাত্র দুই ব্যক্তি বা বস্তুর মধ্যে তুলনায় <em>No other / Very few / than any other</em> বসে না এবং এদের Superlative হয় না।</p>" +
+                        "<p>১ম Subject শেষে যায় এবং ২য় Subject শুরুতে আসে। বাক্যটি Affirmative (হ্যাঁ-বোধক) হলে রূপান্তরে <strong>not</strong> যুক্ত হয়; আর Negative (না-বোধক) হলে <strong>not</strong> উঠে যায়।</p>" +
+                        "<p><strong>Exam Tip:</strong> হ্যাঁ-বোধক Positive-এ <em>as...as</em> এবং না-বোধক Positive-এ <em>so...as</em> বা <em>as...as</em> দুটোই বসে। Pronoun Subject-এর Subjective রূপ (<strong>I, he, she</strong>) রাখা ভালো।</p>" +
+                        "<div class='hw-ex-line'>• Rahim is taller than Karim. ➔ <strong>Karim is not so tall as Rahim.</strong><br>• I am not as brave as he. ➔ <strong>He is braver than I.</strong></div>"
+                },
+                {
+                    ruleId: "R5",
+                    badge: "বিশেষ ব্যতিক্রম",
+                    shortName: "ব্যতিক্রম",
+                    grad: "grad-5",
+                    title: "পরীক্ষার ২টি বিশেষ ব্যতিক্রম (less...than ও of the two)",
+                    subtitle: "Subject অদলবদল না হওয়া এবং দুইয়ের মধ্যে the + Comparative",
+                    keywords: ["ব্যতিক্রম", "less", "of the two", "wiser", "stupid"],
+                    formulas: [
+                        { type: "pos", label: "ব্যতিক্রম-১", text: "<span class='hl-comp'>less + Adj + than</span> ↔ <span class='hl-pos'>not as + Adj + as</span> (Subject অদলবদল <span class='hl-amb'>হয় না!</span>)" },
+                        { type: "sup", label: "ব্যতিক্রম-২", text: "<span class='hl-comp'>the + Adj₂ + ... + of the two</span> ➔ Sup: <em>of the two</em> বাদে <span class='hl-sup'>the + Adj₃</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>ব্যতিক্রম-১ (less...than):</strong> বাক্যে <strong>less</strong> থাকলে Subject আগের জায়গাতেই থাকে; শুধু <em>less</em> তুলে <strong>not as</strong> এবং <em>than</em> তুলে <strong>as</strong> বসাতে হয়।</p>" +
+                        "<p><strong>ব্যতিক্রম-২ (of the two):</strong> দুইয়ের মধ্যে তুলনা বোঝাতে Comparative-এর আগে <em>the</em> এবং শেষে <em>of the two</em> থাকলে Superlative করতে <strong>of the two</strong> বাদ দিয়ে <strong>est</strong> রূপ বসে।</p>" +
+                        "<div class='hw-ex-line'>• He is less stupid than his brother. ➔ <strong>He is not as stupid as his brother.</strong><br>• This is the wiser plan of the two. ➔ <strong>This is the wisest plan.</strong></div>"
+                }
+            ];
+
+            var ruleMap = {};
+            masterRules.forEach(function (r) { ruleMap[r.ruleId] = r; });
+
+            // =================================================================
+            // 3. DEMO PRACTICE DATABASE (14 QUESTIONS — DATABASE-READY SCHEMA)
+            // =================================================================
+            // ==================== DATABASE START ====================
+            const degreeData = [
+                        // ==================== PART 1 (Questions 1 - 25) ====================
+        {
+            id: 1,
+            ruleId: "R4",
+            target: "Positive",
+            question: "Rahim is taller than Karim.",
+            answer: "Karim is <b>not as tall as</b> Rahim.",
+            bn: "করিম রহিমের মতো এত লম্বা নয়।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুটি ব্যক্তি থাকায় Subject অদলবদল হয়েছে, হ্যাঁ-বোধক থেকে না-বোধক (<b>not</b>) হয়েছে এবং <b>as + Adj₁ + as</b> (অথবা <i>so...as</i>) বসেছে।"
+        },
+        {
+            id: 2,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Iron is more useful than any other metal.",
+            answer: "<b>No other</b> metal is <b>as useful as</b> iron.",
+            bn: "অন্য কোনো ধাতু লোহার মতো এত উপকারী নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>than any other</b> থাকায় শুরুতে <b>No other</b> + পরের অংশ (<i>metal</i>) + Singular Verb (<i>is</i>) + <b>as useful as</b> + Subject বসেছে।"
+        },
+        {
+            id: 3,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Nazrul is one of the greatest poets of Bangladesh.",
+            answer: "<b>Very few</b> poets of Bangladesh <b>are as great as</b> Nazrul.",
+            bn: "বাংলাদেশের খুব কম কবিই নজরুলের মতো এত মহান।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় শুরুতে <b>Very few</b> + পরের অংশ + Plural Verb (<b>are</b>) + <b>as great as</b> + Subject বসেছে।"
+        },
+        {
+            id: 4,
+            ruleId: "R5",
+            target: "Superlative",
+            question: "This is the wiser plan of the two.",
+            answer: "This is <b>the wisest</b> plan.",
+            bn: "এটিই সবচেয়ে বুদ্ধিমান পরিকল্পনা।",
+            ex: "<strong>ব্যতিক্রম-২ (of the two):</strong> <em>the + Comparative + of the two</em> থাকায় <b>of the two</b> বাদ দিয়ে <b>the wisest</b> বসানো হয়েছে।"
+        },
+        {
+            id: 5,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Dhaka is the biggest city in Bangladesh.",
+            answer: "<b>No other</b> city in Bangladesh is <b>as big as</b> Dhaka.",
+            bn: "বাংলাদেশের অন্য কোনো শহর ঢাকার মতো এত বড় নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>the + est</b> থাকায় শুরুতে <b>No other</b> + পরের অংশ (<i>city in Bangladesh</i>) + Singular Verb (<i>is</i>) + <b>as big as</b> + Subject বসেছে।"
+        },
+        {
+            id: 6,
+            ruleId: "R4",
+            target: "Comparative",
+            question: "Karim is as good as Rahim.",
+            answer: "Rahim is <b>not better than</b> Karim.",
+            bn: "রহিম করিমের চেয়ে ভালো নয়।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়েছে, হ্যাঁ-বোধক থেকে <b>not</b> বসেছে এবং <i>good → better</i> হয়ে <b>than</b> বসেছে।"
+        },
+        {
+            id: 7,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Rice is the cheapest of all necessities.",
+            answer: "Rice is <b>cheaper than all other</b> necessities.",
+            bn: "চাল অন্যান্য সব প্রয়োজনীয় জিনিসের চেয়ে সস্তা।",
+            ex: "<strong>সভই MA (Exam Tip):</strong> <b>the + est + of all</b> থাকায় <b>than any other</b>-এর বদলে <b>than all other</b> + Plural Noun (<i>necessities</i>) বসেছে।"
+        },
+        {
+            id: 8,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "He is the best boy.",
+            answer: "He is <b>better than any other</b> boy.",
+            bn: "সে অন্য যেকোনো ছেলের চেয়ে ভালো।",
+            ex: "<strong>সভই MA:</strong> Subject + Verb + Comparative (<i>best → better</i>) + <b>than any other</b> (যেহেতু <i>the</i> আছে) + বাকি অংশ।"
+        },
+        {
+            id: 9,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Jamil is the best boy in the class.",
+            answer: "<b>No other</b> boy in the class is <b>as good as</b> Jamil.",
+            bn: "ক্লাসের অন্য কোনো ছেলে জামিলের মতো এত ভালো নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>the + est</b> থাকায় <b>No other</b> + <i>boy in the class</i> + <i>is</i> + <b>as good as</b> + Subject বসেছে।"
+        },
+        {
+            id: 10,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Karim is the best boy in the class.",
+            answer: "<b>No other</b> boy in the class is <b>as good as</b> Karim.",
+            bn: "ক্লাসের অন্য কোনো ছেলে করিমের মতো এত ভালো নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>the + est</b> থাকায় <b>No other</b> + পরের অংশ + Singular Verb (<i>is</i>) + <b>as good as</b> + Subject বসেছে।"
+        },
+        {
+            id: 11,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Selim is the tallest boy in the village.",
+            answer: "Selim is <b>taller than any other</b> boy in the village.",
+            bn: "সেলিম গ্রামের অন্য যেকোনো ছেলের চেয়ে লম্বা।",
+            ex: "<strong>সভই MA:</strong> শুরুতে Subject + Verb রেখে <i>tallest → taller</i> + <b>than any other</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 12,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "He is the best boy in the class.",
+            answer: "He is <b>better than any other</b> boy in the class.",
+            bn: "সে ক্লাসের অন্য যেকোনো ছেলের চেয়ে ভালো।",
+            ex: "<strong>সভই MA:</strong> <b>the + est</b> থাকায় Subject + Verb + <i>better</i> + <b>than any other</b> + <i>boy in the class</i> বসেছে।"
+        },
+        {
+            id: 13,
+            ruleId: "R5",
+            target: "Positive",
+            question: "He is less stupid than his brother.",
+            answer: "He is <b>not as stupid as</b> his brother.",
+            bn: "সে তার ভাইয়ের মতো এত বোকা নয়।",
+            ex: "<strong>ব্যতিক্রম-১ (less...than):</strong> বাক্যে <b>less</b> থাকায় Subject অদলবদল হয়নি; শুধু <b>less → not as</b> এবং <b>than → as</b> বসেছে।"
+        },
+        {
+            id: 14,
+            ruleId: "R3",
+            target: "Superlative",
+            question: "Very few metals are so precious as gold.",
+            answer: "Gold is <b>one of the most precious</b> metals.",
+            bn: "সোনা সবচেয়ে মূল্যবান ধাতুগুলোর একটি।",
+            ex: "<strong>দাদা-৩:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>Gold</i>) + Singular Verb (<i>is</i>) + <b>one of the</b> + <i>most precious</i> (একাধিক Syllable) + <i>metals</i> বসেছে।"
+        },
+        {
+            id: 15,
+            ruleId: "R3",
+            target: "Superlative",
+            question: "Very few flowers are as beautiful as the rose.",
+            answer: "The rose is <b>one of the most beautiful</b> flowers.",
+            bn: "গোলাপ সবচেয়ে সুন্দর ফুলগুলোর একটি।",
+            ex: "<strong>দাদা-৩:</strong> <b>Very few</b> থাকায় Subject (<i>The rose</i>) + Verb (<i>is</i>) + <b>one of the</b> + <i>most beautiful</i> + <i>flowers</i> বসেছে।"
+        },
+        {
+            id: 16,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "No other metal is as useful as iron.",
+            answer: "Iron is <b>more useful than any other</b> metal.",
+            bn: "লোহা অন্য যেকোনো ধাতুর চেয়ে বেশি উপকারী।",
+            ex: "<strong>সভই MA:</strong> <b>No other</b> থাকায় শেষের Subject (<i>Iron</i>) + Verb (<i>is</i>) + <b>more useful</b> + <b>than any other</b> + <i>metal</i> বসেছে।"
+        },
+        {
+            id: 17,
+            ruleId: "R4",
+            target: "Comparative",
+            question: "I am not as brave as he.",
+            answer: "He is <b>braver than</b> I.",
+            bn: "সে আমার চেয়ে বেশি সাহসী।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়েছে, বাক্যটি না-বোধক থাকায় <b>not</b> উঠে গেছে এবং <b>braver than</b> বসেছে।"
+        },
+        {
+            id: 18,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Very few countries in the world are as large as Canada.",
+            answer: "Canada is <b>larger than most other</b> countries in the world.",
+            bn: "কানাডা বিশ্বের অধিকাংশ দেশের চেয়ে বড়।",
+            ex: "<strong>সভই MA:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>Canada</i>) + Verb (<i>is</i>) + <i>larger</i> + <b>than most / many other</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 19,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Rahim is one of the tallest boys in the class.",
+            answer: "Rahim is <b>taller than most other</b> boys in the class.",
+            bn: "রহিম ক্লাসের অধিকাংশ ছেলের চেয়ে লম্বা।",
+            ex: "<strong>সভই MA:</strong> <b>one of the</b> থাকায় <b>than most / many other</b> + Plural Noun (<i>boys in the class</i>) বসেছে।"
+        },
+        {
+            id: 20,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Air pollution is the worst of any pollution.",
+            answer: "<b>No other</b> pollution is <b>as bad as</b> air pollution.",
+            bn: "অন্য কোনো দূষণ বায়ুদূষণের মতো এত খারাপ নয়।",
+            ex: "<strong>N/Va - Va³s (Exam Tip):</strong> <b>the worst of any</b> থাকায় <i>of any</i> উঠে <b>No other</b> + <i>pollution</i> + <i>is</i> + <b>as bad as</b> + Subject বসেছে।"
+        },
+        {
+            id: 21,
+            ruleId: "R4",
+            target: "Positive",
+            question: "He is stronger than I.",
+            answer: "I am <b>not as strong as</b> he.",
+            bn: "আমি তার মতো এত শক্তিশালী নই।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়ে <i>I</i>-এর সাথে <i>am</i> বসেছে, হ্যাঁ-বোধক থেকে <b>not</b> এবং <b>as strong as</b> বসেছে।"
+        },
+        {
+            id: 22,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Bhutan is smaller than most other countries of the world.",
+            answer: "<b>Very few</b> countries of the world <b>are as small as</b> Bhutan.",
+            bn: "বিশ্বের খুব কম দেশই ভুটানের মতো এত ছোট।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>than most other</b> থাকায় শুরুতে <b>Very few</b> + পরের অংশ + Plural Verb (<b>are</b>) + <b>as small as</b> + Subject বসেছে।"
+        },
+        {
+            id: 23,
+            ruleId: "R3",
+            target: "Superlative",
+            question: "Very few cities in Bangladesh are so large as Chattogram.",
+            answer: "Chattogram is <b>one of the largest</b> cities in Bangladesh.",
+            bn: "চট্টগ্রাম বাংলাদেশের সবচেয়ে বড় শহরগুলোর একটি।",
+            ex: "<strong>দাদা-৩:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>Chattogram</i>) + <i>is</i> + <b>one of the largest</b> + <i>cities in Bangladesh</i> বসেছে।"
+        },
+        {
+            id: 24,
+            ruleId: "R4",
+            target: "Positive",
+            question: "Tipu is not more intelligent than Dipu.",
+            answer: "Dipu is <b>as intelligent as</b> Tipu.",
+            bn: "দিপু টিপুর মতোই বুদ্ধিমান।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়েছে, বাক্যে <b>not</b> থাকায় তা উঠে গেছে এবং <b>as intelligent as</b> বসেছে।"
+        },
+        {
+            id: 25,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Corruption is one of the worst evils.",
+            answer: "<b>Very few</b> evils <b>are as bad as</b> corruption.",
+            bn: "খুব কম অশুভ জিনিসই দুর্নীতির মতো এত খারাপ।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় <b>Very few</b> + <i>evils</i> + Plural Verb (<b>are</b>) + <b>as bad as</b> (<i>worst → bad</i>) + Subject বসেছে।"
+        },
+                // ==================== PART 2 (Questions 26 - 50 - FINAL) ====================
+        {
+            id: 26,
+            ruleId: "R2",
+            target: "Positive",
+            question: "He is one of the best boys in the class.",
+            answer: "<b>Very few</b> boys in the class <b>are as good as</b> he.",
+            bn: "ক্লাসের খুব কম ছেলেই তার মতো এত ভালো।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় শুরুতে <b>Very few</b> + পরের অংশ + Plural Verb (<b>are</b>) + <b>as good as</b> + Subject বসেছে।"
+        },
+        {
+            id: 27,
+            ruleId: "R3",
+            target: "Superlative",
+            question: "Very few boys in the class are as talented as Rumi.",
+            answer: "Rumi is <b>one of the most talented</b> boys in the class.",
+            bn: "রুমি ক্লাসের সবচেয়ে মেধাবী ছেলেদের একজন।",
+            ex: "<strong>দাদা-৩:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>Rumi</i>) + Singular Verb (<i>is</i>) + <b>one of the</b> + <i>most talented</i> (একাধিক Syllable) + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 28,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Iron is the most useful of all metals.",
+            answer: "Iron is <b>more useful than all other</b> metals.",
+            bn: "লোহা অন্যান্য সব ধাতুর চেয়ে বেশি উপকারী।",
+            ex: "<strong>সভই MA (Exam Tip):</strong> <b>the most + Adj + of all</b> থাকায় <b>than any other</b>-এর বদলে <b>than all other</b> + Plural Noun (<i>metals</i>) বসেছে।"
+        },
+        {
+            id: 29,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Bangladesh is one of the most vulnerable countries in the world due to the climate change.",
+            answer: "<b>Very few</b> countries in the world <b>are as vulnerable as</b> Bangladesh due to the climate change.",
+            bn: "জলবায়ু পরিবর্তনের কারণে বিশ্বের খুব কম দেশই বাংলাদেশের মতো এত ঝুঁকিপূর্ণ।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় <b>Very few</b> + <i>countries in the world</i> + Plural Verb (<b>are</b>) + <b>as vulnerable as</b> + Subject + অতিরিক্ত অংশ বসেছে।"
+        },
+        {
+            id: 30,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "No other peak of the world is as high as Everest.",
+            answer: "Everest is <b>higher than any other</b> peak of the world.",
+            bn: "এভারেস্ট বিশ্বের অন্য যেকোনো শৃঙ্গের চেয়ে উঁচু।",
+            ex: "<strong>সভই MA:</strong> <b>No other</b> থাকায় শেষের Subject (<i>Everest</i>) + Verb (<i>is</i>) + <i>higher</i> + <b>than any other</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 31,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Shihab is the tallest boy in the class.",
+            answer: "Shihab is <b>taller than any other</b> boy in the class.",
+            bn: "শিহাব ক্লাসের অন্য যেকোনো ছেলের চেয়ে লম্বা।",
+            ex: "<strong>সভই MA:</strong> <b>the + est</b> থাকায় Subject + Verb + <i>taller</i> + <b>than any other</b> + <i>boy in the class</i> বসেছে।"
+        },
+        {
+            id: 32,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Momo is more beautiful than any other girl in the class.",
+            answer: "<b>No other</b> girl in the class is <b>as beautiful as</b> Momo.",
+            bn: "ক্লাসের অন্য কোনো মেয়ে মমর মতো এত সুন্দরী নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>than any other</b> থাকায় শুরুতে <b>No other</b> + পরের অংশ + Singular Verb (<i>is</i>) + <b>as beautiful as</b> + Subject বসেছে।"
+        },
+        {
+            id: 33,
+            ruleId: "R4",
+            target: "Comparative",
+            question: "I am as brave as he.",
+            answer: "He is <b>not braver than</b> I.",
+            bn: "সে আমার চেয়ে বেশি সাহসী নয়।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়ে <i>He</i>-এর সাথে <i>is</i> বসেছে, হ্যাঁ-বোধক থেকে <b>not</b> এবং <b>braver than</b> বসেছে।"
+        },
+        {
+            id: 34,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Iron is more useful than any other metal in the world.",
+            answer: "<b>No other</b> metal in the world is <b>as useful as</b> iron.",
+            bn: "বিশ্বের অন্য কোনো ধাতু লোহার মতো এত উপকারী নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>than any other</b> থাকায় <b>No other</b> + <i>metal in the world</i> + <i>is</i> + <b>as useful as</b> + Subject বসেছে।"
+        },
+        {
+            id: 35,
+            ruleId: "R4",
+            target: "Positive",
+            question: "Her performance is better than yours.",
+            answer: "Your performance is <b>not as good as</b> hers.",
+            bn: "তোমার পারফরম্যান্স তার পারফরম্যান্সের মতো এত ভালো নয়।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুটি বিষয়ের তুলনায় Subject অদলবদল (<i>yours → Your performance</i> এবং <i>Her performance → hers</i>) হয়ে হ্যাঁ-বোধক থেকে <b>not as good as</b> বসেছে।"
+        },
+        {
+            id: 36,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Very few subjects are so easy as English.",
+            answer: "English is <b>easier than most other</b> subjects.",
+            bn: "ইংরেজি অধিকাংশ বিষয়ের চেয়ে সহজ।",
+            ex: "<strong>সভই MA:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>English</i>) + Singular Verb (<i>is</i>) + <i>easier</i> + <b>than most / many other</b> + <i>subjects</i> বসেছে।"
+        },
+        {
+            id: 37,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Fahim is one of the tallest boys in the class.",
+            answer: "Fahim is <b>taller than most other</b> boys in the class.",
+            bn: "ফাহিম ক্লাসের অধিকাংশ ছেলের চেয়ে লম্বা।",
+            ex: "<strong>সভই MA:</strong> <b>one of the</b> থাকায় Subject + Verb + <i>taller</i> + <b>than most / many other</b> + Plural Noun বসেছে।"
+        },
+        {
+            id: 38,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Ratul is one of the best students in the class.",
+            answer: "<b>Very few</b> students in the class <b>are as good as</b> Ratul.",
+            bn: "ক্লাসের খুব কম ছাত্রই রাতুলের মতো এত ভালো।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় <b>Very few</b> + <i>students in the class</i> + Plural Verb (<b>are</b>) + <b>as good as</b> (অথবা <i>so good as</i>) + Subject বসেছে।"
+        },
+        {
+            id: 39,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Tea is the most popular drink.",
+            answer: "Tea is <b>more popular than any other</b> drink.",
+            bn: "চা অন্য যেকোনো পানীয়র চেয়ে বেশি জনপ্রিয়।",
+            ex: "<strong>সভই MA:</strong> <b>the most + Adj</b> থাকায় <b>more popular</b> + <b>than any other</b> + Singular Noun (<i>drink</i>) বসেছে।"
+        },
+        {
+            id: 40,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Munier Chowdhury is more famous than most other playwrights in Bangladesh.",
+            answer: "<b>Very few</b> playwrights in Bangladesh <b>are as famous as</b> Munier Chowdhury.",
+            bn: "বাংলাদেশের খুব কম নাট্যকারই মুনীর চৌধুরীর মতো এত বিখ্যাত।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>than most other</b> থাকায় <b>Very few</b> + পরের অংশ + Plural Verb (<b>are</b>) + <b>as famous as</b> + Subject বসেছে।"
+        },
+        {
+            id: 41,
+            ruleId: "R2",
+            target: "Positive",
+            question: "Bangladesh is the most beautiful country in the world.",
+            answer: "<b>No other</b> country in the world is <b>as beautiful as</b> Bangladesh.",
+            bn: "বিশ্বের অন্য কোনো দেশ বাংলাদেশের মতো এত সুন্দর নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>the most + Adj</b> থাকায় <b>No other</b> + <i>country in the world</i> + Singular Verb (<i>is</i>) + <b>as beautiful as</b> + Subject বসেছে।"
+        },
+        {
+            id: 42,
+            ruleId: "R4",
+            target: "Positive",
+            question: "Karim is not better than him.",
+            answer: "He is <b>as good as</b> Karim.",
+            bn: "সে করিমের মতোই ভালো।",
+            ex: "<strong>২য়ের তুলনা:</strong> Subject অদলবদল হয়ে <i>him → He</i> হয়েছে, বাক্যে <b>not</b> থাকায় তা উঠে গেছে এবং <b>as good as</b> বসেছে।"
+        },
+        {
+            id: 43,
+            ruleId: "R2",
+            target: "Positive",
+            question: "In the field of education Sir Salimullah's contribution was greater than any other educationist's.",
+            answer: "In the field of education, <b>no other</b> educationist's contribution was <b>as great as</b> Sir Salimullah's. (অথবা: ...<b>no other</b> educationist had <b>as great a contribution as</b> Sir Salimullah.)",
+            bn: "শিক্ষাক্ষেত্রে অন্য কোনো শিক্ষাবিদের অবদান স্যার সলিমুল্লাহর অবদানের মতো এত বড় ছিল না।",
+            ex: "<strong>N/Va - Va³s:</strong> অতিরিক্ত অংশ (<i>In the field of education</i>) শুরুতে রেখে <b>than any other</b>-এর জন্য <b>no other</b> + Past Verb (<i>was</i>) + <b>as great as</b> বসেছে।"
+        },
+        {
+            id: 44,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "He attained one of the most honorable positions in the society.",
+            answer: "He attained a <b>more honorable</b> position <b>than most other</b> positions in the society.",
+            bn: "সে সমাজের অধিকাংশ অবস্থানের চেয়ে বেশি সম্মানজনক অবস্থান অর্জন করেছিল।",
+            ex: "<strong>সভই MA (Object-এ Adj):</strong> <b>one of the</b> থাকায় Object-কে <i>a more honorable position</i> করে <b>than most other</b> + <i>positions in the society</i> বসানো হয়েছে।"
+        },
+        {
+            id: 45,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "This is one of the easiest of subjects.",
+            answer: "This is <b>easier than most other</b> subjects.",
+            bn: "এটি অধিকাংশ বিষয়ের চেয়ে সহজ।",
+            ex: "<strong>সভই MA:</strong> <b>one of the</b> এবং অতিরিক্ত <i>of</i> তুলে দিয়ে <b>easier than most / many other</b> + Plural Noun (<i>subjects</i>) বসেছে।"
+        },
+        {
+            id: 46,
+            ruleId: "R4",
+            target: "Comparative",
+            question: "She is not as brave as her mother.",
+            answer: "Her mother is <b>braver than</b> she.",
+            bn: "তার মা তার চেয়ে বেশি সাহসী।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুইজনের তুলনায় Subject অদলবদল হয়েছে, বাক্যে <b>not</b> থাকায় তা উঠে গেছে এবং <b>braver than</b> বসেছে।"
+        },
+        {
+            id: 47,
+            ruleId: "R2",
+            target: "Positive",
+            question: "He is the tallest boy in the class.",
+            answer: "<b>No other</b> boy in the class is <b>as tall as</b> he.",
+            bn: "ক্লাসের অন্য কোনো ছেলে তার মতো এত লম্বা নয়।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>the + est</b> থাকায় শুরুতে <b>No other</b> + পরের অংশ + Singular Verb (<i>is</i>) + <b>as tall as</b> (অথবা <i>so tall as</i>) + Subject বসেছে।"
+        },
+        {
+            id: 48,
+            ruleId: "R4",
+            target: "Positive",
+            question: "The pen is mightier than the sword.",
+            answer: "The sword is <b>not as mighty as</b> the pen.",
+            bn: "তলোয়ার কলমের মতো এত শক্তিশালী নয়।",
+            ex: "<strong>২য়ের তুলনা:</strong> দুটি বস্তুর তুলনায় Subject অদলবদল হয়েছে, হ্যাঁ-বোধক থেকে <b>not</b> বসেছে এবং <i>mightier → mighty</i> হয়ে <b>as mighty as</b> বসেছে।"
+        },
+        {
+            id: 49,
+            ruleId: "R2",
+            target: "Positive",
+            question: "This is one of the easiest subjects.",
+            answer: "<b>Very few</b> subjects <b>are as easy as</b> this.",
+            bn: "খুব কম বিষয়ই এটির মতো এত সহজ।",
+            ex: "<strong>N/Va - Va³s:</strong> <b>one of the</b> থাকায় <b>Very few</b> + <i>subjects</i> + Plural Verb (<b>are</b>) + <b>as easy as</b> + Subject বসেছে।"
+        },
+        {
+            id: 50,
+            ruleId: "R1",
+            target: "Comparative",
+            question: "Very few boys are as industrious as Zaman.",
+            answer: "Zaman is <b>more industrious than most other</b> boys.",
+            bn: "জামান অধিকাংশ ছেলের চেয়ে বেশি পরিশ্রমী।",
+            ex: "<strong>সভই MA:</strong> <b>Very few</b> থাকায় শেষের Subject (<i>Zaman</i>) + Singular Verb (<i>is</i>) + <b>more industrious</b> + <b>than most / many other</b> + <i>boys</i> বসেছে।"
+        }
+
+            ];
+            // ==================== DATABASE END ====================
+
+            // =================================================================
+            // 4. APPLICATION STATE & DOM REFERENCES
+            // =================================================================
+            var FAV_KEY = "degree_fav_v1";
+            var favorites = [];
+            try {
+                var rawFav = safeGet(FAV_KEY);
+                if (rawFav) {
+                    var parsedFav = JSON.parse(rawFav);
+                    if (Array.isArray(parsedFav)) favorites = parsedFav;
+                }
+            } catch (e) { favorites = []; }
+
+            var state = {
+                tab: "rules",          // 'rules' | 'all' | 'fav' | 'random'
+                activeRuleId: null,    // e.g., 'R1' when inside Rule Detail View
+                allFilter: "all",      // 'all' | 'Positive' | 'Comparative' | 'Superlative'
+                revealAll: false,
+                savedRulesScroll: 0,
+                lastRandomId: null
+            };
+
+            var appContent = document.getElementById("appContent");
+            var spotlightSheet = document.getElementById("spotlightSheet");
+            var searchInput = document.getElementById("searchInput");
+            var searchCloseBtn = document.getElementById("searchCloseBtn");
+            var rocketWrap = document.getElementById("rocketWrap");
+            var rocketTrigger = document.getElementById("rocketTrigger");
+            var jumpModal = document.getElementById("jumpModal");
+            var jumpModalSub = document.getElementById("jumpModalSub");
+            var jumpNumberInput = document.getElementById("jumpNumberInput");
+            var dockFavLabel = document.getElementById("dockFavLabel");
+
+            function updateFavBadge() {
+                dockFavLabel.textContent = favorites.length > 0 ? ("প্রিয় (" + toBnNum(favorites.length) + ")") : "প্রিয়";
+            }
+
+            function setDockActive(tabName) {
+                var items = document.querySelectorAll(".dock-item");
+                for (var i = 0; i < items.length; i++) {
+                    if (items[i].getAttribute("data-tab") === "search") continue;
+                    items[i].classList.toggle("active", items[i].getAttribute("data-tab") === tabName);
+                }
+            }
+
+            // =================================================================
+            // 5. HTML BUILDERS (COMPACT FORMULA BOX & EXAM-STYLE QUESTION CARD)
+            // =================================================================
+            function buildFormulaBoxHTML(rule) {
+                var rows = "";
+                for (var i = 0; i < rule.formulas.length; i++) {
+                    var f = rule.formulas[i];
+                    rows +=
+                        '<div class="f-row">' +
+                            '<span class="f-tag f-tag-' + f.type + '">' + f.label + '</span>' +
+                            '<span class="f-text">' + f.text + '</span>' +
+                        '</div>';
+                }
+                return '<div class="formula-box">' + rows + '</div>';
+            }
+
+            function buildQuestionCardHTML(item, serialNum, isRandom) {
+                var isFav = favorites.indexOf(item.id) !== -1;
+                var rule = ruleMap[item.ruleId];
+                var shortCode = rule ? rule.shortName : item.ruleId;
+                var revealedCls = state.revealAll ? " revealed show-ex" : "";
+                var bekkhaTxt = state.revealAll ? "🔼 লুকান" : "💡 ব্যাখ্যা";
+
+                return (
+                    '<article class="q-card' + revealedCls + '" id="qcard-' + serialNum + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-text-wrap">' +
+                                '<span class="q-num">#' + serialNum + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-bracket qb-' + item.target + '">(' + item.target + ')</span>' +
+                                '<button type="button" class="rule-shortcut-pill" data-open-rule="' + item.ruleId + '" title="রুলটি দেখুন">' + shortCode + '</button>' +
+                            '</div>' +
+                            '<button type="button" class="fav-btn' + (isFav ? ' is-fav' : '') + '" data-fav-id="' + item.id + '" aria-label="Favorite">' +
+                                '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (isFav ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2">' +
+                                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+
+                        '<div class="tap-hint">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>' +
+
+                        '<div class="reveal-box">' +
+                            '<div class="ans-card ans-' + item.target + '">' +
+                                '<span class="ans-label">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="meaning-bar">' +
+                                '<div class="bn-text">🇧🇩 ' + item.bn + '</div>' +
+                                '<button type="button" class="bekkha-btn">' + bekkhaTxt + '</button>' +
+                            '</div>' +
+                            '<div class="bekkha-panel">' + item.ex + '</div>' +
+                        '</div>' +
+
+                        (isRandom
+                            ? '<button type="button" class="random-btn" id="nextRandomBtn">🎲 নতুন প্রশ্ন</button>'
+                            : '') +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHub(restoreScroll) {
+                state.activeRuleId = null;
+
+                var html =
+                    '<div class="hub-top">' +
+                        '<div>' +
+                            '<h1 class="hub-title">📊 Degree (মাত্রা) — Master Rules</h1>' +
+                            '<p class="hub-sub">৬টি কমপ্যাক্ট রুল • ট্যাপ করে বিস্তারিত নোট ও প্র্যাকটিস দেখুন</p>' +
+                        '</div>' +
+                        '<div class="legend-row">' +
+                            '<span class="legend-chip lc-pos">Positive</span>' +
+                            '<span class="legend-chip lc-comp">Comparative</span>' +
+                            '<span class="legend-chip lc-sup">Superlative</span>' +
+                        '</div>' +
+                    '</div>';
+
+                masterRules.forEach(function (rule) {
+                    var qCount = degreeData.filter(function (q) { return q.ruleId === rule.ruleId; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.ruleId + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-head-top">' +
+                                    '<div class="rule-badges-left">' +
+                                        '<span class="rule-grad-badge ' + rule.grad + '">' + rule.badge + '</span>' +
+                                        '<span class="shortcut-chip">' + rule.shortName + '</span>' +
+                                    '</div>' +
+                                    '<span class="q-count-badge">' + toBnNum(qCount) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                                '<p class="rule-subtitle">' + rule.subtitle + '</p>' +
+                            '</div>' +
+                            buildFormulaBoxHTML(rule) +
+                            '<div class="rule-footer">' +
+                                '<span class="rule-open-link">✍️ বিস্তারিত নোট ও প্র্যাকটিস প্রশ্ন</span>' +
+                                '<span class="rule-open-link" style="color:var(--c-comp);">খুলুন ›</span>' +
+                            '</div>' +
+                        '</section>';
+                });
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = restoreScroll ? state.savedRulesScroll : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                var rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.savedRulesScroll = appContent.scrollTop;
+                }
+                var prevScroll = appContent.scrollTop;
+                state.activeRuleId = ruleId;
+
+                var questions = degreeData.filter(function (q) { return q.ruleId === ruleId; });
+
+                var html =
+                    '<div class="sticky-nav">' +
+                        '<button type="button" class="glass-pill" id="backToRulesBtn">‹ রুলস</button>' +
+                        '<button type="button" class="glass-pill reveal-toggle' + (state.revealAll ? ' active' : '') + '" id="ruleRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-head-top">' +
+                                '<div class="rule-badges-left">' +
+                                    '<span class="rule-grad-badge ' + rule.grad + '">' + rule.badge + '</span>' +
+                                    '<span class="shortcut-chip">' + rule.shortName + '</span>' +
+                                '</div>' +
+                                '<span class="q-count-badge">' + toBnNum(questions.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '<p class="rule-subtitle">' + rule.subtitle + '</p>' +
+                        '</div>' +
+                        buildFormulaBoxHTML(rule) +
+                    '</section>' +
+
+                    /* Collapsible Handwritten Details Toggle (Collapsed by Default) */
+                    '<button type="button" class="details-toggle-btn" id="toggleRuleDetailsBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="details-chevron" id="detailsChevron">▾</span>' +
+                    '</button>' +
+                    '<div class="handwritten-note-box" id="ruleDetailsBox">' +
+                        rule.detailHTML +
+                    '</div>' +
+
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">📝 এই নিয়মের প্রশ্নাবলি</span>' +
+                        '<span class="section-bar-sub">' + toBnNum(questions.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (questions.length === 0) {
+                    html += '<div class="empty-msg">এই নিয়মের ডাটাবেজে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div>';
+                } else {
+                    questions.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllQuestions(keepScroll) {
+                state.activeRuleId = null;
+                var prevScroll = appContent.scrollTop;
+
+                var cAll = degreeData.length;
+                var cPos = degreeData.filter(function (q) { return q.target === "Positive"; }).length;
+                var cComp = degreeData.filter(function (q) { return q.target === "Comparative"; }).length;
+                var cSup = degreeData.filter(function (q) { return q.target === "Superlative"; }).length;
+
+                var list = degreeData.filter(function (q) {
+                    return state.allFilter === "all" ? true : q.target === state.allFilter;
+                });
+
+                var html =
+                    '<div class="filter-bar">' +
+                        '<div class="filter-group">' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + cAll + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Positive' ? ' active-Positive' : '') + '" data-filter="Positive">Positive (' + cPos + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Comparative' ? ' active-Comparative' : '') + '" data-filter="Comparative">Comparative (' + cComp + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.allFilter === 'Superlative' ? ' active-Superlative' : '') + '" data-filter="Superlative">Superlative (' + cSup + ')</button>' +
+                        '</div>' +
+                        '<button type="button" class="mini-reveal-btn' + (state.revealAll ? ' active' : '') + '" id="listRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-msg">কোনো প্রশ্ন পাওয়া যায়নি।</div>';
+                } else {
+                    list.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderFavorites() {
+                state.activeRuleId = null;
+                var favList = degreeData.filter(function (q) {
+                    return favorites.indexOf(q.id) !== -1;
+                });
+
+                var html =
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">⭐ প্রিয় প্রশ্নসমূহ (' + toBnNum(favList.length) + 'টি)</span>' +
+                        '<button type="button" class="mini-reveal-btn' + (state.revealAll ? ' active' : '') + '" id="favRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>';
+
+                if (favList.length === 0) {
+                    html += '<div class="empty-msg">এখনো কোনো প্রশ্ন প্রিয় তালিকায় যোগ করা হয়নি।<br>যেকোনো প্রশ্নের ডানপাশের ⭐ স্টার বাটনে ট্যাপ করে সেভ করুন।</div>';
+                } else {
+                    favList.forEach(function (q, idx) {
+                        html += buildQuestionCardHTML(q, idx + 1, false);
+                    });
+                }
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = 0;
+            }
+
+            function renderRandomQuestion() {
+                state.activeRuleId = null;
+                state.revealAll = false;
+                if (degreeData.length === 0) {
+                    appContent.innerHTML = '<div class="empty-msg">ডাটাবেজে কোনো প্রশ্ন নেই।</div>';
+                    return;
+                }
+
+                var idx = Math.floor(Math.random() * degreeData.length);
+                if (degreeData.length > 1 && degreeData[idx].id === state.lastRandomId) {
+                    idx = (idx + 1) % degreeData.length;
+                }
+                var item = degreeData[idx];
+                state.lastRandomId = item.id;
+
+                var html =
+                    '<div class="section-bar">' +
+                        '<span class="section-bar-title">🎲 র‍্যান্ডম চ্যালেঞ্জ</span>' +
+                        '<span class="section-bar-sub">আগে নিজে ভাবুন, তারপর ট্যাপ করুন</span>' +
+                    '</div>' +
+                    buildQuestionCardHTML(item, idx + 1, true);
+
+                appContent.innerHTML = html;
+                appContent.scrollTop = 0;
+            }
+
+            function renderSearchResults(rawQuery) {
+                var qText = rawQuery.trim().toLowerCase();
+                if (!qText) {
+                    renderCurrentTab();
+                    return;
+                }
+
+                var matchedRules = masterRules.filter(function (r) {
+                    return (
+                        r.shortName.toLowerCase().indexOf(qText) !== -1 ||
+                        r.badge.toLowerCase().indexOf(qText) !== -1 ||
+                        r.title.toLowerCase().indexOf(qText) !== -1 ||
+                        r.subtitle.toLowerCase().indexOf(qText) !== -1 ||
+                        r.keywords.some(function (k) { return k.toLowerCase().indexOf(qText) !== -1; })
+                    );
+                });
+
+                var matchedQuestions = degreeData.filter(function (item) {
+                    var r = ruleMap[item.ruleId];
+                    var rShort = r ? r.shortName.toLowerCase() : "";
+                    return (
+                        item.question.toLowerCase().indexOf(qText) !== -1 ||
+                        item.answer.toLowerCase().indexOf(qText) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qText) !== -1 ||
+                        item.target.toLowerCase().indexOf(qText) !== -1 ||
+                        rShort.indexOf(qText) !== -1 ||
+                        String(item.id) === qText
+                    );
+                });
+
+                var safeLabel = rawQuery.trim().replace(/</g, "&lt;");
+                var html =
+                    '<div class="section-bar" style="padding-top:52px;">' +
+                        '<span class="section-bar-title">🔍 "' + safeLabel + '"</span>' +
+                        '<span class="section-bar-sub">' + toBnNum(matchedRules.length) + ' রুল • ' + toBnNum(matchedQuestions.length) + ' প্রশ্ন</span>' +
+                    '</div>';
+
+                matchedRules.forEach(function (rule) {
+                    var qCount = degreeData.filter(function (q) { return q.ruleId === rule.ruleId; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.ruleId + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-head-top">' +
+                                    '<div class="rule-badges-left">' +
+                                        '<span class="rule-grad-badge ' + rule.grad + '">' + rule.badge + '</span>' +
+                                        '<span class="shortcut-chip">' + rule.shortName + '</span>' +
+                                    '</div>' +
+                                    '<span class="q-count-badge">' + toBnNum(qCount) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '</div>' +
+                            buildFormulaBoxHTML(rule) +
+                        '</section>';
+                });
+
+                matchedQuestions.forEach(function (q, idx) {
+                    html += buildQuestionCardHTML(q, idx + 1, false);
+                });
+
+                if (matchedRules.length === 0 && matchedQuestions.length === 0) {
+                    html += '<div class="empty-msg">কোনো রুল বা প্রশ্ন পাওয়া যায়নি।</div>';
+                }
+
+                appContent.innerHTML = html;
+            }
+
+            function renderCurrentTab() {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, false);
+                    else renderRulesHub(false);
+                } else if (state.tab === "all") {
+                    renderAllQuestions(false);
+                } else if (state.tab === "fav") {
+                    renderFavorites();
+                } else if (state.tab === "random") {
+                    renderRandomQuestion();
+                }
+            }
+
+            // =================================================================
+            // 7. DELEGATED EVENT HANDLERS
+            // =================================================================
+            appContent.addEventListener("click", function (e) {
+                var el = e.target;
+
+                // Back to Rules Hub
+                if (el.closest("#backToRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHub(true);
+                    else renderCurrentTab();
+                    return;
+                }
+
+                // Reveal All toggles
+                if (el.closest("#ruleRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+                if (el.closest("#listRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderAllQuestions(true);
+                    return;
+                }
+                if (el.closest("#favRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderFavorites();
+                    return;
+                }
+
+                // Collapsible Handwritten Rule Details Toggle
+                var detBtn = el.closest("#toggleRuleDetailsBtn");
+                if (detBtn) {
+                    var box = document.getElementById("ruleDetailsBox");
+                    var chev = document.getElementById("detailsChevron");
+                    if (box) {
+                        var isOpen = box.classList.toggle("open");
+                        detBtn.classList.toggle("open", isOpen);
+                        if (chev) chev.textContent = isOpen ? "▴" : "▾";
+                    }
+                    return;
+                }
+
+                // Filter Pills on All Questions
+                var fBtn = el.closest(".filter-pill");
+                if (fBtn) {
+                    state.allFilter = fBtn.getAttribute("data-filter");
+                    renderAllQuestions(false);
+                    return;
+                }
+
+                // Next Random Question
+                if (el.closest("#nextRandomBtn")) {
+                    e.stopPropagation();
+                    renderRandomQuestion();
+                    return;
+                }
+
+                // Favorite Star Toggle
+                var favBtn = el.closest(".fav-btn");
+                if (favBtn) {
+                    e.stopPropagation();
+                    var qid = Number(favBtn.getAttribute("data-fav-id"));
+                    var idx = favorites.indexOf(qid);
+                    var svg = favBtn.querySelector("svg");
+                    if (idx !== -1) {
+                        favorites.splice(idx, 1);
+                        favBtn.classList.remove("is-fav");
+                        if (svg) svg.setAttribute("fill", "none");
+                    } else {
+                        favorites.push(qid);
+                        favBtn.classList.add("is-fav");
+                        if (svg) svg.setAttribute("fill", "currentColor");
+                    }
+                    safeSet(FAV_KEY, JSON.stringify(favorites));
+                    updateFavBadge();
+                    if (state.tab === "fav" && !state.activeRuleId && !searchInput.value.trim()) {
+                        renderFavorites();
+                    }
+                    return;
+                }
+
+                // Inline Purple Rule Shortcut Pill (Appears after card tap)
+                var pill = el.closest(".rule-shortcut-pill");
+                if (pill) {
+                    e.stopPropagation();
+                    var targetRuleId = pill.getAttribute("data-open-rule");
+                    closeSearch(false);
+                    state.revealAll = false;
+                    renderRuleDetail(targetRuleId, false);
+                    return;
+                }
+
+                // Explanation ("💡 ব্যাখ্যা") Button
+                var bBtn = el.closest(".bekkha-btn");
+                if (bBtn) {
+                    e.stopPropagation();
+                    var card = bBtn.closest(".q-card");
+                    if (card) {
+                        var shown = card.classList.toggle("show-ex");
+                        bBtn.textContent = shown ? "🔼 লুকান" : "💡 ব্যাখ্যা";
+                    }
+                    return;
+                }
+
+                // Allow text selection inside explanation panel without collapsing card
+                if (el.closest(".bekkha-panel")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Clicking a Compact Rule Card on Hub / Search
+                var rCard = el.closest(".rule-card.clickable");
+                if (rCard) {
+                    var openId = rCard.getAttribute("data-open-rule");
+                    closeSearch(false);
+                    state.revealAll = false;
+                    renderRuleDetail(openId, false);
+                    return;
+                }
+
+                // Tapping a Question Card -> Toggle Reveal
+                var qCard = el.closest(".q-card");
+                if (qCard) {
+                    if (qCard.classList.contains("revealed")) {
+                        qCard.classList.remove("revealed", "show-ex");
+                        var btn = qCard.querySelector(".bekkha-btn");
+                        if (btn) btn.textContent = "💡 ব্যাখ্যা";
+                    } else {
+                        qCard.classList.add("revealed");
+                    }
+                }
+            });
+
+            // Bottom Liquid Glass Dock
+            document.querySelector(".ios-dock").addEventListener("click", function (e) {
+                var item = e.target.closest(".dock-item");
+                if (!item) return;
+                var tab = item.getAttribute("data-tab");
+
+                if (tab === "search") {
+                    toggleSearch();
+                    return;
+                }
+
+                closeSearch(false);
+                state.tab = tab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                setDockActive(tab);
+                renderCurrentTab();
+            });
+
+            // Spotlight Search
+            function toggleSearch() {
+                var isOpen = spotlightSheet.classList.toggle("open");
+                document.getElementById("dockSearch").classList.toggle("active", isOpen);
+                if (isOpen) {
+                    setTimeout(function () { searchInput.focus(); }, 120);
+                } else if (searchInput.value) {
+                    searchInput.value = "";
+                    renderCurrentTab();
+                }
+            }
+
+            function closeSearch(shouldRerender) {
+                spotlightSheet.classList.remove("open");
+                document.getElementById("dockSearch").classList.remove("active");
+                if (searchInput.value) {
+                    searchInput.value = "";
+                    if (shouldRerender) renderCurrentTab();
+                }
+            }
+
+            searchInput.addEventListener("input", function () {
+                renderSearchResults(searchInput.value);
+            });
+            searchCloseBtn.addEventListener("click", function () {
+                closeSearch(true);
+            });
+
+            // Rocket Menu
+            rocketTrigger.addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.toggle("open");
+            });
+
+            document.getElementById("rocketTopBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                appContent.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            document.getElementById("rocketBottomBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                appContent.scrollTo({ top: appContent.scrollHeight, behavior: "smooth" });
+            });
+
+            document.getElementById("rocketJumpBtn").addEventListener("click", function (e) {
+                e.stopPropagation();
+                rocketWrap.classList.remove("open");
+                jumpModalSub.textContent = "১ থেকে " + toBnNum(degreeData.length) + " এর মধ্যে নাম্বার লিখুন";
+                jumpNumberInput.max = String(degreeData.length);
+                jumpModal.classList.add("open");
+                setTimeout(function () { jumpNumberInput.focus(); }, 120);
+            });
+
+            function closeJumpModal() {
+                jumpModal.classList.remove("open");
+                jumpNumberInput.value = "";
+            }
+
+            function confirmJump() {
+                var num = parseInt(jumpNumberInput.value, 10);
+                closeJumpModal();
+                if (!num || num < 1 || num > degreeData.length) return;
+
+                closeSearch(false);
+                state.tab = "all";
+                state.allFilter = "all";
+                state.activeRuleId = null;
+                setDockActive("all");
+                renderAllQuestions(false);
+
+                setTimeout(function () {
+                    var targetCard = document.getElementById("qcard-" + num);
+                    if (targetCard) {
+                        targetCard.scrollIntoView({ behavior: "smooth", block: "center" });
+                        targetCard.style.borderColor = "#38bdf8";
+                        setTimeout(function () { targetCard.style.borderColor = ""; }, 1400);
+                    }
+                }, 90);
+            }
+
+            document.getElementById("jumpCancelBtn").addEventListener("click", closeJumpModal);
+            document.getElementById("jumpConfirmBtn").addEventListener("click", confirmJump);
+            jumpNumberInput.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") confirmJump();
+            });
+            jumpModal.addEventListener("click", function (e) {
+                if (e.target === jumpModal) closeJumpModal();
+            });
+
+            document.addEventListener("click", function () {
+                rocketWrap.classList.remove("open");
+            });
+
+            // =================================================================
+            // 8. INITIALIZE APP
+            // =================================================================
+            function init() {
+                updateFavBadge();
+                renderRulesHub(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
