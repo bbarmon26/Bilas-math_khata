@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f172a;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Exclamatory Sentence | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME (100% OFFLINE, ZERO EXTERNAL CDN)
+           ===================================================================== */
+        :root {
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-open: #243247;
+            --bg-formula: #0f172a;
+            --border-subtle: #334155;
+            --border-strong: rgba(148, 163, 184, 0.32);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Semantic Grammar Colors */
+            --c-assertive: #10b981;
+            --bg-assertive: rgba(16, 185, 129, 0.13);
+            --bd-assertive: rgba(16, 185, 129, 0.34);
+
+            --c-exclamatory: #f43f5e;
+            --bg-exclamatory: rgba(244, 63, 94, 0.13);
+            --bd-exclamatory: rgba(244, 63, 94, 0.34);
+
+            --c-amber: #f59e0b;
+            --bg-amber: rgba(245, 158, 11, 0.11);
+            --bd-amber: rgba(245, 158, 11, 0.34);
+
+            --c-purple: #a855f7;
+            --bg-purple: rgba(168, 85, 247, 0.16);
+            --bd-purple: rgba(168, 85, 247, 0.38);
+
+            --c-cyan: #38bdf8;
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: #0f172a;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* =====================================================================
+           2. APP SHELL & NATIVE SMOOTH SCROLL CONTAINER
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Top Compact Header */
+        .top-header {
+            flex-shrink: 0;
+            padding: 14px 16px 12px 16px;
+            background: rgba(15, 23, 42, 0.92);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            z-index: 40;
+        }
+        .header-left h1 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .header-left p {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .total-pill {
+            flex-shrink: 0;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: #d8b4fe;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Scrollable Main Area */
+        .scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 14px 112px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Legend Row */
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 0 2px;
+        }
+        .legend-chips {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .chip {
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .chip-ex { background: var(--bg-exclamatory); color: #fda4af; border: 1px solid var(--bd-exclamatory); }
+        .chip-as { background: var(--bg-assertive); color: #6ee7b7; border: 1px solid var(--bd-assertive); }
+        .legend-hint {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           3. COMPACT VISUAL RULE CARDS (TAB 1: ভিজ্যুয়াল রুলস)
+           ===================================================================== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            margin-bottom: 13px;
+            overflow: hidden;
+            transition: transform 0.18s var(--spring), border-color 0.18s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.985);
+        }
+        .rule-card.clickable:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+        }
+
+        .rule-head {
+            padding: 12px 14px 8px 14px;
+        }
+        .rule-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .rule-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .r-badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+        }
+        .rb-1 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .rb-2 { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+        .rb-3 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .rb-4 { background: linear-gradient(135deg, #10b981, #0d9488); }
+        .rb-5 { background: linear-gradient(135deg, #0ea5e9, #3b82f6); }
+
+        .r-short {
+            font-size: 0.69rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: #d8b4fe;
+            border: 1px solid var(--bd-purple);
+        }
+        .r-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--c-cyan);
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rule-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .rule-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        /* Compact Color-Coded Formula Box */
+        .formula-box {
+            margin: 4px 12px 12px 12px;
+            padding: 10px 11px;
+            background: var(--bg-formula);
+            border: 1px solid rgba(51, 65, 85, 0.85);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .f-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.79rem;
+            line-height: 1.46;
+        }
+        .f-tag {
+            flex-shrink: 0;
+            min-width: 84px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .ft-ex { background: var(--bg-exclamatory); color: #fda4af; border: 1px solid var(--bd-exclamatory); }
+        .ft-as { background: var(--bg-assertive); color: #6ee7b7; border: 1px solid var(--bd-assertive); }
+        .ft-am { background: var(--bg-amber); color: #fcd34d; border: 1px solid var(--bd-amber); }
+        .ft-pu { background: var(--bg-purple); color: #d8b4fe; border: 1px solid var(--bd-purple); }
+
+        .f-text {
+            flex: 1;
+            color: #e2e8f0;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .hl-ex { color: #fb7185; font-weight: 700; }
+        .hl-as { color: #34d399; font-weight: 700; }
+        .hl-am { color: #fbbf24; font-weight: 700; }
+        .hl-pu { color: #c084fc; font-weight: 700; }
+
+        .rule-foot {
+            padding: 8px 14px;
+            background: rgba(15, 23, 42, 0.35);
+            border-top: 1px solid rgba(51, 65, 85, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .rule-foot-go {
+            color: var(--c-cyan);
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW (STICKY BAR + COLLAPSIBLE AMBER NOTE BOX)
+           ===================================================================== */
+        .detail-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            margin: -4px -2px 12px -2px;
+            border-radius: 16px;
+            background: rgba(30, 41, 59, 0.84);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+        }
+        .back-btn {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring);
+        }
+        .back-btn:active { transform: scale(0.93); }
+        .detail-sticky-title {
+            flex: 1;
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-align: right;
+        }
+
+        /* Collapsible Details Button (CLOSED by default) */
+        .note-toggle-btn {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: #fcd34d;
+            font-size: 0.83rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+        .note-toggle-btn:active { transform: scale(0.985); }
+        .note-toggle-btn.open {
+            background: rgba(245, 158, 11, 0.17);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .note-chevron {
+            font-size: 0.92rem;
+            transition: transform 0.24s var(--spring);
+        }
+        .note-toggle-btn.open .note-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Warm Amber/Slate Collapsible Note Box */
+        .note-drawer {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 15px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(245, 158, 11, 0.11), rgba(30, 41, 59, 0.95));
+            border: 1px solid rgba(245, 158, 11, 0.34);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.83rem;
+            line-height: 1.62;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+        .note-drawer.open {
+            display: block;
+        }
+        .note-drawer p {
+            margin-bottom: 9px;
+        }
+        .note-drawer p:last-child {
+            margin-bottom: 0;
+        }
+        .note-drawer strong {
+            color: #fcd34d;
+        }
+        .note-drawer em {
+            color: #fde68a;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px 10px 2px;
+        }
+        .section-heading h3 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-heading span {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           5. PRACTICE TAB: SEARCH BAR & FILTER PILLS
+           ===================================================================== */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 11px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 38px;
+            border-radius: 15px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.18s ease;
+        }
+        .search-input:focus {
+            border-color: var(--c-purple);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.2);
+            color: var(--text-primary);
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear.show {
+            display: flex;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-pill {
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: transform 0.15s var(--spring), background 0.15s ease;
+        }
+        .filter-pill:active { transform: scale(0.94); }
+        .filter-pill.active-all {
+            background: var(--c-purple);
+            color: #ffffff;
+            border-color: var(--c-purple);
+        }
+        .filter-pill.active-Exclamatory {
+            background: var(--c-exclamatory);
+            color: #ffffff;
+            border-color: var(--c-exclamatory);
+        }
+        .filter-pill.active-Assertive {
+            background: var(--c-assertive);
+            color: #0f172a;
+            border-color: var(--c-assertive);
+        }
+
+        /* =====================================================================
+           6. EXAM-STYLE QUESTION CARDS (SELF-TESTING MODE — NO SPOILERS)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 15px 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active {
+            transform: scale(0.986);
+        }
+        .q-card.open {
+            background: var(--bg-card-open);
+            border-color: rgba(168, 85, 247, 0.45);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-main {
+            flex: 1;
+            font-size: 0.99rem;
+            font-weight: 600;
+            line-height: 1.58;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-id {
+            color: var(--c-cyan);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-target {
+            display: inline-block;
+            margin-left: 5px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+        .qt-Exclamatory {
+            background: var(--bg-exclamatory);
+            color: #fda4af;
+            border: 1px solid var(--bd-exclamatory);
+        }
+        .qt-Assertive {
+            background: var(--bg-assertive);
+            color: #6ee7b7;
+            border: 1px solid var(--bd-assertive);
+        }
+
+        /* Bookmark Star Button */
+        .bm-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: rgba(15, 23, 42, 0.45);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), color 0.18s ease, background 0.18s ease;
+        }
+        .bm-btn:active { transform: scale(0.84); }
+        .bm-btn.saved {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-prompt {
+            margin-top: 9px;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+        .q-card.open .tap-prompt {
+            display: none;
+        }
+
+        /* Answer Drawer (Revealed ONLY after tapping card) */
+        .ans-drawer {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(148, 163, 184, 0.18);
+        }
+        .q-card.open .ans-drawer {
+            display: block;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+
+        .rule-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 9px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: #d8b4fe;
+            font-size: 0.73rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .rule-pill-btn:active { transform: scale(0.93); }
+
+        .ans-box {
+            padding: 11px 13px;
+            border-radius: 13px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(51, 65, 85, 0.9);
+            border-left: 4px solid var(--c-assertive);
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.52;
+            color: #f1f5f9;
+        }
+        .ans-box.ans-Exclamatory {
+            border-left-color: var(--c-exclamatory);
+        }
+        .ans-box b {
+            color: #34d399;
+            font-weight: 800;
+        }
+        .ans-box.ans-Exclamatory b {
+            color: #38bdf8;
+        }
+        .ans-tag {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .bn-line {
+            margin-top: 9px;
+            font-size: 0.87rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            line-height: 1.48;
+        }
+
+        .ex-box {
+            margin-top: 9px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border-left: 3px solid var(--c-purple);
+            font-size: 0.83rem;
+            line-height: 1.56;
+            color: #cbd5e1;
+        }
+        .ex-box strong {
+            color: #fcd34d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 54px 20px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+        .empty-state .empty-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================================
+           7. FLOATING iOS 18 LIQUID GLASS DOCK (3 TABS)
+           ===================================================================== */
+        .liquid-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 420px;
+            height: 66px;
+            padding: 6px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.86) 100%);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 900;
+        }
+        .dock-tab {
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            color: rgba(241, 245, 249, 0.58);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.22s var(--spring);
+        }
+        .dock-tab svg {
+            width: 20px;
+            height: 20px;
+        }
+        .dock-tab span {
+            font-size: 0.67rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .dock-tab:active {
+            transform: scale(0.92);
+        }
+        .dock-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        .dock-tab.active svg {
+            color: #c084fc;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f172a;">
+    <div class="app-shell">
+
+        <!-- Compact Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>Exclamatory Sentence</h1>
+                <p>Assertive ↔ Exclamatory • ৫টি মাস্টার রুল</p>
+            </div>
+            <div class="total-pill" id="totalCountPill">১৪টি প্রশ্ন</div>
+        </header>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="scroll-view" id="mainView"></main>
+
+        <!-- Floating iOS 18 Liquid Glass Dock (3 Tabs) -->
+        <nav class="liquid-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-tab active" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>ভিজ্যুয়াল রুলস</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="practice">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>প্র্যাকটিস</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="bookmarks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span id="dockBmLabel">বুকমার্ক</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE STORAGE HELPER (WORKS EVEN IN RESTRICTED WEBVIEWS/IFRAMES)
+            // =================================================================
+            const BM_KEY = "exclamatory_bookmarks_v1";
+            const memFallback = {};
+
+            function safeLoad(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : null;
+                }
+            }
+
+            function safeSave(key, val) {
+                memFallback[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function toBn(num) {
+                const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. FIVE MASTER RULES (EXACT COMPACT FORMULAS + COLLAPSIBLE NOTES)
+            // =================================================================
+            const masterRules = [
+                {
+                    ruleId: "R1",
+                    badge: "R1",
+                    badgeClass: "rb-1",
+                    short: "What a / How",
+                    pillLabel: "Rule-1: What a / How",
+                    title: "Rule-1: What a / How (সাধারণ নিয়ম)",
+                    sub: "Article থাকলে What a/an, না থাকলে How",
+                    formulas: [
+                        { cls: "ft-ex", tag: "Article (a/an)", text: "<span class='hl-ex'>What + a/an</span> + Adj/Noun + ... + Sub + Verb + <span class='hl-ex'>!</span>" },
+                        { cls: "ft-pu", tag: "Article না থাকলে", text: "<span class='hl-pu'>How</span> + Adj/Adv + ... + Sub + Verb + <span class='hl-ex'>!</span>" },
+                        { cls: "ft-am", tag: "বাদ যাবে", text: "<span class='hl-am'>very / great / most</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল নিয়ম:</strong> Assertive বাক্য থেকে <em>very, great</em> বা <em>most</em> বাদ দিতে হয়। বাক্যে Article (a/an) থাকলে শুরুতে <strong>What + a/an</strong> এবং Article না থাকলে <strong>How</strong> বসে। এরপর Subject ও Verb-কে একদম শেষে নিয়ে গিয়ে একটি বিস্ময়সূচক চিহ্ন (<strong>!</strong>) দিতে হয়।</p>" +
+                        "<p><strong>N.B. (বিশেষ দ্রষ্টব্য):</strong> Noun-এর আগে <em>great</em> থাকলেও Exclamatory করার সময় সেটি বাদ যায় (যেমন: <em>He is a great fool. → What a fool he is!</em>)। Vowel/Consonant অনুযায়ী <em>a/an</em> পরিবর্তনের দিকে খেয়াল রাখতে হবে।</p>" +
+                        "<p><strong>Exam Tip:</strong> <em>How + Adj + does/did + Sub + Verb!</em> (যেমন: <em>How quickly does time pass!</em>) থাকলে Assertive-এ <em>does/did</em> উঠে মূল Verb-এর সঠিক Tense বসে (<em>Time passes very quickly.</em>)।</p>"
+                },
+                {
+                    ruleId: "R2",
+                    badge: "R2",
+                    badgeClass: "rb-2",
+                    short: "I wish / If",
+                    pillLabel: "Rule-2: I wish / If",
+                    title: "Rule-2: I wish (অবাস্তব ইচ্ছা ও কামনা)",
+                    sub: "I wish তুলে Aux Verb সামনে অথবা If / Would that",
+                    formulas: [
+                        { cls: "ft-ex", tag: "উপায় ১", text: "<span class='hl-ex'>Had / Were / Could</span> + Sub + বাকি অংশ + <span class='hl-ex'>!</span>" },
+                        { cls: "ft-pu", tag: "উপায় ২", text: "<span class='hl-pu'>If / Would that / O that</span> + Sub + Verb + ... + <span class='hl-ex'>!</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল নিয়ম:</strong> কোনো বাক্যে <em>I wish</em> থাকলে ওটার বদলে দ্বিতীয় অংশের Auxiliary Verb (<strong>Had / Were / Could</strong>)-কে সামনে আনতে হয়, তারপর পুরোটা একই রেখে শেষে <strong>!</strong> চিহ্ন দিতে হয়।</p>" +
+                        "<p><strong>সহজ বিকল্প:</strong> <em>Subject + wish</em> তুলে দিয়ে শুরুতে <strong>If</strong> (অথবা <strong>Would that / O that</strong>) বসিয়ে শেষে <strong>!</strong> চিহ্ন দিলেও শতভাগ সঠিক হয়।</p>" +
+                        "<p><strong>Exam Tip:</strong> পরীক্ষায় <em>Would that I could...</em> বা <em>O that I were...</em> থেকে Assertive করতে বললে শুধু <em>Would that / O that / If</em> তুলে দিয়ে শুরুতে <strong>I wish</strong> বসিয়ে বাকিটা রেখে দিলেই হবে!</p>"
+                },
+                {
+                    ruleId: "R3",
+                    badge: "R3",
+                    badgeClass: "rb-3",
+                    short: "Hurrah / Alas",
+                    pillLabel: "Rule-3: Hurrah / Alas",
+                    title: "Rule-3: আনন্দ, দুঃখ ও লজ্জা (Interjection)",
+                    sub: "Hurrah!, Alas!, Fie!, Bravo! যুক্ত বাক্য",
+                    formulas: [
+                        { cls: "ft-as", tag: "আনন্দ (Hurrah!)", text: "↔ <span class='hl-as'>It is a matter of joy that</span> + বাকি অংশ" },
+                        { cls: "ft-ex", tag: "দুঃখ (Alas!)", text: "↔ <span class='hl-ex'>It is a matter of sorrow / pity that</span> + বাকি অংশ" },
+                        { cls: "ft-am", tag: "লজ্জা (Fie!)", text: "↔ <span class='hl-am'>It is a matter of shame that</span> + বাকি অংশ" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল নিয়ম:</strong> আনন্দ বোঝালে <strong>Hurrah!</strong>, দুঃখ বোঝালে <strong>Alas!</strong>, লজ্জা বা ঘৃণা বোঝালে <strong>Fie!</strong> এবং প্রশংসা বোঝালে <strong>Bravo!</strong> বসে। Assertive করার সময় এগুলোর বদলে যথাক্রমে <em>It is a matter of joy / sorrow / shame / praise that</em> বসে।</p>" +
+                        "<p><strong>Exam Tip:</strong> <em>Alas!</em> বা <em>Hurrah!</em>-এর ঠিক পরেই <strong>!</strong> চিহ্ন থাকে বলে বাক্যের একদম শেষে ফুলস্টপ (<strong>.</strong>) বসে।</p>"
+                },
+                {
+                    ruleId: "R4",
+                    badge: "R4",
+                    badgeClass: "rb-4",
+                    short: "Very / Great",
+                    pillLabel: "Rule-4: Very / Great",
+                    title: "Rule-4: Exclamatory → Assertive (উল্টো নিয়ম)",
+                    sub: "Sub + Verb সামনে এনে very বা great বসানো",
+                    formulas: [
+                        { cls: "ft-as", tag: "গঠন", text: "<span class='hl-as'>Sub + Verb</span> + (a/an) + <span class='hl-am'>very / great</span> + Adj / Noun" },
+                        { cls: "ft-am", tag: "ব্যবহার", text: "Adjective-এর আগে <span class='hl-as'>very</span> | শুধু Noun-এর আগে <span class='hl-am'>great</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল নিয়ম:</strong> Exclamatory থেকে Assertive করতে হলে একদম শেষের <strong>Subject + Verb</strong>-কে শুরুতে আনতে হয়। এরপর <em>What a/an</em> বা <em>How</em> তুলে দিয়ে Adjective থাকলে তার আগে <strong>very</strong> এবং শুধু Noun থাকলে তার আগে <strong>great</strong> বসে।</p>" +
+                        "<p><strong>N.B. (Article সতর্কতা):</strong> Exclamatory-তে <em>an</em> থাকলেও Assertive-এ <em>very</em> বা <em>great</em> বসার কারণে সেটি <strong>a</strong> হয়ে যায় (যেমন: <em>What an exciting game it is! → It is a very exciting game.</em>)।</p>"
+                },
+                {
+                    ruleId: "R5",
+                    badge: "R5",
+                    badgeClass: "rb-5",
+                    short: "Verb উহ্য",
+                    pillLabel: "Rule-5: Verb উহ্য",
+                    title: "Rule-5: Verb ছাড়া ও বিশেষ ব্যতিক্রম",
+                    sub: "Subject ও Verb লুকানো থাকলে It is / He is আনা",
+                    formulas: [
+                        { cls: "ft-as", tag: "বস্তু / ঘটনা", text: "What a pity! / How strange! → <span class='hl-as'>It is a great pity. / It is very strange.</span>" },
+                        { cls: "ft-pu", tag: "ব্যক্তি", text: "What a fool! → <span class='hl-pu'>He is a great fool.</span>" }
+                    ],
+                    detailHTML:
+                        "<p><strong>মূল নিয়ম:</strong> অনেক Exclamatory বাক্যে Subject ও Verb সরাসরি দেওয়া থাকে না (উহ্য থাকে)। এগুলো Assertive করার সময় অর্থ বুঝে শুরুতে <strong>It is</strong> (ঘটনা/বস্তু হলে) অথবা <strong>He/She is</strong> (ব্যক্তি হলে) এনে <em>great</em> বা <em>very</em> বসাতে হয়।</p>" +
+                        "<p><strong>Exam Tip:</strong> <em>What a shame! → It is a great shame.</em> | <em>What an idea! → It is a great idea.</em> | <em>How funny! → It is very funny.</em></p>"
+                }
+            ];
+
+            const ruleMap = {};
+            masterRules.forEach(function (r) { ruleMap[r.ruleId] = r; });
+
+            // =================================================================
+            // 3. DEMO PRACTICE DATABASE (14 QUESTIONS — READY FOR FULL IMPORT)
+            // =================================================================
+            // === EXCLAMATORY DATABASE START ===
+            const exclamatoryData = [
+                        // ==================== PART 1 (Questions 1 - 25) ====================
+        {
+            id: 1,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The bird is very beautiful.",
+            answer: "<b>How</b> beautiful the bird is!",
+            bn: "পাখিটি কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> বাক্যে কোনো Article (a/an) না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং <i>the bird is</i> শেষে বসে <b>!</b> চিহ্ন যুক্ত হয়েছে।"
+        },
+        {
+            id: 2,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The flower is very fine.",
+            answer: "<b>How</b> fine the flower is!",
+            bn: "ফুলটি কী চমৎকার!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ দিয়ে <i>Subject + Verb (the flower is)</i> শেষে বসেছে।"
+        },
+        {
+            id: 3,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "What an exciting novel it is!",
+            answer: "It is <b>a very</b> exciting novel.",
+            bn: "এটি একটি খুবই রোমাঞ্চকর উপন্যাস।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>It is</i> সামনে এসেছে এবং <b>What an</b> তুলে দিয়ে Adjective (<i>exciting</i>)-এর আগে <b>a very</b> বসেছে।"
+        },
+        {
+            id: 4,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "It is a very beautiful bird.",
+            answer: "<b>What a</b> beautiful bird it is!",
+            bn: "এটি কী সুন্দর একটি পাখি!",
+            ex: "<strong>What a / How:</strong> বাক্যে Article (<b>a</b>) থাকায় শুরুতে <b>What a</b> বসেছে, <i>very</i> বাদ গেছে এবং <i>it is</i> শেষে গিয়ে <b>!</b> বসেছে।"
+        },
+        {
+            id: 5,
+            ruleId: "R2",
+            target: "Exclamatory",
+            question: "I wish I had a friend to support me.",
+            answer: "<b>Had I</b> a friend to support me! (অথবা: <b>If I had</b> a friend to support me!)",
+            bn: "আহা! আমাকে সমর্থন করার মতো যদি আমার একজন বন্ধু থাকত!",
+            ex: "<strong>I wish / If:</strong> বাক্যে <b>I wish</b> থাকায় তা তুলে দিয়ে Auxiliary Verb (<b>Had</b>)-কে সামনে আনা হয়েছে (অথবা শুরুতে <b>If</b> বসিয়ে শেষে <b>!</b> দেওয়া যায়)।"
+        },
+        {
+            id: 6,
+            ruleId: "R2",
+            target: "Exclamatory",
+            question: "I wish I had seen you before.",
+            answer: "<b>Had I</b> seen you before! (অথবা: <b>If I had</b> seen you before!)",
+            bn: "ইশ! যদি তোমাকে আগে দেখতাম!",
+            ex: "<strong>I wish / If:</strong> <b>I wish</b> বাদ দিয়ে <b>Had</b>-কে Subject-এর আগে আনা হয়েছে এবং শেষে <b>!</b> চিহ্ন বসেছে।"
+        },
+        {
+            id: 7,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The Padma is a very big river.",
+            answer: "<b>What a</b> big river the Padma is!",
+            bn: "পদ্মা কী বিশাল একটি নদী!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>big river</i> + <i>the Padma is!</i> বসেছে এবং <i>very</i> বাদ গেছে।"
+        },
+        {
+            id: 8,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "How beautiful the night is!",
+            answer: "The night is <b>very</b> beautiful.",
+            bn: "রাতটি খুবই সুন্দর।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>The night is</i> সামনে এনে <b>How</b>-এর বদলে Adjective (<i>beautiful</i>)-এর আগে <b>very</b> বসেছে।"
+        },
+        {
+            id: 9,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "Would that I could be a child again!",
+            answer: "<b>I wish</b> I could be a child again.",
+            bn: "আমি চাইতাম যদি আবার শিশু হতে পারতাম।",
+            ex: "<strong>উল্টো নিয়ম:</strong> ইচ্ছাসূচক <b>Would that</b> তুলে দিয়ে শুরুতে <b>I wish</b> বসানো হয়েছে এবং <b>!</b> উঠে ফুলস্টপ বসেছে।"
+        },
+        {
+            id: 10,
+            ruleId: "R2",
+            target: "Exclamatory",
+            question: "I wish I had the wings of a bird.",
+            answer: "<b>Had I</b> the wings of a bird! (অথবা: <b>If I had</b> the wings of a bird!)",
+            bn: "আহা! আমার যদি পাখির ডানা থাকত!",
+            ex: "<strong>I wish / If:</strong> <b>I wish</b> তুলে দিয়ে <b>Had</b>-কে শুরুতে এনে <i>Had I ... !</i> (অথবা <i>If I had ... !</i>) করা হয়েছে।"
+        },
+        {
+            id: 11,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "If I were a king!",
+            answer: "<b>I wish</b> I were a king.",
+            bn: "আমি চাইতাম যদি আমি রাজা হতাম।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শুরুতে থাকা ইচ্ছাসূচক <b>If</b> তুলে দিয়ে <b>I wish</b> বসানো হয়েছে এবং বাকি অংশ ঠিক রাখা হয়েছে।"
+        },
+        {
+            id: 12,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "A little learning is a dangerous thing.",
+            answer: "<b>What a</b> dangerous thing a little learning is!",
+            bn: "অল্পবিদ্যা কী ভয়ংকর জিনিস!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় শুরুতে <b>What a</b> + <i>dangerous thing</i> এবং শেষে <i>Subject + Verb (a little learning is)!</i> বসেছে।"
+        },
+        {
+            id: 13,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "This sight is very beautiful.",
+            answer: "<b>How</b> beautiful this sight is!",
+            bn: "দৃশ্যটি কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং <i>this sight is</i> শেষে বসেছে।"
+        },
+        {
+            id: 14,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "He leads a miserable life.",
+            answer: "<b>What a</b> miserable life he leads!",
+            bn: "সে কী শোচনীয় জীবনযাপন করে!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>miserable life</i> + <i>Subject + Verb (he leads)!</i> বসেছে।"
+        },
+        {
+            id: 15,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "You are a great fool.",
+            answer: "<b>What a</b> fool you are!",
+            bn: "তুমি কী বোকা!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> বসেছে এবং নিয়ম অনুযায়ী <b>great</b> শব্দটি বাদ দিয়ে শেষে <i>you are!</i> বসেছে।"
+        },
+        {
+            id: 16,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "Had I the wings of a dove!",
+            answer: "<b>I wish</b> I had the wings of a dove.",
+            bn: "আমি চাইতাম যদি আমার ঘুঘু পাখির ডানা থাকত।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শুরুতে <b>Had I</b> থাকায় Assertive করতে <b>I wish</b> এনে <i>Had</i>-কে Subject-এর পরে (<i>I had</i>) বসানো হয়েছে।"
+        },
+        {
+            id: 17,
+            ruleId: "R5",
+            target: "Assertive",
+            question: "What an excellent idea!",
+            answer: "<b>It is</b> an excellent idea. (অথবা: <b>It is a very</b> excellent idea.)",
+            bn: "এটি একটি চমৎকার ধারণা।",
+            ex: "<strong>Verb উহ্য ব্যতিক্রম:</strong> বাক্যে Subject ও Verb উহ্য থাকায় Assertive করার সময় শুরুতে <b>It is</b> যুক্ত করা হয়েছে।"
+        },
+        {
+            id: 18,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "What a fool he is!",
+            answer: "He is <b>a great</b> fool.",
+            bn: "সে একজন মস্ত বড় বোকা।",
+            ex: "<strong>উল্টো নিয়ম:</strong> <i>fool</i> শব্দটি Noun হওয়ায় <b>What a</b> তুলে দিয়ে এর আগে <i>very</i> না বসে <b>a great</b> বসেছে।"
+        },
+        {
+            id: 19,
+            ruleId: "R2",
+            target: "Exclamatory",
+            question: "I wish I were a king.",
+            answer: "<b>If I were</b> a king! (অথবা: <b>Were I</b> a king!)",
+            bn: "আমি যদি রাজা হতাম!",
+            ex: "<strong>I wish / If:</strong> <b>I wish</b> তুলে দিয়ে শুরুতে <b>If</b> (অথবা Auxiliary <b>Were</b> সামনে এনে) শেষে <b>!</b> চিহ্ন বসানো হয়েছে।"
+        },
+        {
+            id: 20,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The flower is very beautiful.",
+            answer: "<b>How</b> beautiful the flower is!",
+            bn: "ফুলটি কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>the flower is!</i> বসেছে।"
+        },
+        {
+            id: 21,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "She was a wonderful human being.",
+            answer: "<b>What a</b> wonderful human being she was!",
+            bn: "তিনি কী অসাধারণ একজন মানুষ ছিলেন!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>wonderful human being</i> এবং শেষে <i>she was!</i> বসেছে।"
+        },
+        {
+            id: 22,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The Taj Mahal is very beautiful.",
+            answer: "<b>How</b> beautiful the Taj Mahal is!",
+            bn: "তাজমহল কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ দিয়ে শেষে <i>the Taj Mahal is!</i> বসেছে।"
+        },
+        {
+            id: 23,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "She speaks very silently.",
+            answer: "<b>How</b> silently she speaks!",
+            bn: "সে কী নীরবে কথা বলে!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>she speaks!</i> বসেছে।"
+        },
+        {
+            id: 24,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The scenery is very charming.",
+            answer: "<b>How</b> charming the scenery is!",
+            bn: "দৃশ্যটি কী মনোরম!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>the scenery is!</i> বসেছে।"
+        },
+        {
+            id: 25,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The lawn is lovely.",
+            answer: "<b>How</b> lovely the lawn is!",
+            bn: "লনটি কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> + <i>lovely</i> এবং শেষে <i>the lawn is!</i> বসেছে।"
+        },
+                // ==================== PART 2 (Questions 26 - 49 - FINAL) ====================
+        {
+            id: 26,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The garden is very beautiful.",
+            answer: "<b>How</b> beautiful the garden is!",
+            bn: "বাগানটি কী সুন্দর!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>the garden is!</i> বসেছে।"
+        },
+        {
+            id: 27,
+            ruleId: "R3",
+            target: "Assertive",
+            question: "Alas! He has failed.",
+            answer: "<b>It is a matter of sorrow that</b> he has failed.",
+            bn: "এটা দুঃখের বিষয় যে সে ব্যর্থ হয়েছে।",
+            ex: "<strong>Hurrah / Alas:</strong> দুঃখবোধক <b>Alas!</b> তুলে দিয়ে শুরুতে <b>It is a matter of sorrow that</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 28,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "You are a very cunning boy.",
+            answer: "<b>What a</b> cunning boy you are!",
+            bn: "তুমি কী ধূর্ত ছেলে!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> বসেছে, <i>very</i> বাদ দিয়ে শেষে <i>you are!</i> বসেছে।"
+        },
+        {
+            id: 29,
+            ruleId: "R3",
+            target: "Assertive",
+            question: "Hurrah! We have won the game.",
+            answer: "<b>It is a matter of joy that</b> we have won the game.",
+            bn: "এটা আনন্দের বিষয় যে আমরা খেলায় জিতেছি।",
+            ex: "<strong>Hurrah / Alas:</strong> আনন্দবোধক <b>Hurrah!</b> তুলে দিয়ে শুরুতে <b>It is a matter of joy that</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 30,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "What a fool you are!",
+            answer: "You are <b>a great</b> fool.",
+            bn: "তুমি একজন মস্ত বড় বোকা।",
+            ex: "<strong>উল্টো নিয়ম:</strong> <i>fool</i> শব্দটি Noun হওয়ায় <b>What a</b> তুলে দিয়ে এর আগে <i>very</i> না বসে <b>a great</b> বসেছে।"
+        },
+        {
+            id: 31,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "It was a very terrible sight.",
+            answer: "<b>What a</b> terrible sight it was!",
+            bn: "এটি কী ভয়ংকর দৃশ্য ছিল!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>terrible sight</i> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>it was!</i> বসেছে।"
+        },
+        {
+            id: 32,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The girl is very intelligent.",
+            answer: "<b>How</b> intelligent the girl is!",
+            bn: "মেয়েটি কী বুদ্ধিমতী!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় শুরুতে <b>How</b> বসেছে, <i>very</i> বাদ দিয়ে শেষে <i>the girl is!</i> বসেছে।"
+        },
+        {
+            id: 33,
+            ruleId: "R2",
+            target: "Exclamatory",
+            question: "I wish I could help the poor.",
+            answer: "<b>Would that</b> I could help the poor! (অথবা: <b>If</b> I could help the poor!)",
+            bn: "আহা! আমি যদি গরিবদের সাহায্য করতে পারতাম!",
+            ex: "<strong>I wish / If:</strong> <b>I wish</b> তুলে দিয়ে শুরুতে <b>Would that</b> (অথবা <b>If</b>) বসিয়ে শেষে <b>!</b> চিহ্ন দেওয়া হয়েছে।"
+        },
+        {
+            id: 34,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "A little learning is a very dangerous thing.",
+            answer: "<b>What a</b> dangerous thing a little learning is!",
+            bn: "অল্পবিদ্যা কী ভয়ংকর জিনিস!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>a little learning is!</i> বসেছে।"
+        },
+        {
+            id: 35,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "How nice the scenery is!",
+            answer: "The scenery is <b>very</b> nice.",
+            bn: "দৃশ্যটি খুবই সুন্দর।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>The scenery is</i> সামনে এনে <b>How</b>-এর বদলে Adjective (<i>nice</i>)-এর আগে <b>very</b> বসেছে।"
+        },
+        {
+            id: 36,
+            ruleId: "R5",
+            target: "Assertive",
+            question: "How time does fly!",
+            answer: "Time <b>flies very fast</b>.",
+            bn: "সময় খুব দ্রুত বয়ে যায়।",
+            ex: "<strong>ব্যতিক্রম:</strong> <b>does</b> উঠে মূল Verb-এর সাথে <i>s/es</i> (<i>fly → flies</i>) যুক্ত হয়েছে এবং ভাব অনুযায়ী শেষে <b>very fast</b> বসেছে।"
+        },
+        {
+            id: 37,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "It is a very beautiful city.",
+            answer: "<b>What a</b> beautiful city it is!",
+            bn: "এটি কী সুন্দর একটি শহর!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>beautiful city</i> বসেছে, <i>very</i> বাদ দিয়ে শেষে <i>it is!</i> বসেছে।"
+        },
+        {
+            id: 38,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "It is a very fine bird.",
+            answer: "<b>What a</b> fine bird it is!",
+            bn: "এটি কী চমৎকার একটি পাখি!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>fine bird</i> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>it is!</i> বসেছে।"
+        },
+        {
+            id: 39,
+            ruleId: "R5",
+            target: "Assertive",
+            question: "What a pity!",
+            answer: "<b>It is a great</b> pity.",
+            bn: "এটা বড়ই পরিতাপের বিষয়।",
+            ex: "<strong>Verb উহ্য ব্যতিক্রম:</strong> Subject ও Verb উহ্য থাকায় শুরুতে <b>It is</b> বসেছে এবং Noun (<i>pity</i>)-এর আগে <b>a great</b> বসেছে।"
+        },
+        {
+            id: 40,
+            ruleId: "R5",
+            target: "Assertive",
+            question: "What a pity! You have failed.",
+            answer: "<b>It is a great</b> pity <b>that</b> you have failed.",
+            bn: "এটা বড়ই পরিতাপের বিষয় যে তুমি ব্যর্থ হয়েছ।",
+            ex: "<strong>Verb উহ্য ব্যতিক্রম:</strong> <b>What a pity!</b> বদলে <b>It is a great pity</b> হয়েছে এবং পরের অংশটিকে <b>that</b> দিয়ে যুক্ত করা হয়েছে।"
+        },
+        {
+            id: 41,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "He played a vital role in establishing the University of Dhaka.",
+            answer: "<b>What a</b> vital role he played in establishing the University of Dhaka!",
+            bn: "ঢাকা বিশ্ববিদ্যালয় প্রতিষ্ঠায় তিনি কী গুরুত্বপূর্ণ ভূমিকা রেখেছিলেন!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a vital role</b> সামনে এসেছে এবং তারপর <i>Subject + Verb (he played)</i> + বাকি অংশ বসে <b>!</b> যুক্ত হয়েছে।"
+        },
+        {
+            id: 42,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "He was a very cunning man.",
+            answer: "<b>What a</b> cunning man he was!",
+            bn: "সে কী ধূর্ত লোক ছিল!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>he was!</i> বসেছে।"
+        },
+        {
+            id: 43,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "How quickly does time pass!",
+            answer: "Time <b>passes very</b> quickly.",
+            bn: "সময় খুব দ্রুত চলে যায়।",
+            ex: "<strong>উল্টো নিয়ম:</strong> Subject (<i>Time</i>) সামনে এনে <b>does</b> বাদ দিয়ে <i>pass → passes</i> করা হয়েছে এবং <b>How</b>-এর বদলে <b>very</b> বসেছে।"
+        },
+        {
+            id: 44,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "How noisy the street was!",
+            answer: "The street was <b>very</b> noisy.",
+            bn: "রাস্তাটি খুবই কোলাহলপূর্ণ ছিল।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>The street was</i> সামনে এনে <b>How</b>-এর বদলে Adjective (<i>noisy</i>)-এর আগে <b>very</b> বসেছে।"
+        },
+        {
+            id: 45,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "The mountain scenery was very beautiful.",
+            answer: "<b>How</b> beautiful the mountain scenery was!",
+            bn: "পাহাড়ের দৃশ্যটি কী সুন্দর ছিল!",
+            ex: "<strong>What a / How:</strong> Article না থাকায় <b>How</b> বসেছে, <i>very</i> বাদ দিয়ে শেষে <i>the mountain scenery was!</i> বসেছে।"
+        },
+        {
+            id: 46,
+            ruleId: "R1",
+            target: "Exclamatory",
+            question: "It is a very beautiful picnic spot.",
+            answer: "<b>What a</b> beautiful picnic spot it is!",
+            bn: "এটি কী সুন্দর একটি পিকনিক স্পট!",
+            ex: "<strong>What a / How:</strong> Article (<b>a</b>) থাকায় <b>What a</b> + <i>beautiful picnic spot</i> বসেছে, <i>very</i> বাদ গেছে এবং শেষে <i>it is!</i> বসেছে।"
+        },
+        {
+            id: 47,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "What a beautiful bird it is!",
+            answer: "It is <b>a very</b> beautiful bird.",
+            bn: "এটি একটি খুবই সুন্দর পাখি।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>It is</i> সামনে এসেছে এবং <b>What a</b> তুলে দিয়ে Adjective (<i>beautiful</i>)-এর আগে <b>a very</b> বসেছে।"
+        },
+        {
+            id: 48,
+            ruleId: "R4",
+            target: "Assertive",
+            question: "What an exciting match it was!",
+            answer: "It was <b>a very</b> exciting match.",
+            bn: "এটি একটি খুবই রোমাঞ্চকর ম্যাচ ছিল।",
+            ex: "<strong>উল্টো নিয়ম:</strong> শেষের <i>It was</i> সামনে এসেছে এবং <b>What an</b> তুলে দিয়ে Adjective (<i>exciting</i>)-এর আগে <b>a very</b> বসেছে।"
+        },
+        {
+            id: 49,
+            ruleId: "R3",
+            target: "Assertive",
+            question: "Hurrah! My friend has come.",
+            answer: "<b>It is a matter of joy that</b> my friend has come.",
+            bn: "এটা আনন্দের বিষয় যে আমার বন্ধু এসেছে।",
+            ex: "<strong>Hurrah / Alas:</strong> আনন্দবোধক <b>Hurrah!</b> তুলে দিয়ে শুরুতে <b>It is a matter of joy that</b> + বাকি অংশ বসেছে।"
+        }
+
+            ];
+            // === EXCLAMATORY DATABASE END ===
+
+            // =================================================================
+            // 4. APP STATE & DOM REFERENCES
+            // =================================================================
+            let bookmarks = [];
+            try {
+                const saved = safeLoad(BM_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) bookmarks = parsed;
+                }
+            } catch (e) {
+                bookmarks = [];
+            }
+
+            const state = {
+                tab: "rules",          // 'rules' | 'practice' | 'bookmarks'
+                activeRuleId: null,    // e.g. 'R1' when inside Rule Detail View
+                filter: "all",         // 'all' | 'Exclamatory' | 'Assertive'
+                searchQuery: "",
+                rulesScrollTop: 0
+            };
+
+            const mainView = document.getElementById("mainView");
+            const totalCountPill = document.getElementById("totalCountPill");
+            const dockBmLabel = document.getElementById("dockBmLabel");
+
+            function updateCounters() {
+                totalCountPill.textContent = toBn(exclamatoryData.length) + "টি প্রশ্ন";
+                dockBmLabel.textContent = bookmarks.length > 0
+                    ? ("বুকমার্ক (" + toBn(bookmarks.length) + ")")
+                    : "বুকমার্ক";
+            }
+
+            function syncDock(tabName) {
+                const tabs = document.querySelectorAll(".dock-tab");
+                tabs.forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+            }
+
+            // =================================================================
+            // 5. UI COMPONENT BUILDERS
+            // =================================================================
+            function buildFormulaBox(rule) {
+                let rows = "";
+                rule.formulas.forEach(function (f) {
+                    rows +=
+                        '<div class="f-row">' +
+                            '<span class="f-tag ' + f.cls + '">' + f.tag + '</span>' +
+                            '<span class="f-text">' + f.text + '</span>' +
+                        '</div>';
+                });
+                return '<div class="formula-box">' + rows + '</div>';
+            }
+
+            function buildQuestionCard(item) {
+                const isSaved = bookmarks.indexOf(item.id) !== -1;
+                const rule = ruleMap[item.ruleId];
+                const pillText = rule ? ("⚡ " + rule.pillLabel) : ("⚡ " + item.ruleId);
+
+                return (
+                    '<article class="q-card" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-main">' +
+                                '<span class="q-id">#' + item.id + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-target qt-' + item.target + '">(' + item.target + ')</span>' +
+                            '</div>' +
+                            '<button type="button" class="bm-btn' + (isSaved ? ' saved' : '') + '" data-bm-id="' + item.id + '" aria-label="বুকমার্ক">' +
+                                '<svg width="17" height="17" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2">' +
+                                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+
+                        '<div class="tap-prompt">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>' +
+
+                        '<div class="ans-drawer">' +
+                            '<button type="button" class="rule-pill-btn" data-jump-rule="' + item.ruleId + '">' + pillText + '</button>' +
+                            '<div class="ans-box ans-' + item.target + '">' +
+                                '<span class="ans-tag">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="bn-line">🇧🇩 ' + item.bn + '</div>' +
+                            '<div class="ex-box"><strong>💡 ব্যাখ্যা:</strong> ' + item.ex + '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesList(restoreScroll) {
+                state.activeRuleId = null;
+
+                let html =
+                    '<div class="legend-row">' +
+                        '<div class="legend-chips">' +
+                            '<span class="chip chip-ex">Exclamatory</span>' +
+                            '<span class="chip chip-as">Assertive</span>' +
+                        '</div>' +
+                        '<span class="legend-hint">ট্যাপ করে বিস্তারিত ও প্রশ্ন দেখুন</span>' +
+                    '</div>';
+
+                masterRules.forEach(function (rule) {
+                    const count = exclamatoryData.filter(function (q) { return q.ruleId === rule.ruleId; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.ruleId + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-top-row">' +
+                                    '<div class="rule-badges">' +
+                                        '<span class="r-badge ' + rule.badgeClass + '">' + rule.badge + '</span>' +
+                                        '<span class="r-short">' + rule.short + '</span>' +
+                                    '</div>' +
+                                    '<span class="r-count">' + toBn(count) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                                '<p class="rule-sub">' + rule.sub + '</p>' +
+                            '</div>' +
+                            buildFormulaBox(rule) +
+                            '<div class="rule-foot">' +
+                                '<span>✍️ বিস্তারিত নোট ও প্র্যাকটিস</span>' +
+                                '<span class="rule-foot-go">দেখুন ›</span>' +
+                            '</div>' +
+                        '</section>';
+                });
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = restoreScroll ? state.rulesScrollTop : 0;
+            }
+
+            function renderRuleDetail(ruleId) {
+                const rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.rulesScrollTop = mainView.scrollTop;
+                }
+                state.activeRuleId = ruleId;
+
+                const list = exclamatoryData.filter(function (q) { return q.ruleId === ruleId; });
+
+                let html =
+                    '<div class="detail-sticky">' +
+                        '<button type="button" class="back-btn" id="backRulesBtn">← রুলস</button>' +
+                        '<div class="detail-sticky-title">' + rule.title + '</div>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-top-row">' +
+                                '<div class="rule-badges">' +
+                                    '<span class="r-badge ' + rule.badgeClass + '">' + rule.badge + '</span>' +
+                                    '<span class="r-short">' + rule.short + '</span>' +
+                                '</div>' +
+                                '<span class="r-count">' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '<p class="rule-sub">' + rule.sub + '</p>' +
+                        '</div>' +
+                        buildFormulaBox(rule) +
+                    '</section>' +
+
+                    /* Collapsible Detailed Note (CLOSED by default) */
+                    '<button type="button" class="note-toggle-btn" id="noteToggleBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="note-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="note-drawer" id="noteDrawer">' +
+                        rule.detailHTML +
+                    '</div>' +
+
+                    '<div class="section-heading">' +
+                        '<h3>📝 এই রুলের প্র্যাকটিস প্রশ্ন</h3>' +
+                        '<span>' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-state"><span class="empty-emoji">📭</span>এই রুলের জন্য এখনো কোনো প্রশ্ন যোগ করা হয়নি।</div>';
+                } else {
+                    list.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = 0;
+            }
+
+            function renderPracticeTab() {
+                state.activeRuleId = null;
+
+                const cAll = exclamatoryData.length;
+                const cEx = exclamatoryData.filter(function (q) { return q.target === "Exclamatory"; }).length;
+                const cAs = exclamatoryData.filter(function (q) { return q.target === "Assertive"; }).length;
+
+                const html =
+                    '<div class="search-wrap">' +
+                        '<span class="search-icon">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<input type="text" class="search-input" id="practiceSearch" placeholder="বাক্য, উত্তর বা বাংলা অর্থ খুঁজুন..." value="' + state.searchQuery.replace(/"/g, "&quot;") + '">' +
+                        '<button type="button" class="search-clear' + (state.searchQuery ? ' show' : '') + '" id="searchClearBtn" aria-label="Clear">✕</button>' +
+                    '</div>' +
+
+                    '<div class="filter-row">' +
+                        '<button type="button" class="filter-pill' + (state.filter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + toBn(cAll) + ')</button>' +
+                        '<button type="button" class="filter-pill' + (state.filter === 'Exclamatory' ? ' active-Exclamatory' : '') + '" data-filter="Exclamatory">Exclamatory (' + toBn(cEx) + ')</button>' +
+                        '<button type="button" class="filter-pill' + (state.filter === 'Assertive' ? ' active-Assertive' : '') + '" data-filter="Assertive">Assertive (' + toBn(cAs) + ')</button>' +
+                    '</div>' +
+
+                    '<div id="practiceListArea"></div>';
+
+                mainView.innerHTML = html;
+                renderPracticeListOnly();
+                mainView.scrollTop = 0;
+            }
+
+            function renderPracticeListOnly() {
+                const container = document.getElementById("practiceListArea");
+                if (!container) return;
+
+                const qLower = state.searchQuery.trim().toLowerCase();
+                const filtered = exclamatoryData.filter(function (item) {
+                    if (state.filter !== "all" && item.target !== state.filter) return false;
+                    if (!qLower) return true;
+                    const plainAns = item.answer.replace(/<[^>]*>/g, "").toLowerCase();
+                    return (
+                        item.question.toLowerCase().indexOf(qLower) !== -1 ||
+                        plainAns.indexOf(qLower) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qLower) !== -1 ||
+                        String(item.id) === qLower
+                    );
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🔍</span>খুঁজে পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>';
+                    return;
+                }
+
+                let cards = "";
+                filtered.forEach(function (q) {
+                    cards += buildQuestionCard(q);
+                });
+                container.innerHTML = cards;
+            }
+
+            function renderBookmarksTab() {
+                state.activeRuleId = null;
+
+                const savedList = exclamatoryData.filter(function (q) {
+                    return bookmarks.indexOf(q.id) !== -1;
+                });
+
+                let html =
+                    '<div class="section-heading">' +
+                        '<h3>⭐ বুকমার্ক করা প্রশ্ন</h3>' +
+                        '<span>' + toBn(savedList.length) + 'টি সেভ করা</span>' +
+                    '</div>';
+
+                if (savedList.length === 0) {
+                    html +=
+                        '<div class="empty-state">' +
+                            '<span class="empty-emoji">⭐</span>' +
+                            'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।<br>' +
+                            'কঠিন প্রশ্নগুলো পরে রিভিশনের জন্য ডানপাশের স্টার বাটনে ট্যাপ করে সেভ করে রাখুন।' +
+                        '</div>';
+                } else {
+                    savedList.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = 0;
+            }
+
+            function renderCurrentView() {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId);
+                    else renderRulesList(false);
+                } else if (state.tab === "practice") {
+                    renderPracticeTab();
+                } else if (state.tab === "bookmarks") {
+                    renderBookmarksTab();
+                }
+            }
+
+            // =================================================================
+            // 7. EVENT DELEGATION & INTERACTIONS
+            // =================================================================
+            mainView.addEventListener("click", function (e) {
+                const target = e.target;
+
+                // Back to Rules List
+                if (target.closest("#backRulesBtn")) {
+                    state.activeRuleId = null;
+                    if (state.tab === "rules") renderRulesList(true);
+                    else renderCurrentView();
+                    return;
+                }
+
+                // Toggle Collapsible Note Box inside Rule Detail
+                const noteBtn = target.closest("#noteToggleBtn");
+                if (noteBtn) {
+                    const drawer = document.getElementById("noteDrawer");
+                    if (drawer) {
+                        const isOpen = drawer.classList.toggle("open");
+                        noteBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Filter Pills on Practice Tab
+                const fPill = target.closest(".filter-pill");
+                if (fPill) {
+                    state.filter = fPill.getAttribute("data-filter");
+                    document.querySelectorAll(".filter-pill").forEach(function (p) {
+                        const val = p.getAttribute("data-filter");
+                        p.className = "filter-pill" + (val === state.filter ? (" active-" + val) : "");
+                    });
+                    renderPracticeListOnly();
+                    return;
+                }
+
+                // Clear Search Input
+                if (target.closest("#searchClearBtn")) {
+                    state.searchQuery = "";
+                    const inp = document.getElementById("practiceSearch");
+                    const clr = document.getElementById("searchClearBtn");
+                    if (inp) { inp.value = ""; inp.focus(); }
+                    if (clr) clr.classList.remove("show");
+                    renderPracticeListOnly();
+                    return;
+                }
+
+                // Bookmark Star Toggle
+                const bmBtn = target.closest(".bm-btn");
+                if (bmBtn) {
+                    e.stopPropagation();
+                    const qid = Number(bmBtn.getAttribute("data-bm-id"));
+                    const idx = bookmarks.indexOf(qid);
+                    const svg = bmBtn.querySelector("svg");
+
+                    if (idx !== -1) {
+                        bookmarks.splice(idx, 1);
+                        bmBtn.classList.remove("saved");
+                        if (svg) svg.setAttribute("fill", "none");
+                    } else {
+                        bookmarks.push(qid);
+                        bmBtn.classList.add("saved");
+                        if (svg) svg.setAttribute("fill", "currentColor");
+                    }
+                    safeSave(BM_KEY, JSON.stringify(bookmarks));
+                    updateCounters();
+
+                    if (state.tab === "bookmarks" && !state.activeRuleId) {
+                        renderBookmarksTab();
+                    }
+                    return;
+                }
+
+                // Jump to Rule Detail from Purple Shortcut Pill inside Answer Drawer
+                const jumpPill = target.closest(".rule-pill-btn");
+                if (jumpPill) {
+                    e.stopPropagation();
+                    const rId = jumpPill.getAttribute("data-jump-rule");
+                    renderRuleDetail(rId);
+                    return;
+                }
+
+                // Open Rule Detail from Compact Rule Card
+                const ruleCard = target.closest(".rule-card.clickable");
+                if (ruleCard) {
+                    const rId = ruleCard.getAttribute("data-open-rule");
+                    renderRuleDetail(rId);
+                    return;
+                }
+
+                // Prevent card collapse when selecting text inside explanation or answer
+                if (target.closest(".ex-box") || target.closest(".ans-box")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Toggle Question Card Answer Drawer
+                const qCard = target.closest(".q-card");
+                if (qCard) {
+                    qCard.classList.toggle("open");
+                }
+            });
+
+            // Live Search Listener
+            mainView.addEventListener("input", function (e) {
+                if (e.target && e.target.id === "practiceSearch") {
+                    state.searchQuery = e.target.value;
+                    const clr = document.getElementById("searchClearBtn");
+                    if (clr) clr.classList.toggle("show", state.searchQuery.length > 0);
+                    renderPracticeListOnly();
+                }
+            });
+
+            // Liquid Glass Dock Tab Switching
+            document.querySelector(".liquid-dock").addEventListener("click", function (e) {
+                const tabBtn = e.target.closest(".dock-tab");
+                if (!tabBtn) return;
+
+                const nextTab = tabBtn.getAttribute("data-tab");
+                state.tab = nextTab;
+                state.activeRuleId = null;
+                syncDock(nextTab);
+                renderCurrentView();
+            });
+
+            // =================================================================
+            // 8. INITIALIZE APPLICATION
+            // =================================================================
+            function init() {
+                updateCounters();
+                renderRulesList(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0b1120;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Imperative Sentence | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME (100% OFFLINE, ZERO EXTERNAL CDN)
+           ===================================================================== */
+        :root {
+            --bg-deep: #0b1120;
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-open: #243247;
+            --bg-formula: #0b1120;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Semantic Colors */
+            --c-imp: #10b981;
+            --bg-imp: rgba(16, 185, 129, 0.14);
+            --bd-imp: rgba(16, 185, 129, 0.34);
+
+            --c-ass: #38bdf8;
+            --bg-ass: rgba(56, 189, 248, 0.14);
+            --bd-ass: rgba(56, 189, 248, 0.34);
+
+            --c-purple: #c084fc;
+            --bg-purple: rgba(192, 132, 252, 0.16);
+            --bd-purple: rgba(192, 132, 252, 0.36);
+
+            --c-amber: #fbbf24;
+            --bg-amber: rgba(251, 191, 36, 0.12);
+            --bd-amber: rgba(251, 191, 36, 0.34);
+
+            --c-rose: #fb7185;
+            --bg-rose: rgba(251, 113, 133, 0.14);
+            --bd-rose: rgba(251, 113, 133, 0.34);
+
+            --c-cyan: #22d3ee;
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            background: radial-gradient(circle at top center, #131f38 0%, #0b1120 65%);
+        }
+
+        /* =====================================================================
+           2. APP SHELL, LIQUID GLASS STICKY HEADER & SMOOTH SCROLL VIEWPORT
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* iOS 18 Liquid Glass Frosted Top Header */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            flex-shrink: 0;
+            padding: 14px 16px 12px 16px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(15, 23, 42, 0.84) 100%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .header-left h1 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .header-left p {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .header-pill {
+            flex-shrink: 0;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--bg-imp);
+            border: 1px solid var(--bd-imp);
+            color: #6ee7b7;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Scrollable Viewport */
+        .scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 14px 116px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Compact Legend Row */
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 0 2px;
+        }
+        .legend-chips {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .lc-imp { background: var(--bg-imp); color: #6ee7b7; border: 1px solid var(--bd-imp); }
+        .lc-ass { background: var(--bg-ass); color: #7dd3fc; border: 1px solid var(--bd-ass); }
+        .legend-hint {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           3. COMPACT MASTER RULE CARDS (TAB 1: নিয়ম)
+           ===================================================================== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            margin-bottom: 13px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.18s var(--spring), border-color 0.18s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.985);
+        }
+        .rule-card.clickable:hover {
+            border-color: rgba(56, 189, 248, 0.36);
+        }
+
+        .rule-head {
+            padding: 13px 14px 8px 14px;
+        }
+        .rule-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .rule-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .r-badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+        }
+        .rb-1 { background: linear-gradient(135deg, #10b981, #059669); }
+        .rb-2 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .rb-3 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+        .rb-4 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .rb-5 { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+
+        .r-short {
+            font-size: 0.69rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: var(--c-purple);
+            border: 1px solid var(--bd-purple);
+        }
+
+        .r-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--c-ass);
+            background: var(--bg-ass);
+            border: 1px solid var(--bd-ass);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rule-title {
+            font-size: 0.97rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .rule-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        /* Concise Visual Formula Box */
+        .formula-box {
+            margin: 4px 12px 12px 12px;
+            padding: 10px 12px;
+            background: var(--bg-formula);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .f-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.79rem;
+            line-height: 1.46;
+        }
+        .f-tag {
+            flex-shrink: 0;
+            min-width: 78px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .ft-imp { background: var(--bg-imp); color: #6ee7b7; border: 1px solid var(--bd-imp); }
+        .ft-ass { background: var(--bg-ass); color: #7dd3fc; border: 1px solid var(--bd-ass); }
+        .ft-ro  { background: var(--bg-rose); color: #fda4af; border: 1px solid var(--bd-rose); }
+        .ft-am  { background: var(--bg-amber); color: #fcd34d; border: 1px solid var(--bd-amber); }
+        .ft-pu  { background: var(--bg-purple); color: #d8b4fe; border: 1px solid var(--bd-purple); }
+
+        .f-text {
+            flex: 1;
+            color: #e2e8f0;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .hl-imp { color: #34d399; font-weight: 700; }
+        .hl-ass { color: #38bdf8; font-weight: 700; }
+        .hl-am  { color: #fbbf24; font-weight: 700; }
+        .hl-ro  { color: #fb7185; font-weight: 700; }
+        .hl-pu  { color: #c084fc; font-weight: 700; }
+
+        .rule-foot {
+            padding: 8px 14px;
+            background: rgba(11, 17, 32, 0.35);
+            border-top: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .rule-foot-go {
+            color: var(--c-ass);
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW (BACK BAR + COLLAPSIBLE ACCORDION NOTE)
+           ===================================================================== */
+        .detail-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-ass);
+            background: var(--bg-ass);
+            color: #7dd3fc;
+            font-size: 0.81rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring);
+        }
+        .back-btn:active { transform: scale(0.93); }
+
+        .reveal-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .reveal-all-btn:active { transform: scale(0.93); }
+        .reveal-all-btn.active {
+            background: var(--c-rose);
+            border-color: var(--c-rose);
+            color: #ffffff;
+        }
+
+        /* Collapsible Accordion Button (Collapsed by Default) */
+        .note-toggle-btn {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: #fcd34d;
+            font-size: 0.83rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+        .note-toggle-btn:active { transform: scale(0.985); }
+        .note-toggle-btn.open {
+            background: rgba(251, 191, 36, 0.16);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .note-chevron {
+            font-size: 0.92rem;
+            transition: transform 0.24s var(--spring);
+        }
+        .note-toggle-btn.open .note-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Collapsible Detailed Drawer */
+        .note-drawer {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 15px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.10), rgba(30, 41, 59, 0.96));
+            border: 1px solid var(--bd-amber);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.84rem;
+            line-height: 1.62;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+        .note-drawer.open {
+            display: block;
+        }
+        .note-drawer p {
+            margin-bottom: 9px;
+        }
+        .note-drawer p:last-child {
+            margin-bottom: 0;
+        }
+        .note-drawer strong {
+            color: #fde047;
+        }
+
+        /* Mini Object Pronoun Chart inside R3 Detail */
+        .pronoun-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin: 10px 0;
+        }
+        .p-chip {
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: rgba(11, 17, 32, 0.72);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            text-align: center;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #e2e8f0;
+        }
+        .p-chip span {
+            color: var(--c-cyan);
+        }
+
+        /* Exam Trap Highlight Box inside R4 Detail */
+        .trap-box {
+            margin: 10px 0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(251, 113, 133, 0.12);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            color: #ffe4e6;
+            font-size: 0.82rem;
+            line-height: 1.56;
+        }
+        .trap-box strong {
+            color: #fda4af;
+        }
+
+        .ex-mini {
+            margin-top: 8px;
+            padding: 9px 11px;
+            border-radius: 11px;
+            background: rgba(11, 17, 32, 0.65);
+            border: 1px solid var(--border-glass);
+            color: #e2e8f0;
+            font-size: 0.81rem;
+            line-height: 1.55;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px 10px 2px;
+        }
+        .section-heading h3 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-heading span {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           5. PRACTICE TAB: SEARCH BAR, FILTER CHIPS & REVEAL ALL TOGGLE
+           ===================================================================== */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 11px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 38px;
+            border-radius: 15px;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.18s ease;
+        }
+        .search-input:focus {
+            border-color: var(--c-ass);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.22);
+            color: var(--text-primary);
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear.show {
+            display: flex;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-glass);
+            cursor: pointer;
+            transition: transform 0.15s var(--spring), background 0.15s ease;
+        }
+        .filter-pill:active { transform: scale(0.94); }
+        .filter-pill.active-all {
+            background: var(--c-purple);
+            color: #0b1120;
+            border-color: var(--c-purple);
+        }
+        .filter-pill.active-Imperative {
+            background: var(--c-imp);
+            color: #0b1120;
+            border-color: var(--c-imp);
+        }
+        .filter-pill.active-Assertive {
+            background: var(--c-ass);
+            color: #0b1120;
+            border-color: var(--c-ass);
+        }
+
+        /* =====================================================================
+           6. SELF-TESTING QUESTION CARDS (ZERO RULE CLUES BEFORE TAP)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 15px 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active {
+            transform: scale(0.986);
+        }
+        .q-card.open {
+            background: var(--bg-card-open);
+            border-color: rgba(56, 189, 248, 0.40);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-main {
+            flex: 1;
+            font-size: 0.99rem;
+            font-weight: 600;
+            line-height: 1.58;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-id {
+            color: var(--c-ass);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-target {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.71rem;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+        .qt-Imperative {
+            background: var(--bg-imp);
+            color: #6ee7b7;
+            border: 1px solid var(--bd-imp);
+        }
+        .qt-Assertive {
+            background: var(--bg-ass);
+            color: #7dd3fc;
+            border: 1px solid var(--bd-ass);
+        }
+
+        /* Bookmark Star/Ribbon Button */
+        .bm-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glass);
+            background: rgba(11, 17, 32, 0.52);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), color 0.18s ease, background 0.18s ease;
+        }
+        .bm-btn:active { transform: scale(0.84); }
+        .bm-btn.saved {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-prompt {
+            margin-top: 9px;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+        .q-card.open .tap-prompt {
+            display: none;
+        }
+
+        /* Answer Panel (Revealed ONLY on Tap) */
+        .ans-drawer {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-glass);
+        }
+        .q-card.open .ans-drawer {
+            display: block;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+
+        .rule-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 9px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: #e9d5ff;
+            font-size: 0.73rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .rule-pill-btn:active { transform: scale(0.93); }
+
+        .ans-box {
+            padding: 11px 13px;
+            border-radius: 14px;
+            background: rgba(11, 17, 32, 0.82);
+            border: 1px solid var(--border-glass);
+            border-left: 4px solid var(--c-imp);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.54;
+            color: var(--text-primary);
+        }
+        .ans-box.ans-Assertive {
+            border-left-color: var(--c-ass);
+        }
+        /* Highlight <b> tags in bright cyan / amber */
+        .ans-box b {
+            color: var(--c-cyan);
+            font-weight: 800;
+        }
+        .ans-box.ans-Assertive b {
+            color: var(--c-amber);
+        }
+        .ans-tag {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .bn-line {
+            margin-top: 9px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            line-height: 1.48;
+        }
+
+        .ex-box {
+            margin-top: 9px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(11, 17, 32, 0.68);
+            border-left: 3px solid var(--c-purple);
+            font-size: 0.83rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .ex-box strong {
+            color: var(--c-amber);
+        }
+        .ex-box b {
+            color: var(--c-cyan);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 54px 20px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+        .empty-state .empty-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================================
+           7. FLOATING BOTTOM iOS 18 LIQUID GLASS DOCK (3 TABS)
+           ===================================================================== */
+        .liquid-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 440px;
+            height: 66px;
+            padding: 6px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.72) 0%, rgba(11, 17, 32, 0.88) 100%);
+            backdrop-filter: blur(22px) saturate(190%);
+            -webkit-backdrop-filter: blur(22px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 900;
+        }
+        .dock-tab {
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            color: rgba(241, 245, 249, 0.60);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            cursor: pointer;
+            transition: all 0.22s var(--spring);
+        }
+        .dock-tab .tab-icon {
+            font-size: 1.08rem;
+            line-height: 1.1;
+        }
+        .dock-tab .tab-label {
+            font-size: 0.66rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .dock-tab:active {
+            transform: scale(0.92);
+        }
+        .dock-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0b1120;">
+    <div class="app-shell">
+
+        <!-- Sticky iOS 18 Liquid Glass Top Header -->
+        <header class="top-header">
+            <div class="header-left">
+                <h1>Imperative Sentence</h1>
+                <p>Assertive ↔ Imperative • ৫টি মাস্টার রুল</p>
+            </div>
+            <div class="header-pill" id="headerCountPill">২০টি প্রশ্ন</div>
+        </header>
+
+        <!-- Main Scrollable Content -->
+        <main class="scroll-view" id="mainView"></main>
+
+        <!-- Floating Bottom iOS 18 Liquid Glass Dock (3 Tabs) -->
+        <nav class="liquid-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-tab active" data-tab="rules">
+                <span class="tab-icon">📘</span>
+                <span class="tab-label">নিয়ম (Rules)</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="practice">
+                <span class="tab-icon">✍️</span>
+                <span class="tab-label">প্র্যাকটিস (Practice)</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="bookmarks">
+                <span class="tab-icon">🔖</span>
+                <span class="tab-label" id="dockBmLabel">বুকমার্ক (Saved)</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE LOCALSTORAGE HELPER (KEY: bilas_imperative_bookmarks)
+            // =================================================================
+            const BM_KEY = "bilas_imperative_bookmarks";
+            const memFallback = {};
+
+            function safeLoad(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : null;
+                }
+            }
+
+            function safeSave(key, val) {
+                memFallback[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function toBn(num) {
+                const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. EXACT 5 MASTER RULES (COMPACT FORMULAS + COLLAPSIBLE DETAILS)
+            // =================================================================
+            const rulesData = [
+                {
+                    id: "R1",
+                    badgeClass: "rb-1",
+                    shortBadge: "You → V₁",
+                    pillText: "R1 • You + হ্যাঁ-বোধক",
+                    title: "You + হ্যাঁ-বোধক (আদেশ/উপদেশ)",
+                    subtitle: "You ও Modal বাদ দিয়ে সরাসরি মূল Verb (V₁)",
+                    formulas: [
+                        { cls: "ft-imp", tag: "আদেশ / উপদেশ", text: "You (should/must) + V₁ ➔ <span class='hl-imp'>V₁ + বাকি অংশ</span>" },
+                        { cls: "ft-ass", tag: "অনুরোধ", text: "You are requested to ➔ <span class='hl-ass'>Please + V₁</span>" }
+                    ],
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> <code>You</code> দিয়ে শুরু হওয়া হ্যাঁ-বোধক বাক্যে <code>You</code> ও Modal Verb (<em>should, must, ought to, will</em>) বাদ দিয়ে সরাসরি <strong>মূল Verb (V₁)</strong> দিয়ে শুরু করলেই Imperative হয়ে যায়।</p>" +
+                        "<p><strong>অনুরোধ (Request):</strong> বাক্যে <em>You are requested to...</em> থাকলে সেটি বাদ দিয়ে শুরুতে <strong>Please / Kindly + V₁</strong> বসে।</p>" +
+                        "<div class='ex-mini'>• You should do the work. ➔ <strong>Do the work.</strong><br>• You are requested to help the poor. ➔ <strong>Please help the poor.</strong></div>"
+                },
+                {
+                    id: "R2",
+                    badgeClass: "rb-2",
+                    shortBadge: "Not → Don't",
+                    pillText: "R2 • You + না-বোধক",
+                    title: "You + না-বোধক (Don't / Never)",
+                    subtitle: "নিষেধ বোঝালে Don't অথবা Never দিয়ে শুরু",
+                    formulas: [
+                        { cls: "ft-ro", tag: "Not থাকলে", text: "You + do/should not + V₁ ➔ <span class='hl-ro'>Don't + V₁</span>" },
+                        { cls: "ft-am", tag: "Never থাকলে", text: "You + never + V₁ ➔ <span class='hl-am'>Never + V₁</span>" }
+                    ],
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> <code>You</code>-এর পরে <code>not</code> (<em>do not, should not, must not</em>) থাকলে পুরোটা বাদ দিয়ে শুরুতে <strong>Don't + V₁</strong> বসে।</p>" +
+                        "<p><strong>Never-এর নিয়ম:</strong> বাক্যে <strong>never</strong> থাকলে <em>You should</em> বাদ দিয়ে সরাসরি <strong>Never + V₁</strong> বসে। (Never-এর সাথে আলাদা করে Don't বসে না!)</p>" +
+                        "<div class='ex-mini'>• You should not waste your time. ➔ <strong>Don't waste your time.</strong><br>• You should never tell a lie. ➔ <strong>Never tell a lie.</strong></div>"
+                },
+                {
+                    id: "R3",
+                    badgeClass: "rb-3",
+                    shortBadge: "Let + Obj",
+                    pillText: "R3 • 1st/3rd Person + Let",
+                    title: "1st / 3rd Person + হ্যাঁ-বোধক (Let)",
+                    subtitle: "You ছাড়া অন্য Subject হলে Let + Object রূপ + V₁",
+                    formulas: [
+                        { cls: "ft-ass", tag: "গঠন", text: "I / We / He / She / They / Noun ➔ <span class='hl-ass'>Let + Object Form + V₁</span>" }
+                    ],
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> Subject যদি <code>You</code> ছাড়া অন্য কিছু (1st বা 3rd Person) হয়, তবে শুরুতে <strong>Let</strong> বসে। এরপর Subject-এর <strong>Object রূপ</strong> এবং মূল Verb-এর <strong>Base Form (V₁)</strong> বসে (Verb-এর <em>s/es</em> বা <em>should</em> বাদ যায়!)।</p>" +
+                        "<div class='pronoun-grid'>" +
+                            "<div class='p-chip'>I ➔ <span>me</span></div>" +
+                            "<div class='p-chip'>We ➔ <span>us</span></div>" +
+                            "<div class='p-chip'>He ➔ <span>him</span></div>" +
+                            "<div class='p-chip'>She ➔ <span>her</span></div>" +
+                            "<div class='p-chip'>They ➔ <span>them</span></div>" +
+                            "<div class='p-chip'>নাম ➔ <span>নামই</span></div>" +
+                        "</div>" +
+                        "<div class='ex-mini'>• He plays football. ➔ <strong>Let him play football.</strong><br>• We should love our country. ➔ <strong>Let us love our country.</strong></div>"
+                },
+                {
+                    id: "R4",
+                    badgeClass: "rb-4",
+                    shortBadge: "Let...not",
+                    pillText: "R4 • Let...not (Exam Trap)",
+                    title: "1st / 3rd Person + না-বোধক (Let...not)",
+                    subtitle: "Pronoun-এর পরে not, কিন্তু Noun-এর আগে not",
+                    formulas: [
+                        { cls: "ft-imp", tag: "Pronoun", text: "<span class='hl-imp'>Let + Obj + not + V₁</span> (যেমন: Let us not...)" },
+                        { cls: "ft-am", tag: "Noun", text: "<span class='hl-am'>Let not + Noun + V₁</span> (যেমন: Let not Karim...)" }
+                    ],
+                    detailsHTML:
+                        "<div class='trap-box'><strong>⚠️ Exam Trap!</strong> <code>Let</code>-এর পরে <strong>Pronoun</strong> (<em>me, us, him, her, them</em>) থাকলে <strong>not</strong> বসে <strong>Pronoun-এর পরে</strong> (<em>Let us not...</em>), কিন্তু <strong>Noun</strong> (যেমন: <em>Karim, the boy</em>) থাকলে <strong>not</strong> বসে <strong>Noun-এর আগে</strong> (<em>Let not Karim...</em>)।</div>" +
+                        "<p><strong>সতর্কতা:</strong> বাক্য থেকে <em>do not / does not / should not</em> বাদ গিয়ে মূল Verb-এর <strong>V₁</strong> রূপ বসে।</p>" +
+                        "<div class='ex-mini'>• He does not make a noise. ➔ <strong>Let him not make a noise.</strong><br>• Karim does not tell a lie. ➔ <strong>Let not Karim tell a lie.</strong></div>"
+                },
+                {
+                    id: "R5",
+                    badgeClass: "rb-5",
+                    shortBadge: "Imp → Ass",
+                    pillText: "R5 • উল্টো নিয়ম (Imp → Ass)",
+                    title: "উল্টো নিয়ম (Imperative ➔ Assertive)",
+                    subtitle: "V₁, Don't, Please ও Let যুক্ত বাক্যকে Assertive করা",
+                    formulas: [
+                        { cls: "ft-ass", tag: "V₁ / Don't", text: "V₁ ➔ <span class='hl-ass'>You should + V₁</span> | Don't ➔ <span class='hl-ro'>You should not + V₁</span>" },
+                        { cls: "ft-pu", tag: "Let + Obj", text: "Let + Obj + V₁ ➔ <span class='hl-pu'>Sub + V₁ (s/es) / should + V₁</span>" }
+                    ],
+                    detailsHTML:
+                        "<p><strong>Imperative থেকে Assertive করার ৪টি ধাপ:</strong></p>" +
+                        "<p>১) মূল Verb (V₁) দিয়ে শুরু হলে শুরুতে <strong>You should</strong> যোগ করুন।<br>" +
+                        "২) <strong>Don't</strong> থাকলে <strong>You should not</strong> এবং <strong>Never</strong> থাকলে <strong>You should never</strong> বসান।<br>" +
+                        "৩) <strong>Please / Kindly</strong> থাকলে <strong>You are requested to</strong> বসান।<br>" +
+                        "৪) <strong>Let + Obj + V₁</strong> থাকলে <em>Let</em> বাদ দিয়ে Object-কে Subject করুন এবং Tense/ভাব অনুযায়ী <strong>V₁ (s/es)</strong> বা <strong>should + V₁</strong> বসান।</p>" +
+                        "<div class='ex-mini'>• Read attentively. ➔ <strong>You should read attentively.</strong><br>• Let him drink coffee. ➔ <strong>He drinks coffee.</strong></div>"
+                }
+            ];
+
+            const ruleMap = {};
+            rulesData.forEach(function (r) { ruleMap[r.id] = r; });
+
+            // =================================================================
+            // 3. EXACT 20 QUESTIONS DATABASE (7 FROM SHEET + 13 BCS/PSC HIGH-FREQ)
+            // =================================================================
+            const imperativeData = [
+                {
+                    id: 1,
+                    ruleId: "R2",
+                    target: "Imperative",
+                    question: "You should never tell a lie.",
+                    answer: "<b>Never</b> tell a lie.",
+                    bn: "কখনো মিথ্যা বলো না।",
+                    ex: "<strong>You + never:</strong> <i>You should</i> বাদ দিয়ে সরাসরি <b>Never + V₁ (tell)</b> বসানো হয়েছে।"
+                },
+                {
+                    id: 2,
+                    ruleId: "R4",
+                    target: "Imperative",
+                    question: "We do not hate the poor.",
+                    answer: "<b>Let us not</b> hate the poor.",
+                    bn: "চলো আমরা গরিবদের ঘৃণা না করি।",
+                    ex: "<strong>1st/3rd Person + না-বোধক:</strong> <i>We</i> (Pronoun) হওয়ায় <b>Let + us (Obj) + not + V₁ (hate)</b> বসেছে।"
+                },
+                {
+                    id: 3,
+                    ruleId: "R3",
+                    target: "Imperative",
+                    question: "He plays football.",
+                    answer: "<b>Let him play</b> football.",
+                    bn: "তাকে ফুটবল খেলতে দাও।",
+                    ex: "<strong>1st/3rd Person + Let:</strong> <i>He → him</i> বসেছে এবং <i>plays</i>-এর <i>s</i> উঠে <b>V₁ (play)</b> হয়েছে।"
+                },
+                {
+                    id: 4,
+                    ruleId: "R3",
+                    target: "Imperative",
+                    question: "We should love our country.",
+                    answer: "<b>Let us love</b> our country.",
+                    bn: "চলো আমরা আমাদের দেশকে ভালোবাসি।",
+                    ex: "<strong>1st/3rd Person + Let:</strong> <i>We → us</i> বসেছে, <i>should</i> বাদ গেছে এবং <b>V₁ (love)</b> বসেছে।"
+                },
+                {
+                    id: 5,
+                    ruleId: "R1",
+                    target: "Imperative",
+                    question: "You should do the work.",
+                    answer: "<b>Do</b> the work.",
+                    bn: "কাজটি করো।",
+                    ex: "<strong>You + হ্যাঁ-বোধক:</strong> <i>You should</i> বাদ দিয়ে সরাসরি মূল Verb <b>Do (V₁)</b> দিয়ে শুরু হয়েছে।"
+                },
+                {
+                    id: 6,
+                    ruleId: "R5",
+                    target: "Assertive",
+                    question: "Let him drink coffee.",
+                    answer: "<b>He drinks</b> coffee. (অথবা: <b>He should drink</b> coffee.)",
+                    bn: "সে কফি পান করে।",
+                    ex: "<strong>উল্টো নিয়ম:</strong> <b>Let</b> বাদ দিয়ে <i>him → He</i> করা হয়েছে এবং Present Tense অনুযায়ী <b>drinks</b> (অথবা <i>should drink</i>) বসেছে।"
+                },
+                {
+                    id: 7,
+                    ruleId: "R3",
+                    target: "Imperative",
+                    question: "We should go out.",
+                    answer: "<b>Let us go</b> out.",
+                    bn: "চলো আমরা বাইরে যাই।",
+                    ex: "<strong>1st/3rd Person + Let:</strong> <i>We → us</i> বসেছে এবং <i>should</i> বাদ দিয়ে <b>Let us + V₁ (go)</b> বসেছে।"
+                },
+                {
+                    id: 8,
+                    ruleId: "R1",
+                    target: "Imperative",
+                    question: "You must obey your parents.",
+                    answer: "<b>Obey</b> your parents.",
+                    bn: "তোমার বাবা-মাকে মান্য করো।",
+                    ex: "<strong>You + হ্যাঁ-বোধক:</strong> <i>You must</i> বাদ দিয়ে সরাসরি <b>V₁ (Obey)</b> দিয়ে বাক্য শুরু হয়েছে।"
+                },
+                {
+                    id: 9,
+                    ruleId: "R1",
+                    target: "Imperative",
+                    question: "You are requested to help the poor.",
+                    answer: "<b>Please help</b> the poor.",
+                    bn: "দয়া করে গরিবদের সাহায্য করুন।",
+                    ex: "<strong>অনুরোধ (Please):</strong> <i>You are requested to</i> তুলে দিয়ে শুরুতে <b>Please + V₁ (help)</b> বসেছে।"
+                },
+                {
+                    id: 10,
+                    ruleId: "R1",
+                    target: "Imperative",
+                    question: "You should speak the truth.",
+                    answer: "<b>Speak</b> the truth.",
+                    bn: "সত্য কথা বলো।",
+                    ex: "<strong>You + হ্যাঁ-বোধক:</strong> <i>You should</i> বাদ দিয়ে সরাসরি <b>Speak (V₁)</b> বসেছে।"
+                },
+                {
+                    id: 11,
+                    ruleId: "R2",
+                    target: "Imperative",
+                    question: "You should not waste your time.",
+                    answer: "<b>Don't waste</b> your time.",
+                    bn: "তোমার সময় নষ্ট করো না।",
+                    ex: "<strong>You + না-বোধক:</strong> <i>You should not</i> তুলে দিয়ে শুরুতে <b>Don't + V₁ (waste)</b> বসেছে।"
+                },
+                {
+                    id: 12,
+                    ruleId: "R2",
+                    target: "Imperative",
+                    question: "You do not go out in the rain.",
+                    answer: "<b>Don't go</b> out in the rain.",
+                    bn: "বৃষ্টিতে বাইরে যেও না।",
+                    ex: "<strong>You + না-বোধক:</strong> <i>You do not</i> বাদ দিয়ে সরাসরি <b>Don't + V₁ (go)</b> বসেছে।"
+                },
+                {
+                    id: 13,
+                    ruleId: "R2",
+                    target: "Imperative",
+                    question: "You should never look down upon the poor.",
+                    answer: "<b>Never look</b> down upon the poor.",
+                    bn: "গরিবদের কখনো অবজ্ঞা করো না।",
+                    ex: "<strong>You + never:</strong> <i>You should</i> বাদ দিয়ে সরাসরি <b>Never + V₁ (look)</b> বসেছে।"
+                },
+                {
+                    id: 14,
+                    ruleId: "R3",
+                    target: "Imperative",
+                    question: "She sings a song.",
+                    answer: "<b>Let her sing</b> a song.",
+                    bn: "তাকে একটি গান গাইতে দাও।",
+                    ex: "<strong>1st/3rd Person + Let:</strong> <i>She → her</i> বসেছে এবং <i>sings</i>-এর <i>s</i> উঠে <b>V₁ (sing)</b> হয়েছে।"
+                },
+                {
+                    id: 15,
+                    ruleId: "R3",
+                    target: "Imperative",
+                    question: "They should play cricket.",
+                    answer: "<b>Let them play</b> cricket.",
+                    bn: "তাদের ক্রিকেট খেলতে দাও।",
+                    ex: "<strong>1st/3rd Person + Let:</strong> <i>They → them</i> বসেছে এবং <i>should</i> বাদ দিয়ে <b>Let them + V₁ (play)</b> বসেছে।"
+                },
+                {
+                    id: 16,
+                    ruleId: "R4",
+                    target: "Imperative",
+                    question: "Karim does not tell a lie.",
+                    answer: "<b>Let not Karim</b> tell a lie.",
+                    bn: "করিম যেন মিথ্যা না বলে।",
+                    ex: "<strong>Exam Trap (Noun):</strong> <i>Karim</i> হলো Noun, তাই <b>not</b> বসেছে Noun-এর আগে — <b>Let not Karim + V₁</b>।"
+                },
+                {
+                    id: 17,
+                    ruleId: "R4",
+                    target: "Imperative",
+                    question: "He does not make a noise.",
+                    answer: "<b>Let him not</b> make a noise.",
+                    bn: "সে যেন গোলমাল না করে।",
+                    ex: "<strong>Exam Trap (Pronoun):</strong> <i>him</i> হলো Pronoun, তাই <b>not</b> বসেছে Pronoun-এর পরে — <b>Let him not + V₁</b>।"
+                },
+                {
+                    id: 18,
+                    ruleId: "R5",
+                    target: "Assertive",
+                    question: "Read attentively.",
+                    answer: "<b>You should read</b> attentively.",
+                    bn: "তোমার মনোযোগ দিয়ে পড়া উচিত।",
+                    ex: "<strong>উল্টো নিয়ম:</strong> মূল Verb (<i>Read</i>) দিয়ে শুরু হওয়ায় Assertive করতে শুরুতে <b>You should</b> যুক্ত হয়েছে।"
+                },
+                {
+                    id: 19,
+                    ruleId: "R5",
+                    target: "Assertive",
+                    question: "Don't run in the sun.",
+                    answer: "<b>You should not run</b> in the sun.",
+                    bn: "তোমার রোদে দৌড়ানো উচিত নয়।",
+                    ex: "<strong>উল্টো নিয়ম:</strong> শুরুতে <b>Don't</b> থাকায় তা তুলে দিয়ে <b>You should not + V₁ (run)</b> বসানো হয়েছে।"
+                },
+                {
+                    id: 20,
+                    ruleId: "R5",
+                    target: "Assertive",
+                    question: "Please give me a glass of water.",
+                    answer: "<b>You are requested to</b> give me a glass of water.",
+                    bn: "আপনাকে আমাকে এক গ্লাস পানি দেওয়ার জন্য অনুরোধ করা হচ্ছে।",
+                    ex: "<strong>উল্টো নিয়ম:</strong> শুরুতে <b>Please</b> থাকায় তা তুলে দিয়ে <b>You are requested to + V₁</b> বসানো হয়েছে।"
+                }
+            ];
+
+            // =================================================================
+            // 4. APPLICATION STATE & DOM REFERENCES
+            // =================================================================
+            let bookmarks = [];
+            try {
+                const saved = safeLoad(BM_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed)) bookmarks = parsed;
+                }
+            } catch (e) {
+                bookmarks = [];
+            }
+
+            const state = {
+                tab: "rules",          // 'rules' | 'practice' | 'bookmarks'
+                activeRuleId: null,    // e.g., 'R1' when viewing Rule Detail
+                filter: "all",         // 'all' | 'Imperative' | 'Assertive'
+                searchQuery: "",
+                revealAll: false,
+                rulesScrollTop: 0
+            };
+
+            const mainView = document.getElementById("mainView");
+            const headerCountPill = document.getElementById("headerCountPill");
+            const dockBmLabel = document.getElementById("dockBmLabel");
+
+            function updateCounters() {
+                headerCountPill.textContent = toBn(imperativeData.length) + "টি প্রশ্ন";
+                dockBmLabel.textContent = bookmarks.length > 0
+                    ? ("বুকমার্ক (" + toBn(bookmarks.length) + ")")
+                    : "বুকমার্ক (Saved)";
+            }
+
+            function syncDock(tabName) {
+                document.querySelectorAll(".dock-tab").forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+            }
+
+            // =================================================================
+            // 5. COMPONENT BUILDERS (COMPACT FORMULA BOX & SELF-TESTING Q-CARD)
+            // =================================================================
+            function buildFormulaBox(rule) {
+                let rows = "";
+                rule.formulas.forEach(function (f) {
+                    rows +=
+                        '<div class="f-row">' +
+                            '<span class="f-tag ' + f.cls + '">' + f.tag + '</span>' +
+                            '<span class="f-text">' + f.text + '</span>' +
+                        '</div>';
+                });
+                return '<div class="formula-box">' + rows + '</div>';
+            }
+
+            function buildQuestionCard(item) {
+                const isSaved = bookmarks.indexOf(item.id) !== -1;
+                const rule = ruleMap[item.ruleId];
+                const pillLabel = rule ? rule.pillText : item.ruleId;
+                const openCls = state.revealAll ? " open" : "";
+
+                return (
+                    '<article class="q-card' + openCls + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-main">' +
+                                '<span class="q-id">#' + item.id + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-target qt-' + item.target + '">' + item.target + '</span>' +
+                            '</div>' +
+                            '<button type="button" class="bm-btn' + (isSaved ? ' saved' : '') + '" data-bm-id="' + item.id + '" aria-label="বুকমার্ক">' +
+                                '<svg width="17" height="17" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                                    '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+
+                        '<div class="tap-prompt">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>' +
+
+                        '<div class="ans-drawer">' +
+                            '<button type="button" class="rule-pill-btn" data-jump-rule="' + item.ruleId + '" title="এই রুলটি দেখুন">⚡ ' + pillLabel + '</button>' +
+                            '<div class="ans-box ans-' + item.target + '">' +
+                                '<span class="ans-tag">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="bn-line">🇧🇩 ' + item.bn + '</div>' +
+                            '<div class="ex-box">💡 ব্যাখ্যা: ' + item.ex + '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHome(restoreScroll) {
+                state.activeRuleId = null;
+
+                let html =
+                    '<div class="legend-row">' +
+                        '<div class="legend-chips">' +
+                            '<span class="legend-chip lc-imp">Imperative</span>' +
+                            '<span class="legend-chip lc-ass">Assertive</span>' +
+                        '</div>' +
+                        '<span class="legend-hint">ট্যাপ করে বিস্তারিত ও প্রশ্ন দেখুন</span>' +
+                    '</div>';
+
+                rulesData.forEach(function (rule) {
+                    const count = imperativeData.filter(function (q) { return q.ruleId === rule.id; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.id + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-top-row">' +
+                                    '<div class="rule-badges">' +
+                                        '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                        '<span class="r-short">' + rule.shortBadge + '</span>' +
+                                    '</div>' +
+                                    '<span class="r-count">' + toBn(count) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                                '<p class="rule-sub">' + rule.subtitle + '</p>' +
+                            '</div>' +
+                            buildFormulaBox(rule) +
+                            '<div class="rule-foot">' +
+                                '<span>✍️ বিস্তারিত নোট ও প্র্যাকটিস</span>' +
+                                '<span class="rule-foot-go">খুলুন ›</span>' +
+                            '</div>' +
+                        '</section>';
+                });
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = restoreScroll ? state.rulesScrollTop : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                const rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.rulesScrollTop = mainView.scrollTop;
+                }
+                const prevScroll = mainView.scrollTop;
+                state.activeRuleId = ruleId;
+
+                const list = imperativeData.filter(function (q) { return q.ruleId === ruleId; });
+
+                let html =
+                    '<div class="detail-bar">' +
+                        '<button type="button" class="back-btn" id="backRulesBtn">‹ নিয়ম (Rules)</button>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="detailRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর দেখুন') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-top-row">' +
+                                '<div class="rule-badges">' +
+                                    '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                    '<span class="r-short">' + rule.shortBadge + '</span>' +
+                                '</div>' +
+                                '<span class="r-count">' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '<p class="rule-sub">' + rule.subtitle + '</p>' +
+                        '</div>' +
+                        buildFormulaBox(rule) +
+                    '</section>' +
+
+                    /* Collapsible Accordion Button (Collapsed by Default) */
+                    '<button type="button" class="note-toggle-btn" id="noteToggleBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="note-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="note-drawer" id="noteDrawer">' +
+                        rule.detailsHTML +
+                    '</div>' +
+
+                    '<div class="section-heading">' +
+                        '<h3>📝 এই রুলের প্র্যাকটিস প্রশ্ন</h3>' +
+                        '<span>' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-state"><span class="empty-emoji">📭</span>এই রুলের কোনো প্রশ্ন পাওয়া যায়নি।</div>';
+                } else {
+                    list.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderPracticeTab() {
+                state.activeRuleId = null;
+
+                const cAll = imperativeData.length;
+                const cImp = imperativeData.filter(function (q) { return q.target === "Imperative"; }).length;
+                const cAss = imperativeData.filter(function (q) { return q.target === "Assertive"; }).length;
+
+                const html =
+                    '<div class="search-wrap">' +
+                        '<span class="search-icon">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<input type="text" class="search-input" id="practiceSearch" placeholder="প্রশ্ন, উত্তর বা বাংলা অর্থ খুঁজুন..." value="' + state.searchQuery.replace(/"/g, "&quot;") + '">' +
+                        '<button type="button" class="search-clear' + (state.searchQuery ? ' show' : '') + '" id="searchClearBtn" aria-label="Clear">✕</button>' +
+                    '</div>' +
+
+                    '<div class="controls-row">' +
+                        '<div class="filter-group">' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + cAll + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'Imperative' ? ' active-Imperative' : '') + '" data-filter="Imperative">Imperative (' + cImp + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'Assertive' ? ' active-Assertive' : '') + '" data-filter="Assertive">Assertive (' + cAss + ')</button>' +
+                        '</div>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="practiceRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর দেখুন') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<div id="practiceListArea"></div>';
+
+                mainView.innerHTML = html;
+                renderPracticeListOnly();
+                mainView.scrollTop = 0;
+            }
+
+            function renderPracticeListOnly() {
+                const container = document.getElementById("practiceListArea");
+                if (!container) return;
+
+                const qLower = state.searchQuery.trim().toLowerCase();
+                const filtered = imperativeData.filter(function (item) {
+                    if (state.filter !== "all" && item.target !== state.filter) return false;
+                    if (!qLower) return true;
+                    const plainAns = item.answer.replace(/<[^>]*>/g, "").toLowerCase();
+                    return (
+                        item.question.toLowerCase().indexOf(qLower) !== -1 ||
+                        plainAns.indexOf(qLower) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qLower) !== -1 ||
+                        String(item.id) === qLower
+                    );
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🔍</span>কোনো প্রশ্ন পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>';
+                    return;
+                }
+
+                let cards = "";
+                filtered.forEach(function (q) {
+                    cards += buildQuestionCard(q);
+                });
+                container.innerHTML = cards;
+            }
+
+            function renderBookmarksTab() {
+                state.activeRuleId = null;
+
+                const savedList = imperativeData.filter(function (q) {
+                    return bookmarks.indexOf(q.id) !== -1;
+                });
+
+                let html =
+                    '<div class="section-heading">' +
+                        '<h3>🔖 বুকমার্ক করা প্রশ্ন (' + toBn(savedList.length) + 'টি)</h3>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="bmRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর দেখুন') +
+                        '</button>' +
+                    '</div>';
+
+                if (savedList.length === 0) {
+                    html +=
+                        '<div class="empty-state">' +
+                            '<span class="empty-emoji">🔖</span>' +
+                            'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।<br>' +
+                            'গুরুত্বপূর্ণ প্রশ্নগুলো সেভ করতে ডানপাশের বুকমার্ক আইকনে ট্যাপ করুন।' +
+                        '</div>';
+                } else {
+                    savedList.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = 0;
+            }
+
+            function renderCurrentView() {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, false);
+                    else renderRulesHome(false);
+                } else if (state.tab === "practice") {
+                    renderPracticeTab();
+                } else if (state.tab === "bookmarks") {
+                    renderBookmarksTab();
+                }
+            }
+
+            // =================================================================
+            // 7. EVENT DELEGATION & INTERACTIONS
+            // =================================================================
+            mainView.addEventListener("click", function (e) {
+                const target = e.target;
+
+                // Back to Rules Home
+                if (target.closest("#backRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHome(true);
+                    else renderCurrentView();
+                    return;
+                }
+
+                // Reveal All / Hide All toggles
+                if (target.closest("#detailRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+                if (target.closest("#practiceRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    const btn = document.getElementById("practiceRevealBtn");
+                    if (btn) {
+                        btn.classList.toggle("active", state.revealAll);
+                        btn.textContent = state.revealAll ? "🙈 সব লুকান" : "👁️ সব উত্তর দেখুন";
+                    }
+                    renderPracticeListOnly();
+                    return;
+                }
+                if (target.closest("#bmRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderBookmarksTab();
+                    return;
+                }
+
+                // Toggle Collapsible Note Accordion
+                const noteBtn = target.closest("#noteToggleBtn");
+                if (noteBtn) {
+                    const drawer = document.getElementById("noteDrawer");
+                    if (drawer) {
+                        const isOpen = drawer.classList.toggle("open");
+                        noteBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Filter Chips on Practice Tab
+                const fPill = target.closest(".filter-pill");
+                if (fPill) {
+                    state.filter = fPill.getAttribute("data-filter");
+                    document.querySelectorAll(".filter-pill").forEach(function (p) {
+                        const val = p.getAttribute("data-filter");
+                        p.className = "filter-pill" + (val === state.filter ? (" active-" + val) : "");
+                    });
+                    renderPracticeListOnly();
+                    return;
+                }
+
+                // Clear Search Button
+                if (target.closest("#searchClearBtn")) {
+                    state.searchQuery = "";
+                    const inp = document.getElementById("practiceSearch");
+                    const clr = document.getElementById("searchClearBtn");
+                    if (inp) { inp.value = ""; inp.focus(); }
+                    if (clr) clr.classList.remove("show");
+                    renderPracticeListOnly();
+                    return;
+                }
+
+                // Bookmark Ribbon Toggle
+                const bmBtn = target.closest(".bm-btn");
+                if (bmBtn) {
+                    e.stopPropagation();
+                    const qid = Number(bmBtn.getAttribute("data-bm-id"));
+                    const idx = bookmarks.indexOf(qid);
+                    const svg = bmBtn.querySelector("svg");
+
+                    if (idx !== -1) {
+                        bookmarks.splice(idx, 1);
+                        bmBtn.classList.remove("saved");
+                        if (svg) svg.setAttribute("fill", "none");
+                    } else {
+                        bookmarks.push(qid);
+                        bmBtn.classList.add("saved");
+                        if (svg) svg.setAttribute("fill", "currentColor");
+                    }
+                    safeSave(BM_KEY, JSON.stringify(bookmarks));
+                    updateCounters();
+
+                    if (state.tab === "bookmarks" && !state.activeRuleId) {
+                        renderBookmarksTab();
+                    }
+                    return;
+                }
+
+                // Jump to Rule Detail from Purple Shortcut Pill inside Answer Panel
+                const jumpPill = target.closest(".rule-pill-btn");
+                if (jumpPill) {
+                    e.stopPropagation();
+                    const rId = jumpPill.getAttribute("data-jump-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Open Rule Detail from Compact Rule Card
+                const ruleCard = target.closest(".rule-card.clickable");
+                if (ruleCard) {
+                    const rId = ruleCard.getAttribute("data-open-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Allow text selection inside answer/explanation without collapsing card
+                if (target.closest(".ex-box") || target.closest(".ans-box")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Toggle Question Card Answer Panel
+                const qCard = target.closest(".q-card");
+                if (qCard) {
+                    qCard.classList.toggle("open");
+                }
+            });
+
+            // Real-time Search Input Listener
+            mainView.addEventListener("input", function (e) {
+                if (e.target && e.target.id === "practiceSearch") {
+                    state.searchQuery = e.target.value;
+                    const clr = document.getElementById("searchClearBtn");
+                    if (clr) clr.classList.toggle("show", state.searchQuery.length > 0);
+                    renderPracticeListOnly();
+                }
+            });
+
+            // Floating Liquid Glass Dock Navigation
+            document.querySelector(".liquid-dock").addEventListener("click", function (e) {
+                const tabBtn = e.target.closest(".dock-tab");
+                if (!tabBtn) return;
+
+                const nextTab = tabBtn.getAttribute("data-tab");
+                state.tab = nextTab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                syncDock(nextTab);
+                renderCurrentView();
+            });
+
+            // =================================================================
+            // 8. INITIALIZE APPLICATION
+            // =================================================================
+            function init() {
+                updateCounters();
+                renderRulesHome(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f172a;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Interrogative Sentence | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME (100% OFFLINE, ZERO EXTERNAL CDN)
+           ===================================================================== */
+        :root {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --bg-card-open: #243247;
+            --bg-formula: #0f172a;
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(148, 163, 184, 0.30);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Accent Palette */
+            --c-blue: #38bdf8;
+            --bg-blue: rgba(56, 189, 248, 0.13);
+            --bd-blue: rgba(56, 189, 248, 0.32);
+
+            --c-emerald: #34d399;
+            --bg-emerald: rgba(52, 211, 153, 0.13);
+            --bd-emerald: rgba(52, 211, 153, 0.32);
+
+            --c-purple: #a78bfa;
+            --bg-purple: rgba(167, 139, 250, 0.15);
+            --bd-purple: rgba(167, 139, 250, 0.36);
+
+            --c-amber: #facc15;
+            --bg-amber: rgba(250, 204, 21, 0.11);
+            --bd-amber: rgba(250, 204, 21, 0.34);
+
+            --c-rose: #fb7185;
+            --bg-rose: rgba(251, 113, 133, 0.13);
+            --bd-rose: rgba(251, 113, 133, 0.32);
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: #0f172a;
+            color: var(--text-primary);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+        }
+
+        /* =====================================================================
+           2. APP SHELL, LIQUID GLASS TOP HEADER & NATIVE SCROLL CONTAINER
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* iOS 18 Liquid Glass Sticky Top Header */
+        .top-header {
+            position: sticky;
+            top: 0;
+            z-index: 60;
+            flex-shrink: 0;
+            padding: 14px 16px 12px 16px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.76) 0%, rgba(15, 23, 42, 0.84) 100%);
+            backdrop-filter: blur(24px) saturate(185%);
+            -webkit-backdrop-filter: blur(24px) saturate(185%);
+            border-bottom: 1px solid var(--border-subtle);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .header-titles h1 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .header-titles p {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .count-badge {
+            flex-shrink: 0;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: var(--bg-blue);
+            border: 1px solid var(--bd-blue);
+            color: var(--c-blue);
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        /* Smooth Scrollable Content Area */
+        .scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 14px 14px 112px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Legend Row */
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 0 2px;
+        }
+        .legend-chips {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.69rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .lc-int { background: var(--bg-blue); color: var(--c-blue); border: 1px solid var(--bd-blue); }
+        .lc-ass { background: var(--bg-emerald); color: var(--c-emerald); border: 1px solid var(--bd-emerald); }
+        .legend-hint {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           3. COMPACT VISUAL RULE CARDS (HOME TAB: ভিজ্যুয়াল রুলস)
+           ===================================================================== */
+        .rule-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            margin-bottom: 13px;
+            overflow: hidden;
+            transition: transform 0.18s var(--spring), border-color 0.18s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.985);
+        }
+        .rule-card.clickable:hover {
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        .rule-head {
+            padding: 12px 14px 8px 14px;
+        }
+        .rule-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+        .rule-badges {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .r-badge {
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.02em;
+        }
+        .rb-1 { background: linear-gradient(135deg, #0284c7, #2563eb); }
+        .rb-2 { background: linear-gradient(135deg, #059669, #0d9488); }
+        .rb-3 { background: linear-gradient(135deg, #7c3aed, #6366f1); }
+        .rb-4 { background: linear-gradient(135deg, #e11d48, #f43f5e); }
+        .rb-5 { background: linear-gradient(135deg, #d97706, #ea580c); }
+        .rb-6 { background: linear-gradient(135deg, #9333ea, #db2777); }
+
+        .r-short {
+            font-size: 0.69rem;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            color: var(--c-purple);
+            border: 1px solid var(--bd-purple);
+        }
+        .r-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--c-blue);
+            background: var(--bg-blue);
+            border: 1px solid var(--bd-blue);
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rule-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+        .rule-sub {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            line-height: 1.4;
+        }
+
+        /* Compact 2-3 Line Color-Coded Formula Box */
+        .formula-box {
+            margin: 4px 12px 12px 12px;
+            padding: 10px 11px;
+            background: var(--bg-formula);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .f-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.79rem;
+            line-height: 1.46;
+        }
+        .f-tag {
+            flex-shrink: 0;
+            min-width: 82px;
+            padding: 2px 7px;
+            border-radius: 7px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-align: center;
+            margin-top: 1px;
+        }
+        .ft-blue { background: var(--bg-blue); color: var(--c-blue); border: 1px solid var(--bd-blue); }
+        .ft-em { background: var(--bg-emerald); color: var(--c-emerald); border: 1px solid var(--bd-emerald); }
+        .ft-pu { background: var(--bg-purple); color: var(--c-purple); border: 1px solid var(--bd-purple); }
+        .ft-am { background: var(--bg-amber); color: var(--c-amber); border: 1px solid var(--bd-amber); }
+        .ft-ro { background: var(--bg-rose); color: var(--c-rose); border: 1px solid var(--bd-rose); }
+
+        .f-text {
+            flex: 1;
+            color: #e2e8f0;
+            font-weight: 500;
+            word-break: break-word;
+        }
+        .hl-b { color: var(--c-blue); font-weight: 700; }
+        .hl-e { color: var(--c-emerald); font-weight: 700; }
+        .hl-p { color: var(--c-purple); font-weight: 700; }
+        .hl-a { color: var(--c-amber); font-weight: 700; }
+        .hl-r { color: var(--c-rose); font-weight: 700; }
+
+        .rule-foot {
+            padding: 8px 14px;
+            background: rgba(15, 23, 42, 0.36);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .rule-foot-go {
+            color: var(--c-blue);
+            font-weight: 700;
+        }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW (BACK BAR + COLLAPSIBLE AMBER NOTE BOX)
+           ===================================================================== */
+        .detail-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-blue);
+            background: var(--bg-blue);
+            color: var(--c-blue);
+            font-size: 0.81rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring);
+        }
+        .back-btn:active { transform: scale(0.93); }
+
+        .reveal-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.76rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .reveal-all-btn:active { transform: scale(0.93); }
+        .reveal-all-btn.active {
+            background: var(--c-rose);
+            border-color: var(--c-rose);
+            color: #ffffff;
+        }
+
+        /* Collapsible Details Toggle Button (Collapsed by Default) */
+        .note-toggle-btn {
+            width: 100%;
+            padding: 12px 14px;
+            margin-bottom: 12px;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: var(--c-amber);
+            font-size: 0.83rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+        .note-toggle-btn:active { transform: scale(0.985); }
+        .note-toggle-btn.open {
+            background: rgba(250, 204, 21, 0.16);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .note-chevron {
+            font-size: 0.92rem;
+            transition: transform 0.24s var(--spring);
+        }
+        .note-toggle-btn.open .note-chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Amber-Accented Collapsible Note Drawer */
+        .note-drawer {
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 15px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(250, 204, 21, 0.10), rgba(30, 41, 59, 0.95));
+            border: 1px solid var(--bd-amber);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.84rem;
+            line-height: 1.65;
+            white-space: pre-line;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+        .note-drawer.open {
+            display: block;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px 10px 2px;
+        }
+        .section-heading h3 {
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-heading span {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           5. ALL QUESTIONS TAB: SEARCH, FILTER PILLS & REVEAL ALL TOGGLE
+           ===================================================================== */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 11px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 11px 38px 11px 38px;
+            border-radius: 15px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.18s ease;
+        }
+        .search-input:focus {
+            border-color: var(--c-blue);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.22);
+            color: var(--text-primary);
+            font-size: 0.74rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear.show {
+            display: flex;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            cursor: pointer;
+            transition: transform 0.15s var(--spring), background 0.15s ease;
+        }
+        .filter-pill:active { transform: scale(0.94); }
+        .filter-pill.active-all {
+            background: var(--c-purple);
+            color: #0f172a;
+            border-color: var(--c-purple);
+        }
+        .filter-pill.active-Interrogative {
+            background: var(--c-blue);
+            color: #0f172a;
+            border-color: var(--c-blue);
+        }
+        .filter-pill.active-Assertive {
+            background: var(--c-emerald);
+            color: #0f172a;
+            border-color: var(--c-emerald);
+        }
+
+        /* =====================================================================
+           6. EXAM-STYLE QUESTION CARDS (ZERO SPOILERS BEFORE TAP)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 15px 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active {
+            transform: scale(0.986);
+        }
+        .q-card.open {
+            background: var(--bg-card-open);
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-main {
+            flex: 1;
+            font-size: 0.99rem;
+            font-weight: 600;
+            line-height: 1.58;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-id {
+            color: var(--c-blue);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-target {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 8px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+        .qt-Interrogative {
+            background: var(--bg-blue);
+            color: var(--c-blue);
+            border: 1px solid var(--bd-blue);
+        }
+        .qt-Assertive {
+            background: var(--bg-emerald);
+            color: var(--c-emerald);
+            border: 1px solid var(--bd-emerald);
+        }
+
+        /* Bookmark Star Button */
+        .bm-btn {
+            flex-shrink: 0;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: rgba(15, 23, 42, 0.48);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), color 0.18s ease, background 0.18s ease;
+        }
+        .bm-btn:active { transform: scale(0.84); }
+        .bm-btn.saved {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-prompt {
+            margin-top: 9px;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+        .q-card.open .tap-prompt {
+            display: none;
+        }
+
+        /* Answer Drawer (Revealed ONLY after tapping card) */
+        .ans-drawer {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .q-card.open .ans-drawer {
+            display: block;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+
+        .rule-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 9px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: var(--c-purple);
+            font-size: 0.73rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .rule-pill-btn:active { transform: scale(0.93); }
+
+        .ans-box {
+            padding: 11px 13px;
+            border-radius: 13px;
+            background: rgba(15, 23, 42, 0.80);
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--c-blue);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.52;
+            color: var(--text-primary);
+        }
+        .ans-box.ans-Assertive {
+            border-left-color: var(--c-emerald);
+        }
+        .ans-box b {
+            color: var(--c-blue);
+            font-weight: 800;
+        }
+        .ans-box.ans-Assertive b {
+            color: var(--c-emerald);
+        }
+        .ans-tag {
+            display: block;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .bn-line {
+            margin-top: 9px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--c-emerald);
+            line-height: 1.48;
+        }
+
+        .ex-box {
+            margin-top: 9px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border-left: 3px solid var(--c-purple);
+            font-size: 0.83rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .ex-box strong {
+            color: var(--c-amber);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 54px 20px;
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.65;
+        }
+        .empty-state .empty-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================================
+           7. FLOATING iOS 18 LIQUID GLASS DOCK (3 TABS)
+           ===================================================================== */
+        .liquid-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 420px;
+            height: 66px;
+            padding: 6px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.88) 100%);
+            backdrop-filter: blur(26px) saturate(190%);
+            -webkit-backdrop-filter: blur(26px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 900;
+        }
+        .dock-tab {
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            color: rgba(241, 245, 249, 0.58);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.22s var(--spring);
+        }
+        .dock-tab svg {
+            width: 20px;
+            height: 20px;
+        }
+        .dock-tab span {
+            font-size: 0.67rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .dock-tab:active {
+            transform: scale(0.92);
+        }
+        .dock-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+        }
+        .dock-tab.active svg {
+            color: var(--c-blue);
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f172a;">
+    <div class="app-shell">
+
+        <!-- Sticky iOS 18 Liquid Glass Header -->
+        <header class="top-header">
+            <div class="header-titles">
+                <h1>Interrogative Sentence</h1>
+                <p>Assertive ↔ Interrogative • ৬টি মাস্টার রুল</p>
+            </div>
+            <div class="count-badge" id="totalCountBadge">১২টি প্রশ্ন</div>
+        </header>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="scroll-view" id="mainView"></main>
+
+        <!-- Bottom Floating iOS 18 Liquid Glass Dock (3 Tabs) -->
+        <nav class="liquid-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-tab active" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>ভিজ্যুয়াল রুলস</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>সব প্রশ্ন</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="bookmarks">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span id="dockBmLabel">বুকমার্ক</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE LOCALSTORAGE HELPER (WORKS IN OFFLINE FILES & WEBVIEWS)
+            // =================================================================
+            const BM_KEY = "interrogative_bookmarks_v1";
+            const memFallback = {};
+
+            function safeLoad(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : null;
+                }
+            }
+
+            function safeSave(key, val) {
+                memFallback[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function toBn(num) {
+                const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. EXACT 6 MASTER RULES FOR INTERROGATIVE (COMPACT + DETAILS)
+            // =================================================================
+            const rulesData = [
+                {
+                    id: "R1",
+                    badgeClass: "rb-1",
+                    short: "হ্যাঁ ↔ না (Aux)",
+                    title: "Rule-1: Auxiliary Verb থাকলে (হ্যাঁ ↔ না)",
+                    subtitle: "am, is, are, was, were, have, has, can, will ইত্যাদি",
+                    formulas: [
+                        { cls: "ft-blue", tag: "হ্যাঁ-বোধক", text: "<span class='hl-b'>Aux + n't</span> + Sub + বাকি অংশ + <span class='hl-b'>?</span>" },
+                        { cls: "ft-em", tag: "না-বোধক", text: "<span class='hl-e'>Aux</span> + Sub + (not বাদ) + বাকি অংশ + <span class='hl-e'>?</span>" }
+                    ],
+                    details:
+                        "বাক্যে কোনো Auxiliary Verb (am, is, are, was, were, have, has, had, shall, will, can, could, should ইত্যাদি) থাকলে সেটিকে Subject-এর আগে আনতে হয়। হ্যাঁ-বোধক বাক্য না-বোধক (n't) এবং না-বোধক বাক্য হ্যাঁ-বোধক হয়।\n\n" +
+                        "• বিশেষ সংক্ষিপ্ত রূপ (Contractions): am → aren't | shall → shan't | will → won't | can → can't।\n" +
+                        "• Exam Tip: পুরো 'not' না লিখে সবসময় Auxiliary-এর সাথে সংক্ষিপ্ত 'n't' ব্যবহার করা সবচেয়ে নিরাপদ।\n" +
+                        "• উদাহরণ: I have a cow. → Haven't I a cow? | He is not a good student. → Is he a good student?"
+                },
+                {
+                    id: "R2",
+                    badgeClass: "rb-2",
+                    short: "Do / Does / Did",
+                    title: "Rule-2: মূল Verb থাকলে (Do / Does / Did)",
+                    subtitle: "Auxiliary Verb না থাকলে Tense অনুযায়ী সাহায্যকারী Verb",
+                    formulas: [
+                        { cls: "ft-em", tag: "V1 (Present)", text: "<span class='hl-e'>Don't / Do</span> + Sub + V1 + ... <span class='hl-b'>?</span>" },
+                        { cls: "ft-blue", tag: "V1 + s/es", text: "<span class='hl-b'>Doesn't / Does</span> + Sub + V1 + ... <span class='hl-b'>?</span>" },
+                        { cls: "ft-am", tag: "V2 (Past)", text: "<span class='hl-a'>Didn't / Did</span> + Sub + V1 + ... <span class='hl-b'>?</span>" }
+                    ],
+                    details:
+                        "বাক্যে Auxiliary Verb না থেকে সরাসরি মূল Verb থাকলে Present-এ Don't/Doesn't (না-বোধক হলে Do/Does) এবং Past (V2) হলে Didn't (না-বোধক হলে Did) শুরুতে বসে।\n\n" +
+                        "• সতর্কতা: Doesn't বা Didn't বসালে মূল Verb-এর s/es বা Past রূপ উঠে গিয়ে সবসময় Base Form (V1) হয়!\n" +
+                        "• খাতার সংশোধন: 'I go to school.' হ্যাঁ-বোধক হওয়ায় সঠিক উত্তর 'Don't I go to school?' হবে।\n" +
+                        "• উদাহরণ: I see a bird. → Don't I see a bird? | I did not go there. → Did I go there?"
+                },
+                {
+                    id: "R3",
+                    badgeClass: "rb-3",
+                    short: "Everybody / All",
+                    title: "Rule-3: Everybody / Everyone / All থাকলে",
+                    subtitle: "সকলকে বোঝালে Who + doesn't / didn't",
+                    formulas: [
+                        { cls: "ft-pu", tag: "Everybody / All", text: "<span class='hl-p'>Who + doesn't / didn't</span> + V1 + ... <span class='hl-b'>?</span>" },
+                        { cls: "ft-blue", tag: "Every + Noun", text: "<span class='hl-b'>Is there any</span> + Noun + <span class='hl-p'>who + doesn't / won't</span> ... <span class='hl-b'>?</span>" }
+                    ],
+                    details:
+                        "বাক্যের শুরুতে Everybody, Everyone বা All থাকলে তা তুলে দিয়ে Present Tense-এ 'Who + doesn't + V1' এবং Past Tense-এ 'Who + didn't + V1' বসে।\n\n" +
+                        "• Exam Tip: 'Every + Noun' (যেমন: Every man must die) থাকলে 'Is there any man who will not die?' ফর্মুলাটি পরীক্ষায় খুব আসে।\n" +
+                        "• উদাহরণ: Everybody wants to be rich. → Who doesn't want to be rich?"
+                },
+                {
+                    id: "R4",
+                    badgeClass: "rb-4",
+                    short: "Nobody / None",
+                    title: "Rule-4: Nobody / No one / None থাকলে",
+                    subtitle: "না-বোধক Subject বাদ দিয়ে সরাসরি Who",
+                    formulas: [
+                        { cls: "ft-ro", tag: "Nobody / None", text: "<span class='hl-r'>Who</span> + বাকি অংশ + <span class='hl-b'>?</span> (আলাদা not বসবে না)" },
+                        { cls: "ft-blue", tag: "বিকল্প (Aux)", text: "<span class='hl-b'>Aux</span> + <span class='hl-e'>anyone / any + Noun</span> + ... <span class='hl-b'>?</span>" }
+                    ],
+                    details:
+                        "বাক্যের শুরুতে Nobody, No one, None বা No man থাকলে সেটি বাদ দিয়ে শুধু 'Who' বসিয়ে শেষে প্রশ্নবোধক চিহ্ন (?) দিলেই হয়। শব্দটি নিজেই না-বোধক হওয়ায় আলাদা করে আর 'not' বসে না।\n\n" +
+                        "• উদাহরণ: Nobody believes a liar. → Who believes a liar? | None can do it. → Who can do it? (অথবা: Can anyone do it?)"
+                },
+                {
+                    id: "R5",
+                    badgeClass: "rb-5",
+                    short: "Never / Nothing",
+                    title: "Rule-5: Never / Nothing / Something থাকলে",
+                    subtitle: "না-বোধক শব্দ বদলে Ever / Anything",
+                    formulas: [
+                        { cls: "ft-am", tag: "Never", text: "Do/Does/Did/Aux + Sub + <span class='hl-a'>ever</span> + ... <span class='hl-b'>?</span>" },
+                        { cls: "ft-pu", tag: "Nothing", text: "Aux + Sub + <span class='hl-p'>anything</span> + ... <span class='hl-b'>?</span>" },
+                        { cls: "ft-em", tag: "Something", text: "Aux + <span class='hl-e'>anything</span> + ... <span class='hl-b'>?</span>" }
+                    ],
+                    details:
+                        "বাক্যে never বা nothing থাকলে বাক্যটি এমনিতেই না-বোধক, তাই আর n't বসে না। শুধু Auxiliary বা Do/Does/Did সামনে এনে never-কে 'ever' এবং nothing-কে 'anything' করে দিতে হয়।\n\n" +
+                        "• উদাহরণ: I never drink tea. → Do I ever drink tea? | There was nothing to do. → Was there anything to do?"
+                },
+                {
+                    id: "R6",
+                    badgeClass: "rb-6",
+                    short: "উল্টো ও ব্যতিক্রম",
+                    title: "Rule-6: Interrogative → Assertive ও ব্যতিক্রম",
+                    subtitle: "প্রশ্নবোধক থেকে সাধারণ বাক্য ও বিশেষ WH-প্রশ্ন",
+                    formulas: [
+                        { cls: "ft-em", tag: "Aux+n't ... ?", text: "<span class='hl-e'>Sub + Aux</span> + বাকি অংশ." },
+                        { cls: "ft-pu", tag: "Who doesn't?", text: "<span class='hl-p'>Everybody / Everyone</span> + Verb(s/es) ..." },
+                        { cls: "ft-ro", tag: "বিশেষ WH", text: "How can / What is the use → <span class='hl-r'>cannot / There is no use</span>" }
+                    ],
+                    details:
+                        "Interrogative থেকে Assertive করতে হলে উপরের নিয়মগুলো ঠিক উল্টো করতে হয় এবং শেষে '?' বাদ দিয়ে ফুলস্টপ (.) বসে।\n\n" +
+                        "• বিশেষ ব্যতিক্রম:\n" +
+                        "  1. How can I forget...? → I cannot forget...\n" +
+                        "  2. What is the use of...? → There is no use of...\n" +
+                        "  3. Can their glory ever fade? → Their glory can never fade."
+                }
+            ];
+
+            const ruleMap = {};
+            rulesData.forEach(function (r) { ruleMap[r.id] = r; });
+
+            // =================================================================
+            // 3. DEMO PRACTICE DATABASE (12 QUESTIONS — 2 PER RULE R1–R6)
+            //    Paste your full CSV/JS database inside the markers below!
+            // =================================================================
+            // ==================== INTERROGATIVE DATABASE START ====================
+            const interrogativeData = [
+                        // ==================== PART 1 (Questions 1 - 26) ====================
+        {
+            id: 1,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everybody wants to be rich.",
+            answer: "<b>Who doesn't</b> want to be rich?",
+            bn: "কে ধনী হতে চায় না?",
+            ex: "<strong>Everybody / All:</strong> শুরুতে <b>Everybody</b> এবং Present Tense (<i>wants</i>) থাকায় <b>Who doesn't + V1 (want)</b> এবং শেষে <b>?</b> বসেছে।"
+        },
+        {
+            id: 2,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "All loves flower.",
+            answer: "<b>Who doesn't</b> love flower?",
+            bn: "কে ফুল ভালোবাসে না?",
+            ex: "<strong>Everybody / All:</strong> <b>All</b> তুলে দিয়ে Present Tense হওয়ায় <b>Who doesn't + V1 (love)</b> এবং শেষে <b>?</b> বসেছে।"
+        },
+        {
+            id: 3,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "You are not a fool.",
+            answer: "<b>Are</b> you a fool?",
+            bn: "তুমি কি বোকা?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> বাক্যটি না-বোধক (<i>are not</i>) থাকায় <b>not</b> বাদ দিয়ে Auxiliary Verb (<b>Are</b>)-কে শুরুতে আনা হয়েছে।"
+        },
+        {
+            id: 4,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "I see a bird.",
+            answer: "<b>Don't</b> I see a bird?",
+            bn: "আমি কি একটি পাখি দেখি না?",
+            ex: "<strong>Do / Does / Did:</strong> Auxiliary Verb নেই এবং <b>V1 (see)</b> ও হ্যাঁ-বোধক হওয়ায় শুরুতে <b>Don't</b> বসেছে এবং শেষে <b>?</b> যুক্ত হয়েছে।"
+        },
+        {
+            id: 5,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Every man must die.",
+            answer: "<b>Is there any man who</b> will not die? (অথবা: <b>Who</b> will not die?)",
+            bn: "এমন কোনো মানুষ আছে কি যে মরবে না?",
+            ex: "<strong>Every + Noun:</strong> <b>Every + Noun (man)</b> থাকায় শুরুতে <b>Is there any man who</b> বসিয়ে <i>must</i>-এর নেগেটিভ <b>will not / won't</b> করা হয়েছে।"
+        },
+        {
+            id: 6,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everybody loves his motherland.",
+            answer: "<b>Who doesn't</b> love his motherland?",
+            bn: "কে তার মাতৃভূমিকে ভালোবাসে না?",
+            ex: "<strong>Everybody / All:</strong> <b>Everybody</b> তুলে দিয়ে <b>Who doesn't + V1 (love)</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 7,
+            ruleId: "R5",
+            target: "Interrogative",
+            question: "I never drink tea.",
+            answer: "<b>Do</b> I <b>ever</b> drink tea?",
+            bn: "আমি কি কখনো চা পান করি?",
+            ex: "<strong>Never / Nothing:</strong> <b>never</b> নিজেই না-বোধক, তাই <i>not</i> না বসে <b>Do</b> সামনে এসেছে এবং <b>never → ever</b> হয়েছে।"
+        },
+        {
+            id: 8,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "Nobody believes a liar.",
+            answer: "<b>Who</b> believes a liar?",
+            bn: "মিথ্যাবাদীকে কে বিশ্বাস করে?",
+            ex: "<strong>Nobody / None:</strong> বাক্যের শুরুতে <b>Nobody</b> থাকায় তা বাদ দিয়ে সরাসরি <b>Who</b> + বাকি অংশ + <b>?</b> বসিয়ে দিলেই উত্তর হয়ে যায়।"
+        },
+        {
+            id: 9,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everyman must die.",
+            answer: "<b>Is there any man who</b> will not die?",
+            bn: "এমন কোনো মানুষ আছে কি যে মরবে না?",
+            ex: "<strong>Every + Noun:</strong> <b>Everyman</b> থাকায় <b>Is there any man who</b> বসিয়ে <i>must</i>-এর বদলে <b>will not</b> + V1 বসেছে।"
+        },
+        {
+            id: 10,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "He was sincere to his duties.",
+            answer: "<b>Wasn't</b> he sincere to his duties?",
+            bn: "সে কি তার দায়িত্বের প্রতি আন্তরিক ছিল না?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> বাক্যটি হ্যাঁ-বোধক এবং Auxiliary Verb (<b>was</b>) থাকায় শুরুতে <b>Wasn't</b> এনে শেষে <b>?</b> দেওয়া হয়েছে।"
+        },
+        {
+            id: 11,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "He speaks English well.",
+            answer: "<b>Doesn't</b> he <b>speak</b> English well?",
+            bn: "সে কি ভালো ইংরেজি বলে না?",
+            ex: "<strong>Do / Does / Did:</strong> Verb-এর সাথে <i>s/es (speaks)</i> থাকায় শুরুতে <b>Doesn't</b> বসেছে এবং মূল Verb-টি <b>V1 (speak)</b> হয়ে গেছে।"
+        },
+        {
+            id: 12,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "It rained in the afternoon.",
+            answer: "<b>Didn't</b> it <b>rain</b> in the afternoon?",
+            bn: "বিকেলে কি বৃষ্টি হয়নি?",
+            ex: "<strong>Do / Does / Did:</strong> Past Tense বা <b>V2 (rained)</b> থাকায় শুরুতে <b>Didn't</b> বসেছে এবং মূল Verb-টি <b>V1 (rain)</b> হয়ে গেছে।"
+        },
+        {
+            id: 13,
+            ruleId: "R5",
+            target: "Interrogative",
+            question: "There was nothing to do.",
+            answer: "<b>Was</b> there <b>anything</b> to do?",
+            bn: "সেখানে কি করার মতো কিছু ছিল?",
+            ex: "<strong>Never / Nothing:</strong> <b>nothing</b> নিজেই না-বোধক, তাই <i>not</i> না বসে <b>Was</b> সামনে এসেছে এবং <b>nothing → anything</b> হয়েছে।"
+        },
+        {
+            id: 14,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "I have a red pen.",
+            answer: "<b>Haven't</b> I a red pen? (অথবা: <b>Don't</b> I have a red pen?)",
+            bn: "আমার কি একটি লাল কলম নেই?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>have</b> থাকায় শুরুতে <b>Haven't</b> (অথবা <i>Don't I have</i>) বসিয়ে শেষে <b>?</b> দেওয়া হয়েছে।"
+        },
+        {
+            id: 15,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "He speaks the truth.",
+            answer: "<b>Doesn't</b> he <b>speak</b> the truth?",
+            bn: "সে কি সত্য কথা বলে না?",
+            ex: "<strong>Do / Does / Did:</strong> Verb-এর সাথে <i>s (speaks)</i> থাকায় শুরুতে <b>Doesn't</b> বসেছে এবং <i>speaks → speak (V1)</i> হয়েছে।"
+        },
+        {
+            id: 16,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Wasn't I sincere to my duties?",
+            answer: "I <b>was</b> sincere to my duties.",
+            bn: "আমি আমার দায়িত্বের প্রতি আন্তরিক ছিলাম।",
+            ex: "<strong>উল্টো নিয়ম:</strong> প্রশ্নটি না-বোধক (<b>Wasn't</b>) থাকায় Assertive করার সময় <i>n't</i> বাদ দিয়ে <b>I was</b> বসানো হয়েছে।"
+        },
+        {
+            id: 17,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Who does not love flowers?",
+            answer: "<b>Everybody</b> loves flowers.",
+            bn: "প্রত্যেকেই ফুল ভালোবাসে।",
+            ex: "<strong>উল্টো নিয়ম:</strong> <b>Who does not</b> তুলে দিয়ে শুরুতে <b>Everybody</b> বসেছে এবং মূল Verb-এর সাথে <i>s (loves)</i> যুক্ত হয়েছে।"
+        },
+        {
+            id: 18,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "He leads a simple life.",
+            answer: "<b>Doesn't</b> he <b>lead</b> a simple life?",
+            bn: "সে কি সাধারণ জীবনযাপন করে না?",
+            ex: "<strong>Do / Does / Did:</strong> <i>leads (V1+s)</i> থাকায় শুরুতে <b>Doesn't</b> বসেছে এবং মূল Verb-টি <b>V1 (lead)</b> হয়েছে।"
+        },
+        {
+            id: 19,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "How can I forget my school days?",
+            answer: "I <b>can't</b> forget my school days.",
+            bn: "আমি আমার স্কুলের দিনগুলো ভুলতে পারি না।",
+            ex: "<strong>বিশেষ WH-ব্যতিক্রম:</strong> হ্যাঁ-বোধক <b>How can</b> যুক্ত প্রশ্ন Assertive করার সময় না-বোধক হয়ে <b>Subject + can't + V1</b> বসে।"
+        },
+        {
+            id: 20,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "Nobody trusts a liar.",
+            answer: "<b>Who</b> trusts a liar?",
+            bn: "মিথ্যাবাদীকে কে বিশ্বাস করে?",
+            ex: "<strong>Nobody / None:</strong> <b>Nobody</b> বাদ দিয়ে শুরুতে সরাসরি <b>Who</b> এবং শেষে <b>?</b> বসিয়ে Interrogative করা হয়েছে।"
+        },
+        {
+            id: 21,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "You are not a dead man.",
+            answer: "<b>Are</b> you a dead man?",
+            bn: "তুমি কি মৃত মানুষ?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> না-বোধক (<i>are not</i>) থাকায় <b>not</b> বাদ দিয়ে <b>Are</b>-কে Subject-এর আগে আনা হয়েছে।"
+        },
+        {
+            id: 22,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everyone hates war.",
+            answer: "<b>Who doesn't</b> hate war? (অথবা: <b>Is there any man who</b> doesn't hate war?)",
+            bn: "কে যুদ্ধকে ঘৃণা করে না?",
+            ex: "<strong>Everybody / All:</strong> <b>Everyone</b> তুলে দিয়ে Present Tense হওয়ায় <b>Who doesn't + V1 (hate)</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 23,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "There is a little milk in the glass.",
+            answer: "<b>Isn't</b> there a little milk in the glass?",
+            bn: "গ্লাসে কি সামান্য দুধ নেই?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>is</b> থাকায় শুরুতে <b>Isn't</b> + <i>there</i> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 24,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everybody wants to succeed in life.",
+            answer: "<b>Who doesn't</b> want to succeed in life?",
+            bn: "কে জীবনে সফল হতে চায় না?",
+            ex: "<strong>Everybody / All:</strong> <b>Everybody</b> তুলে দিয়ে <b>Who doesn't + V1 (want)</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 25,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Was he not a villain to do such a deed?",
+            answer: "He <b>was</b> a villain to do such a deed.",
+            bn: "এমন কাজ করার জন্য সে একজন খলনায়ক ছিল।",
+            ex: "<strong>উল্টো নিয়ম:</strong> প্রশ্নটি না-বোধক (<i>Was...not</i>) থাকায় <b>not</b> বাদ দিয়ে <b>He was</b> বসানো হয়েছে এবং <b>?</b> উঠে ফুলস্টপ বসেছে।"
+        },
+        {
+            id: 26,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "He is a great fool.",
+            answer: "<b>Isn't</b> he a great fool?",
+            bn: "সে কি মস্ত বড় বোকা নয়?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>is</b> থাকায় শুরুতে <b>Isn't</b> এনে শেষে <b>?</b> বসানো হয়েছে।"
+        },
+                // ==================== PART 2 (Questions 27 - 52 - FINAL) ====================
+        {
+            id: 27,
+            ruleId: "R5",
+            target: "Interrogative",
+            question: "Something is suspected.",
+            answer: "<b>Is anything</b> suspected? (অথবা: <b>Isn't anything</b> suspected?)",
+            bn: "কিছু কি সন্দেহ করা হচ্ছে?",
+            ex: "<strong>Never / Nothing / Something:</strong> প্রশ্নবোধক বাক্যে <b>Something → anything</b> হয় এবং Auxiliary Verb (<b>Is</b>) সামনে আসে।"
+        },
+        {
+            id: 28,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "He is not a good student.",
+            answer: "<b>Is</b> he a good student?",
+            bn: "সে কি একজন ভালো ছাত্র?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> বাক্যটি না-বোধক (<i>is not</i>) থাকায় <b>not</b> বাদ দিয়ে <b>Is</b>-কে শুরুতে আনা হয়েছে।"
+        },
+        {
+            id: 29,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Isn't it a dandy, Jim?",
+            answer: "Jim, it <b>is</b> a dandy. (অথবা: It <b>is</b> a dandy, Jim.)",
+            bn: "জিম, এটি চমৎকার।",
+            ex: "<strong>উল্টো নিয়ম:</strong> প্রশ্নটি না-বোধক (<b>Isn't</b>) থাকায় <i>n't</i> বাদ দিয়ে <b>it is</b> বসানো হয়েছে এবং সম্বোধন পদ (<i>Jim</i>) কমা দিয়ে রাখা হয়েছে।"
+        },
+        {
+            id: 30,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "No one can do it.",
+            answer: "<b>Who</b> can do it? (অথবা: <b>Can anyone</b> do it?)",
+            bn: "এটি কে করতে পারে?",
+            ex: "<strong>Nobody / None:</strong> বাক্যের শুরুতে <b>No one</b> থাকায় তা বাদ দিয়ে সরাসরি <b>Who</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 31,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "They reached the station at 7 in the evening.",
+            answer: "<b>Didn't</b> they <b>reach</b> the station at 7 in the evening?",
+            bn: "তারা কি সন্ধ্যা ৭টায় স্টেশনে পৌঁছায়নি?",
+            ex: "<strong>Do / Does / Did:</strong> Past Tense বা <b>V2 (reached)</b> থাকায় শুরুতে <b>Didn't</b> বসেছে এবং মূল Verb-টি <b>V1 (reach)</b> হয়েছে।"
+        },
+        {
+            id: 32,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "Nobody likes him.",
+            answer: "<b>Who</b> likes him?",
+            bn: "তাকে কে পছন্দ করে?",
+            ex: "<strong>Nobody / None:</strong> <b>Nobody</b> বাদ দিয়ে শুরুতে সরাসরি <b>Who</b> + বাকি অংশ + <b>?</b> বসানো হয়েছে।"
+        },
+        {
+            id: 33,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "He is a good student.",
+            answer: "<b>Isn't</b> he a good student?",
+            bn: "সে কি একজন ভালো ছাত্র নয়?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>is</b> থাকায় শুরুতে <b>Isn't</b> এনে শেষে <b>?</b> দেওয়া হয়েছে।"
+        },
+        {
+            id: 34,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "He did the work.",
+            answer: "<b>Didn't</b> he <b>do</b> the work?",
+            bn: "সে কি কাজটি করেনি?",
+            ex: "<strong>Do / Does / Did:</strong> এখানে <i>did</i> হলো মূল Verb (<b>V2</b>), তাই শুরুতে <b>Didn't</b> বসেছে এবং <i>did</i>-এর V1 রূপ <b>do</b> হয়েছে।"
+        },
+        {
+            id: 35,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "They go to school.",
+            answer: "<b>Don't</b> they go to school?",
+            bn: "তারা কি স্কুলে যায় না?",
+            ex: "<strong>Do / Does / Did:</strong> Auxiliary Verb নেই এবং <b>V1 (go)</b> ও হ্যাঁ-বোধক হওয়ায় শুরুতে <b>Don't</b> বসেছে।"
+        },
+        {
+            id: 36,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Can their glory ever fade?",
+            answer: "Their glory <b>can never</b> fade.",
+            bn: "তাদের গৌরব কখনো ম্লান হতে পারে না।",
+            ex: "<strong>উল্টো নিয়ম:</strong> হ্যাঁ-বোধক প্রশ্নে <b>ever</b> থাকায় Assertive করার সময় Subject (<i>Their glory</i>) + <b>can</b> + <b>never</b> বসেছে।"
+        },
+        {
+            id: 37,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "Karim liked the late spring.",
+            answer: "<b>Didn't</b> Karim <b>like</b> the late spring?",
+            bn: "করিম কি শেষ বসন্ত পছন্দ করত না?",
+            ex: "<strong>Do / Does / Did:</strong> Past Tense বা <b>V2 (liked)</b> থাকায় শুরুতে <b>Didn't</b> বসেছে এবং <i>liked → like (V1)</i> হয়েছে।"
+        },
+        {
+            id: 38,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "What is the use of this statue?",
+            answer: "<b>There is no use</b> of this statue.",
+            bn: "এই মূর্তির কোনো ব্যবহার নেই।",
+            ex: "<strong>বিশেষ WH-ব্যতিক্রম:</strong> <b>What is the use of...</b> যুক্ত প্রশ্ন Assertive করার সময় <b>There is no use of...</b> হয়ে যায়।"
+        },
+        {
+            id: 39,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "No one can do this.",
+            answer: "<b>Who</b> can do this?",
+            bn: "এটা কে করতে পারে?",
+            ex: "<strong>Nobody / None:</strong> <b>No one</b> বাদ দিয়ে শুরুতে <b>Who</b> + বাকি অংশ + <b>?</b> বসিয়ে দেওয়া হয়েছে।"
+        },
+        {
+            id: 40,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "He plays football.",
+            answer: "<b>Doesn't</b> he <b>play</b> football?",
+            bn: "সে কি ফুটবল খেলে না?",
+            ex: "<strong>Do / Does / Did:</strong> Verb-এর সাথে <i>s (plays)</i> থাকায় শুরুতে <b>Doesn't</b> বসেছে এবং <i>plays → play (V1)</i> হয়েছে।"
+        },
+        {
+            id: 41,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "None can do it.",
+            answer: "<b>Can anyone</b> do it? (অথবা: <b>Who</b> can do it?)",
+            bn: "কেউ কি এটি করতে পারে?",
+            ex: "<strong>Nobody / None:</strong> <b>None</b> তুলে দিয়ে <b>Who</b> বসানো যায়, অথবা Auxiliary (<b>Can</b>) সামনে এনে <b>None → anyone</b> করা যায়।"
+        },
+        {
+            id: 42,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everybody hates a liar.",
+            answer: "<b>Who doesn't</b> hate a liar?",
+            bn: "মিথ্যাবাদীকে কে ঘৃণা করে না?",
+            ex: "<strong>Everybody / All:</strong> <b>Everybody</b> তুলে দিয়ে Present Tense হওয়ায় <b>Who doesn't + V1 (hate)</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 43,
+            ruleId: "R3",
+            target: "Interrogative",
+            question: "Everyone wants to succeed in life.",
+            answer: "<b>Who doesn't</b> want to succeed in life?",
+            bn: "কে জীবনে সফল হতে চায় না?",
+            ex: "<strong>Everybody / All:</strong> <b>Everyone</b> তুলে দিয়ে <b>Who doesn't + V1 (want)</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 44,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Is he not a great fool?",
+            answer: "He <b>is</b> a great fool.",
+            bn: "সে একজন মস্ত বড় বোকা।",
+            ex: "<strong>উল্টো নিয়ম:</strong> প্রশ্নটি না-বোধক (<i>Is...not</i>) থাকায় <b>not</b> বাদ দিয়ে <b>He is</b> বসানো হয়েছে এবং <b>?</b> উঠে ফুলস্টপ বসেছে।"
+        },
+        {
+            id: 45,
+            ruleId: "R2",
+            target: "Interrogative",
+            question: "You need to come tomorrow.",
+            answer: "<b>Don't</b> you need to come tomorrow?",
+            bn: "তোমার কি আগামীকাল আসার প্রয়োজন নেই?",
+            ex: "<strong>Do / Does / Did:</strong> এখানে <i>need</i> মূল Verb (<b>V1</b>) হিসেবে বসেছে, তাই শুরুতে <b>Don't</b> + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 46,
+            ruleId: "R4",
+            target: "Interrogative",
+            question: "No man can escape death.",
+            answer: "<b>Who</b> can escape death? (অথবা: <b>Can any man</b> escape death?)",
+            bn: "কে মৃত্যুকে এড়াতে পারে?",
+            ex: "<strong>Nobody / None:</strong> <b>No man</b> তুলে দিয়ে সরাসরি <b>Who</b> (অথবা <b>Can any man</b>) বসিয়ে শেষে <b>?</b> দেওয়া হয়েছে।"
+        },
+        {
+            id: 47,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "Smoking is a harmful habit.",
+            answer: "<b>Isn't</b> smoking a harmful habit?",
+            bn: "ধূমপান কি একটি ক্ষতিকর অভ্যাস নয়?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>is</b> থাকায় শুরুতে <b>Isn't</b> এনে শেষে <b>?</b> বসেছে।"
+        },
+        {
+            id: 48,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "The river is 30 metres wide.",
+            answer: "<b>Isn't</b> the river 30 metres wide?",
+            bn: "নদীটি কি ৩০ মিটার চওড়া নয়?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> হ্যাঁ-বোধক বাক্যে <b>is</b> থাকায় শুরুতে <b>Isn't</b> + Subject + বাকি অংশ + <b>?</b> বসেছে।"
+        },
+        {
+            id: 49,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Does a fly fly?",
+            answer: "A fly <b>flies</b>.",
+            bn: "মাছি ওড়ে।",
+            ex: "<strong>উল্টো নিয়ম (সাধারণ Conversion):</strong> <b>Does</b> তুলে দিয়ে Subject (<i>A fly</i>)-এর পরে মূল Verb-এর সাথে <i>es (flies)</i> যুক্ত হয়েছে।"
+        },
+        {
+            id: 50,
+            ruleId: "R6",
+            target: "Assertive",
+            question: "Is there anything wrong with me?",
+            answer: "There is <b>nothing</b> wrong with me.",
+            bn: "আমার সাথে কোনো ভুল/সমস্যা নেই।",
+            ex: "<strong>উল্টো নিয়ম:</strong> হ্যাঁ-বোধক প্রশ্নে <b>anything</b> থাকায় Assertive করার সময় <b>There is</b> সাজিয়ে <b>anything → nothing</b> করা হয়েছে।"
+        },
+        {
+            id: 51,
+            ruleId: "R1",
+            target: "Interrogative",
+            question: "Nazrul was not a rich man.",
+            answer: "<b>Was</b> Nazrul a rich man?",
+            bn: "নজরুল কি ধনী ব্যক্তি ছিলেন?",
+            ex: "<strong>হ্যাঁ ↔ না (Aux Verb):</strong> বাক্যটি না-বোধক (<i>was not</i>) থাকায় <b>not</b> বাদ দিয়ে <b>Was</b>-কে শুরুতে আনা হয়েছে।"
+        },
+        {
+            id: 52,
+            ruleId: "R5",
+            target: "Interrogative",
+            question: "No student dislikes him.",
+            answer: "<b>Does any</b> student dislike him? (অথবা: <b>Is there any student who</b> dislikes him?)",
+            bn: "কোনো ছাত্র কি তাকে অপছন্দ করে?",
+            ex: "<strong>Never / Nothing / No + Noun:</strong> <b>No</b> নিজেই না-বোধক, তাই Present Tense হওয়ায় <b>Does</b> সামনে এসেছে, <b>No → any</b> এবং <i>dislikes → dislike</i> হয়েছে।"
+        }
+
+
+            ];
+            // ==================== INTERROGATIVE DATABASE END ====================
+
+            // =================================================================
+            // 4. APPLICATION STATE & DOM REFERENCES
+            // =================================================================
+            let bookmarks = [];
+            try {
+                const raw = safeLoad(BM_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) bookmarks = parsed;
+                }
+            } catch (e) {
+                bookmarks = [];
+            }
+
+            const state = {
+                tab: "rules",          // 'rules' | 'all' | 'bookmarks'
+                activeRuleId: null,    // e.g. 'R1' when inside Rule Detail View
+                filter: "all",         // 'all' | 'Interrogative' | 'Assertive'
+                searchQuery: "",
+                revealAll: false,
+                rulesScrollTop: 0
+            };
+
+            const mainView = document.getElementById("mainView");
+            const totalCountBadge = document.getElementById("totalCountBadge");
+            const dockBmLabel = document.getElementById("dockBmLabel");
+
+            function updateCounters() {
+                totalCountBadge.textContent = toBn(interrogativeData.length) + "টি প্রশ্ন";
+                dockBmLabel.textContent = bookmarks.length > 0
+                    ? ("বুকমার্ক (" + toBn(bookmarks.length) + ")")
+                    : "বুকমার্ক";
+            }
+
+            function syncDock(tabName) {
+                document.querySelectorAll(".dock-tab").forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+            }
+
+            // =================================================================
+            // 5. COMPONENT BUILDERS (COMPACT FORMULA BOX & SELF-TEST Q-CARD)
+            // =================================================================
+            function buildFormulaBox(rule) {
+                let rows = "";
+                rule.formulas.forEach(function (f) {
+                    rows +=
+                        '<div class="f-row">' +
+                            '<span class="f-tag ' + f.cls + '">' + f.tag + '</span>' +
+                            '<span class="f-text">' + f.text + '</span>' +
+                        '</div>';
+                });
+                return '<div class="formula-box">' + rows + '</div>';
+            }
+
+            function buildQuestionCard(item) {
+                const isSaved = bookmarks.indexOf(item.id) !== -1;
+                const rule = ruleMap[item.ruleId];
+                const pillLabel = rule ? ("⚡ " + rule.id + ": " + rule.short) : ("⚡ " + item.ruleId);
+                const openCls = state.revealAll ? " open" : "";
+
+                return (
+                    '<article class="q-card' + openCls + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-main">' +
+                                '<span class="q-id">#' + item.id + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-target qt-' + item.target + '">' + item.target + '</span>' +
+                            '</div>' +
+                            '<button type="button" class="bm-btn' + (isSaved ? ' saved' : '') + '" data-bm-id="' + item.id + '" aria-label="বুকমার্ক">' +
+                                '<svg width="17" height="17" viewBox="0 0 24 24" fill="' + (isSaved ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2">' +
+                                    '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                                '</svg>' +
+                            '</button>' +
+                        '</div>' +
+
+                        '<div class="tap-prompt">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>' +
+
+                        '<div class="ans-drawer">' +
+                            '<button type="button" class="rule-pill-btn" data-jump-rule="' + item.ruleId + '" title="এই রুলটি দেখুন">' + pillLabel + '</button>' +
+                            '<div class="ans-box ans-' + item.target + '">' +
+                                '<span class="ans-tag">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="bn-line">🇧🇩 ' + item.bn + '</div>' +
+                            '<div class="ex-box"><strong>💡 ব্যাখ্যা:</strong> ' + item.ex + '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHome(restoreScroll) {
+                state.activeRuleId = null;
+
+                let html =
+                    '<div class="legend-row">' +
+                        '<div class="legend-chips">' +
+                            '<span class="legend-chip lc-int">Interrogative</span>' +
+                            '<span class="legend-chip lc-ass">Assertive</span>' +
+                        '</div>' +
+                        '<span class="legend-hint">ট্যাপ করে বিস্তারিত ও প্রশ্ন দেখুন</span>' +
+                    '</div>';
+
+                rulesData.forEach(function (rule) {
+                    const count = interrogativeData.filter(function (q) { return q.ruleId === rule.id; }).length;
+                    html +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.id + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-top-row">' +
+                                    '<div class="rule-badges">' +
+                                        '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                        '<span class="r-short">' + rule.short + '</span>' +
+                                    '</div>' +
+                                    '<span class="r-count">' + toBn(count) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                                '<p class="rule-sub">' + rule.subtitle + '</p>' +
+                            '</div>' +
+                            buildFormulaBox(rule) +
+                            '<div class="rule-foot">' +
+                                '<span>✍️ বিস্তারিত নোট ও প্র্যাকটিস</span>' +
+                                '<span class="rule-foot-go">খুলুন ›</span>' +
+                            '</div>' +
+                        '</section>';
+                });
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = restoreScroll ? state.rulesScrollTop : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                const rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.rulesScrollTop = mainView.scrollTop;
+                }
+                const prevScroll = mainView.scrollTop;
+                state.activeRuleId = ruleId;
+
+                const list = interrogativeData.filter(function (q) { return q.ruleId === ruleId; });
+
+                let html =
+                    '<div class="detail-bar">' +
+                        '<button type="button" class="back-btn" id="backRulesBtn">‹ ভিজ্যুয়াল রুলস</button>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="detailRevealAllBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-top-row">' +
+                                '<div class="rule-badges">' +
+                                    '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                    '<span class="r-short">' + rule.short + '</span>' +
+                                '</div>' +
+                                '<span class="r-count">' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '<p class="rule-sub">' + rule.subtitle + '</p>' +
+                        '</div>' +
+                        buildFormulaBox(rule) +
+                    '</section>' +
+
+                    /* Collapsible Detailed Note Box (Collapsed by Default) */
+                    '<button type="button" class="note-toggle-btn" id="noteToggleBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="note-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="note-drawer" id="noteDrawer">' +
+                        rule.details.replace(/</g, "&lt;").replace(/>/g, "&gt;") +
+                    '</div>' +
+
+                    '<div class="section-heading">' +
+                        '<h3>📝 এই রুলের প্র্যাকটিস প্রশ্ন</h3>' +
+                        '<span>' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-state"><span class="empty-emoji">📭</span>এই রুলের ডাটাবেজে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div>';
+                } else {
+                    list.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllQuestionsTab() {
+                state.activeRuleId = null;
+
+                const cAll = interrogativeData.length;
+                const cInt = interrogativeData.filter(function (q) { return q.target === "Interrogative"; }).length;
+                const cAss = interrogativeData.filter(function (q) { return q.target === "Assertive"; }).length;
+
+                const html =
+                    '<div class="search-wrap">' +
+                        '<span class="search-icon">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<input type="text" class="search-input" id="allSearchInput" placeholder="বাক্য, উত্তর, বাংলা অর্থ বা নাম্বার খুঁজুন..." value="' + state.searchQuery.replace(/"/g, "&quot;") + '">' +
+                        '<button type="button" class="search-clear' + (state.searchQuery ? ' show' : '') + '" id="searchClearBtn" aria-label="Clear">✕</button>' +
+                    '</div>' +
+
+                    '<div class="controls-row">' +
+                        '<div class="filter-group">' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + toBn(cAll) + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'Interrogative' ? ' active-Interrogative' : '') + '" data-filter="Interrogative">Interrogative (' + toBn(cInt) + ')</button>' +
+                            '<button type="button" class="filter-pill' + (state.filter === 'Assertive' ? ' active-Assertive' : '') + '" data-filter="Assertive">Assertive (' + toBn(cAss) + ')</button>' +
+                        '</div>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="allRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর দেখুন') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<div id="allListArea"></div>';
+
+                mainView.innerHTML = html;
+                renderAllListOnly();
+                mainView.scrollTop = 0;
+            }
+
+            function renderAllListOnly() {
+                const container = document.getElementById("allListArea");
+                if (!container) return;
+
+                const qLower = state.searchQuery.trim().toLowerCase();
+                const filtered = interrogativeData.filter(function (item) {
+                    if (state.filter !== "all" && item.target !== state.filter) return false;
+                    if (!qLower) return true;
+                    const plainAns = item.answer.replace(/<[^>]*>/g, "").toLowerCase();
+                    return (
+                        item.question.toLowerCase().indexOf(qLower) !== -1 ||
+                        plainAns.indexOf(qLower) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qLower) !== -1 ||
+                        String(item.id) === qLower
+                    );
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🔍</span>কোনো প্রশ্ন পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>';
+                    return;
+                }
+
+                let cards = "";
+                filtered.forEach(function (q) {
+                    cards += buildQuestionCard(q);
+                });
+                container.innerHTML = cards;
+            }
+
+            function renderBookmarksTab() {
+                state.activeRuleId = null;
+
+                const savedList = interrogativeData.filter(function (q) {
+                    return bookmarks.indexOf(q.id) !== -1;
+                });
+
+                let html =
+                    '<div class="section-heading">' +
+                        '<h3>⭐ বুকমার্ক করা প্রশ্ন (' + toBn(savedList.length) + 'টি)</h3>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="bmRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>';
+
+                if (savedList.length === 0) {
+                    html +=
+                        '<div class="empty-state">' +
+                            '<span class="empty-emoji">⭐</span>' +
+                            'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।<br>' +
+                            'কঠিন বা গুরুত্বপূর্ণ প্রশ্নগুলো সেভ করতে ডানপাশের স্টার বাটনে ট্যাপ করুন।' +
+                        '</div>';
+                } else {
+                    savedList.forEach(function (q) {
+                        html += buildQuestionCard(q);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = 0;
+            }
+
+            function renderCurrentView() {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, false);
+                    else renderRulesHome(false);
+                } else if (state.tab === "all") {
+                    renderAllQuestionsTab();
+                } else if (state.tab === "bookmarks") {
+                    renderBookmarksTab();
+                }
+            }
+
+            // =================================================================
+            // 7. EVENT DELEGATION & INTERACTIONS
+            // =================================================================
+            mainView.addEventListener("click", function (e) {
+                const target = e.target;
+
+                // Back to Rules List
+                if (target.closest("#backRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHome(true);
+                    else renderCurrentView();
+                    return;
+                }
+
+                // Reveal All / Hide All toggles
+                if (target.closest("#detailRevealAllBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+                if (target.closest("#allRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    const btn = document.getElementById("allRevealBtn");
+                    if (btn) {
+                        btn.classList.toggle("active", state.revealAll);
+                        btn.textContent = state.revealAll ? "🙈 সব লুকান" : "👁️ সব উত্তর দেখুন";
+                    }
+                    renderAllListOnly();
+                    return;
+                }
+                if (target.closest("#bmRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderBookmarksTab();
+                    return;
+                }
+
+                // Collapsible Rule Details Toggle
+                const noteBtn = target.closest("#noteToggleBtn");
+                if (noteBtn) {
+                    const drawer = document.getElementById("noteDrawer");
+                    if (drawer) {
+                        const isOpen = drawer.classList.toggle("open");
+                        noteBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Filter Pills on All Questions Tab
+                const fPill = target.closest(".filter-pill");
+                if (fPill) {
+                    state.filter = fPill.getAttribute("data-filter");
+                    document.querySelectorAll(".filter-pill").forEach(function (p) {
+                        const val = p.getAttribute("data-filter");
+                        p.className = "filter-pill" + (val === state.filter ? (" active-" + val) : "");
+                    });
+                    renderAllListOnly();
+                    return;
+                }
+
+                // Clear Search Input
+                if (target.closest("#searchClearBtn")) {
+                    state.searchQuery = "";
+                    const inp = document.getElementById("allSearchInput");
+                    const clr = document.getElementById("searchClearBtn");
+                    if (inp) { inp.value = ""; inp.focus(); }
+                    if (clr) clr.classList.remove("show");
+                    renderAllListOnly();
+                    return;
+                }
+
+                // Bookmark Star Toggle
+                const bmBtn = target.closest(".bm-btn");
+                if (bmBtn) {
+                    e.stopPropagation();
+                    const qid = Number(bmBtn.getAttribute("data-bm-id"));
+                    const idx = bookmarks.indexOf(qid);
+                    const svg = bmBtn.querySelector("svg");
+
+                    if (idx !== -1) {
+                        bookmarks.splice(idx, 1);
+                        bmBtn.classList.remove("saved");
+                        if (svg) svg.setAttribute("fill", "none");
+                    } else {
+                        bookmarks.push(qid);
+                        bmBtn.classList.add("saved");
+                        if (svg) svg.setAttribute("fill", "currentColor");
+                    }
+                    safeSave(BM_KEY, JSON.stringify(bookmarks));
+                    updateCounters();
+
+                    if (state.tab === "bookmarks" && !state.activeRuleId) {
+                        renderBookmarksTab();
+                    }
+                    return;
+                }
+
+                // Jump to Rule Detail from Purple Shortcut Pill inside Answer Drawer
+                const jumpPill = target.closest(".rule-pill-btn");
+                if (jumpPill) {
+                    e.stopPropagation();
+                    const rId = jumpPill.getAttribute("data-jump-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Open Rule Detail from Compact Rule Card
+                const ruleCard = target.closest(".rule-card.clickable");
+                if (ruleCard) {
+                    const rId = ruleCard.getAttribute("data-open-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Allow text selection inside answer/explanation without collapsing card
+                if (target.closest(".ex-box") || target.closest(".ans-box")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Toggle Question Card Answer Drawer
+                const qCard = target.closest(".q-card");
+                if (qCard) {
+                    qCard.classList.toggle("open");
+                }
+            });
+
+            // Live Search Input Handler
+            mainView.addEventListener("input", function (e) {
+                if (e.target && e.target.id === "allSearchInput") {
+                    state.searchQuery = e.target.value;
+                    const clr = document.getElementById("searchClearBtn");
+                    if (clr) clr.classList.toggle("show", state.searchQuery.length > 0);
+                    renderAllListOnly();
+                }
+            });
+
+            // Floating Liquid Glass Dock Navigation
+            document.querySelector(".liquid-dock").addEventListener("click", function (e) {
+                const tabBtn = e.target.closest(".dock-tab");
+                if (!tabBtn) return;
+
+                const nextTab = tabBtn.getAttribute("data-tab");
+                state.tab = nextTab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                syncDock(nextTab);
+                renderCurrentView();
+            });
+
+            // =================================================================
+            // 8. INITIALIZE APPLICATION
+            // =================================================================
+            function init() {
+                updateCounters();
+                renderRulesHome(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
