@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f172a;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Affirmative ↔ Negative | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE THEME & DESIGN TOKENS (100% OFFLINE, ZERO CDN)
+           ===================================================================== */
+        :root {
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --bg-glass: rgba(30, 41, 59, 0.78);
+            --bg-glass-hover: rgba(36, 49, 71, 0.88);
+            --bg-glass-open: rgba(34, 47, 68, 0.92);
+            --bg-formula: rgba(15, 23, 42, 0.82);
+
+            --border-glass: rgba(148, 163, 184, 0.16);
+            --border-specular: rgba(255, 255, 255, 0.14);
+            --border-strong: rgba(148, 163, 184, 0.28);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Semantic Accent Palette */
+            --c-sky: #38bdf8;
+            --bg-sky: rgba(56, 189, 248, 0.14);
+            --bd-sky: rgba(56, 189, 248, 0.34);
+
+            --c-emerald: #34d399;
+            --bg-emerald: rgba(52, 211, 153, 0.14);
+            --bd-emerald: rgba(52, 211, 153, 0.34);
+
+            --c-purple: #a78bfa;
+            --bg-purple: rgba(167, 139, 250, 0.16);
+            --bd-purple: rgba(167, 139, 250, 0.38);
+
+            --c-amber: #fbbf24;
+            --bg-amber: rgba(251, 191, 36, 0.12);
+            --bd-amber: rgba(251, 191, 36, 0.36);
+
+            --c-rose: #fb7185;
+            --bg-rose: rgba(251, 113, 133, 0.14);
+            --bd-rose: rgba(251, 113, 133, 0.34);
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --header-h: 68px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 14% 8%, rgba(56, 189, 248, 0.08), transparent 44%),
+                radial-gradient(circle at 86% 18%, rgba(167, 139, 250, 0.08), transparent 44%),
+                var(--bg-page);
+        }
+
+        /* =====================================================================
+           2. APP SHELL, AUTO-HIDING LIQUID GLASS HEADER & SCROLL CONTAINER
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 760px;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Auto-hiding iOS 18 Liquid Glass Top Header */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            width: 100%;
+            max-width: 760px;
+            min-height: var(--header-h);
+            padding: 12px 16px;
+            z-index: 80;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.76) 0%, rgba(15, 23, 42, 0.86) 100%);
+            backdrop-filter: blur(20px) saturate(185%);
+            -webkit-backdrop-filter: blur(20px) saturate(185%);
+            border-bottom: 1px solid var(--border-glass);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--border-specular);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.32s var(--spring), opacity 0.25s ease;
+        }
+
+        .top-header.header-hidden {
+            transform: translateX(-50%) translateY(-115%);
+            opacity: 0.35;
+        }
+
+        .header-titles {
+            min-width: 0;
+        }
+        .header-titles h1 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .header-titles p {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .total-pill {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: #ddd6fe;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        /* Smooth Native Scroll Container */
+        .scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: calc(var(--header-h) + 14px) 14px 118px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Legend Row */
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding: 0 2px;
+        }
+        .legend-chips {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .lc-aff { background: var(--bg-emerald); color: var(--c-emerald); border: 1px solid var(--bd-emerald); }
+        .lc-neg { background: var(--bg-rose); color: var(--c-rose); border: 1px solid var(--bd-rose); }
+        .legend-hint {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           3. COMPACT MASTER RULE CARDS (HOME TAB)
+           ===================================================================== */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 13px;
+        }
+        @media (min-width: 640px) {
+            .rules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .rule-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--border-specular);
+            transition: transform 0.2s var(--spring), border-color 0.2s ease, background 0.2s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.98);
+        }
+        .rule-card.clickable:hover {
+            background: var(--bg-glass-hover);
+            border-color: rgba(167, 139, 250, 0.45);
+        }
+
+        .rule-head {
+            padding: 13px 14px 8px 14px;
+        }
+        .rule-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .r-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .rb-1 { background: linear-gradient(135deg, #10b981, #059669); }
+        .rb-2 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+        .rb-3 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .rb-4 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .rb-5 { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
+        .rb-6 { background: linear-gradient(135deg, #ec4899, #be185d); }
+        .rb-7 { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+        .rb-8 { background: linear-gradient(135deg, #a855f7, #7c3aed); }
+
+        .r-count {
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: var(--c-sky);
+            background: var(--bg-sky);
+            border: 1px solid var(--bd-sky);
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rule-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.38;
+        }
+
+        /* Concise Colored Formula Box */
+        .formula-box {
+            margin: 6px 12px 13px 12px;
+            padding: 10px 12px;
+            background: var(--bg-formula);
+            border: 1px solid var(--border-glass);
+            border-left: 3.5px solid var(--c-purple);
+            border-radius: 14px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.54;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+        .hl-em  { color: var(--c-emerald); font-weight: 700; }
+        .hl-ro  { color: var(--c-rose); font-weight: 700; }
+        .hl-sky { color: var(--c-sky); font-weight: 700; }
+        .hl-amb { color: var(--c-amber); font-weight: 700; }
+        .hl-pur { color: var(--c-purple); font-weight: 700; }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW: BACK BAR & COLLAPSIBLE NOTE DRAWER
+           ===================================================================== */
+        .detail-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-sky);
+            background: var(--bg-sky);
+            color: var(--c-sky);
+            font-size: 0.83rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.18s var(--spring);
+        }
+        .back-btn:active { transform: scale(0.93); }
+
+        .reveal-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.77rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .reveal-all-btn:active { transform: scale(0.93); }
+        .reveal-all-btn.active {
+            background: var(--c-rose);
+            border-color: var(--c-rose);
+            color: #ffffff;
+        }
+
+        /* Collapsible Details Drawer Button (Collapsed by Default) */
+        .note-toggle-btn {
+            width: 100%;
+            padding: 13px 15px;
+            margin: 12px 0;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: var(--c-amber);
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+        .note-toggle-btn:active { transform: scale(0.985); }
+        .note-toggle-btn.open {
+            background: rgba(251, 191, 36, 0.17);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .note-chevron {
+            flex-shrink: 0;
+            font-size: 0.95rem;
+            transition: transform 0.24s var(--spring);
+        }
+        .note-toggle-btn.open .note-chevron {
+            transform: rotate(180deg);
+        }
+
+        .note-drawer {
+            display: none;
+            margin-bottom: 16px;
+            padding: 15px 16px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.10), rgba(30, 41, 59, 0.94));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--bd-amber);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.85rem;
+            line-height: 1.66;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+        .note-drawer.open {
+            display: block;
+        }
+        .note-drawer p {
+            margin-bottom: 9px;
+        }
+        .note-drawer p:last-child {
+            margin-bottom: 0;
+        }
+        .note-drawer strong {
+            color: #fde047;
+        }
+        .note-drawer .nb-box {
+            margin-top: 8px;
+            padding: 9px 11px;
+            border-radius: 11px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            color: #e2e8f0;
+            font-size: 0.82rem;
+            line-height: 1.56;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 2px 10px 2px;
+        }
+        .section-heading h3 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-heading span {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           5. ALL QUESTIONS TAB: SEARCH BAR
+           ===================================================================== */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 14px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glass);
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--text-primary);
+            font-size: 0.89rem;
+            font-family: inherit;
+            outline: none;
+            box-shadow: inset 0 1px 0 var(--border-specular);
+            transition: border-color 0.2s ease;
+        }
+        .search-input:focus {
+            border-color: var(--c-sky);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-clear {
+            position: absolute;
+            right: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.22);
+            color: var(--text-primary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear.show {
+            display: flex;
+        }
+
+        /* =====================================================================
+           6. DEDICATED SINGLE-QUESTION RANDOM SELF-TEST MODE (TAB 3)
+           ===================================================================== */
+        .random-stage {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding-top: 2px;
+        }
+
+        .random-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 2px 2px;
+        }
+
+        .random-progress-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--bg-sky);
+            border: 1px solid var(--bd-sky);
+            color: var(--c-sky);
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .random-hint-text {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* Large Focused Exam-Style Card in Random Mode */
+        .q-card.random-hero {
+            padding: 20px 18px;
+            border-radius: 24px;
+            margin-bottom: 0;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--border-specular);
+        }
+        .q-card.random-hero .q-main {
+            font-size: 1.12rem;
+            line-height: 1.62;
+        }
+
+        /* Reveal Answer Action Button inside Random Card */
+        .reveal-single-btn {
+            margin-top: 16px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 15px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.16s var(--spring), background 0.18s ease;
+        }
+        .reveal-single-btn:active {
+            transform: scale(0.97);
+        }
+        .q-card.open .reveal-single-btn {
+            display: none;
+        }
+
+        /* Prominent Thumb-Friendly Next Random Question Button */
+        .next-random-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 52%, #a855f7 100%);
+            color: #0f172a;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 28px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.18s var(--spring), filter 0.18s ease;
+        }
+        .next-random-btn:active {
+            transform: scale(0.96);
+            filter: brightness(0.95);
+        }
+
+        /* =====================================================================
+           7. SELF-TESTING QUESTION CARDS (ALL LISTS & RANDOM MODE)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--border-glass);
+            border-radius: 20px;
+            padding: 15px 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--border-specular);
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active {
+            transform: scale(0.986);
+        }
+        .q-card.open {
+            background: var(--bg-glass-open);
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-main {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.58;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+        .q-id {
+            color: var(--c-sky);
+            font-weight: 800;
+            margin-right: 6px;
+        }
+        .q-target {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+        .qt-Negative {
+            background: var(--bg-rose);
+            color: var(--c-rose);
+            border: 1px solid var(--bd-rose);
+        }
+        .qt-Affirmative {
+            background: var(--bg-emerald);
+            color: var(--c-emerald);
+            border: 1px solid var(--bd-emerald);
+        }
+
+        /* Bookmark Star Button (40px touch target) */
+        .bm-btn {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-glass);
+            background: rgba(15, 23, 42, 0.55);
+            color: var(--text-muted);
+            font-size: 1.18rem;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), color 0.18s ease, background 0.18s ease;
+        }
+        .bm-btn:active { transform: scale(0.84); }
+        .bm-btn.saved {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-prompt {
+            margin-top: 9px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+        .q-card.open .tap-prompt {
+            display: none;
+        }
+
+        /* Answer Drawer (Revealed ONLY on tap) */
+        .ans-drawer {
+            display: none;
+            margin-top: 13px;
+            padding-top: 13px;
+            border-top: 1px solid var(--border-glass);
+        }
+        .q-card.open .ans-drawer {
+            display: block;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+
+        /* Purple Rule Shortcut Pill */
+        .rule-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--bg-purple);
+            border: 1px solid var(--bd-purple);
+            color: #ddd6fe;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .rule-pill-btn:active { transform: scale(0.93); }
+
+        .ans-box {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid var(--border-glass);
+            border-left: 4px solid var(--c-emerald);
+            font-size: 0.97rem;
+            font-weight: 600;
+            line-height: 1.54;
+            color: var(--text-primary);
+        }
+        /* Highlight <b> tags in bright emerald/mint */
+        .ans-box b {
+            color: var(--c-emerald);
+            font-weight: 800;
+        }
+        .ans-tag {
+            display: block;
+            font-size: 0.67rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .bn-line {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            line-height: 1.5;
+        }
+
+        .ex-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.66);
+            border-left: 3px solid var(--c-purple);
+            font-size: 0.84rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .ex-box strong { color: var(--c-amber); }
+        .ex-box b { color: var(--c-sky); }
+
+        .empty-state {
+            text-align: center;
+            padding: 54px 20px;
+            color: var(--text-secondary);
+            font-size: 0.89rem;
+            line-height: 1.65;
+        }
+        .empty-state .empty-emoji {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* =====================================================================
+           8. FLOATING 4-TAB iOS 18 LIQUID GLASS BOTTOM DOCK
+           ===================================================================== */
+        .liquid-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 20px);
+            max-width: 480px;
+            height: 66px;
+            padding: 6px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.88) 100%);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 900;
+        }
+        .dock-tab {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            color: rgba(241, 245, 249, 0.58);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.22s var(--spring);
+        }
+        .dock-tab svg {
+            width: 20px;
+            height: 20px;
+        }
+        .dock-tab span {
+            font-size: 0.66rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .dock-tab:active {
+            transform: scale(0.92);
+        }
+        .dock-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .dock-tab.active svg {
+            color: var(--c-sky);
+        }
+
+        /* Live Bookmark Count Badge on Dock */
+        .dock-badge {
+            position: absolute;
+            top: 4px;
+            right: 16%;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--c-amber);
+            color: #0f172a;
+            font-size: 0.63rem;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
+        }
+        .dock-badge.show {
+            display: inline-flex;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f172a;">
+    <div class="app-shell">
+
+        <!-- Auto-hiding iOS 18 Liquid Glass Top Header -->
+        <header class="top-header" id="topHeader">
+            <div class="header-titles">
+                <h1>Affirmative ↔ Negative</h1>
+                <p>৮টি মাস্টার রুল • iOS Master Rules &amp; Practice</p>
+            </div>
+            <div class="total-pill" id="totalCountPill">১৪টি প্রশ্ন</div>
+        </header>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="scroll-view" id="mainView"></main>
+
+        <!-- Floating 4-Tab iOS 18 Liquid Glass Bottom Dock -->
+        <nav class="liquid-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-tab active" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+                <span>রুলস</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="16" y1="13" x2="8" y2="13"/>
+                    <line x1="16" y1="17" x2="8" y2="17"/>
+                </svg>
+                <span>সব প্রশ্ন</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="random">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>র‍্যান্ডম</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="bookmarks">
+                <span class="dock-badge" id="dockBmBadge">০</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span>বুকমার্ক</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE LOCALSTORAGE HELPERS (OFFLINE & SANDBOX-SAFE)
+            // =================================================================
+            const BM_KEY = "bilas_affneg_bookmarks";
+            const memStore = {};
+
+            function safeGet(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+                }
+            }
+
+            function safeSet(key, val) {
+                memStore[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function toBn(num) {
+                const bn = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(num).replace(/\d/g, function (d) { return bn[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. 8 MASTER RULES (R1–R8) IN BENGALI
+            // =================================================================
+            const masterRules = [
+                {
+                    id: "R1",
+                    badgeClass: "rb-1",
+                    title: "না-বোধক + বিপরীত শব্দ (মূল নিয়ম)",
+                    formulaHTML: "<span class='hl-ro'>Aux + not</span> + <span class='hl-em'>বিপরীত শব্দ</span> (অর্থ ঠিক রেখে)",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> অর্থের কোনো পরিবর্তন না করে প্রথমে Auxiliary Verb-এর পর <strong>not</strong> (বা <em>do/does/did not</em>) বসিয়ে মূল শব্দের বিপরীত শব্দ (Antonym) বসাতে হয়।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• Man is mortal ➔ <strong>Man is not immortal.</strong><br>• Karim is present ➔ <strong>Karim is not absent.</strong><br>• Where there is smoke, there is fire ➔ <strong>Where there is no smoke, there is no fire.</strong></div>" +
+                        "<div class='nb-box'><strong>গুরুত্বপূর্ণ Antonym জোড়া:</strong> mortal↔immortal, present↔absent, rich↔poor, happy↔unhappy, honest↔dishonest, good↔bad, remember↔forget, love↔hate।</div>"
+                },
+                {
+                    id: "R2",
+                    badgeClass: "rb-2",
+                    title: "Every + Noun / Verb / Has",
+                    formulaHTML: "Every + N + V ➔ <span class='hl-ro'>There is no + N + but + V</span><br>Every + N + has ➔ <span class='hl-sky'>There is no + N + without + বাকি অংশ</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> <em>Every + Noun + Verb</em> থাকলে <strong>There is no + Noun + but + Verb</strong> বসে। কিন্তু বাক্যে <strong>has</strong> থাকলে <strong>without</strong> বসে এবং <em>has</em> উঠে যায়।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• Every mother loves her child ➔ <strong>There is no mother but loves her child.</strong><br>• Every rose has a thorn ➔ <strong>There is no rose without a thorn.</strong> <em>(has বসবে না)</em></div>"
+                },
+                {
+                    id: "R3",
+                    badgeClass: "rb-3",
+                    title: "Only / Alone",
+                    formulaHTML: "ব্যক্তি ➔ <span class='hl-ro'>None but</span> | বস্তু ➔ <span class='hl-sky'>Nothing but</span><br>বয়স/সংখ্যা ➔ <span class='hl-amb'>Not more than / Not less than</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> বাক্যে <em>Only</em> বা <em>Alone</em> থাকলে অর্থ অনুযায়ী ৩টি রূপ বসে:</p>" +
+                        "<p>১) <strong>ব্যক্তি বা সৃষ্টিকর্তা:</strong> শুরুতে <strong>None but</strong> বসে (Only Allah / Only he ➔ None but Allah / he)।<br>" +
+                        "২) <strong>বস্তু:</strong> Only-র জায়গায় <strong>Nothing but</strong> বসে (only candy ➔ nothing but candy)।<br>" +
+                        "৩) <strong>বয়স/সংখ্যা:</strong> <strong>Not more than</strong> বা <strong>Not less than</strong> বসে (only 5 ➔ not more than 5)।</p>"
+                },
+                {
+                    id: "R4",
+                    badgeClass: "rb-4",
+                    title: "চিরন্তন সত্য ও প্রবাদ",
+                    formulaHTML: "<span class='hl-ro'>Aux + n't</span> + Subject + ... <span class='hl-amb'>?</span><br><em>(Negative ও Interrogative একই উত্তর)</em>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> চিরন্তন সত্য (Universal Truth) বা প্রবাদ বাক্যে <strong>Negative ও Interrogative-এর উত্তর একই হয়</strong>। শুরুতে <strong>Aux + n't</strong> বসিয়ে শেষে <strong>?</strong> দিতে হয়।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• Health is wealth ➔ <strong>Isn't health wealth?</strong><br>• The earth moves round the sun ➔ <strong>Doesn't the earth move round the sun?</strong> <em>(V1+s/es থাকলে Doesn't)</em></div>" +
+                        "<div class='nb-box'><strong>শর্ট-ফর্ম ব্যতিক্রম:</strong> am ➔ <strong>aren't / ain't</strong> | can ➔ <strong>can't</strong> | shall ➔ <strong>shan't</strong> | will ➔ <strong>won't</strong></div>"
+                },
+                {
+                    id: "R5",
+                    badgeClass: "rb-5",
+                    title: "Always ↔ Never & Superlative → Positive",
+                    formulaHTML: "Always ➔ <span class='hl-ro'>Never + বিপরীত শব্দ</span><br>Superlative (the + est) ➔ <span class='hl-sky'>No other...as + Adj₁ + as</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> <em>Always</em> তুলে দিয়ে <strong>Never</strong> এবং মূল শব্দের বিপরীত শব্দ বসে। আর Superlative Degree-কে <strong>Positive (No other)</strong> করলেই Negative হয়ে যায়।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• I always remember you ➔ <strong>I never forget you.</strong><br>• He is the best boy ➔ <strong>No other boy is as good as he.</strong></div>"
+                },
+                {
+                    id: "R6",
+                    badgeClass: "rb-6",
+                    title: "Must / Have to / Has to / Had to",
+                    formulaHTML: "Must / Have to / Has to ➔ <span class='hl-ro'>can't but + V1</span> (বা <span class='hl-sky'>can't help + V+ing</span>)<br>Had to ➔ <span class='hl-amb'>couldn't but + V1</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> Present-এ <em>Must / Have to / Has to</em> থাকলে <strong>can't but + V1</strong> অথবা <strong>can't help + V+ing</strong> বসে। Past-এ <em>Had to</em> থাকলে <strong>couldn't but + V1</strong> বসে।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong> We must yield to our fate ➔ <strong>We can't but yield to our fate.</strong><br><strong>N.B. (চিরন্তন সত্য):</strong> We must die ➔ <strong>Mustn't we die?</strong> / <strong>None can avoid death.</strong></div>"
+                },
+                {
+                    id: "R7",
+                    badgeClass: "rb-7",
+                    title: "As soon as & Many / Much",
+                    formulaHTML: "As soon as ➔ <span class='hl-ro'>No sooner had</span> + Sub + <span class='hl-amb'>V3</span> ... <span class='hl-sky'>than</span> + Sub + V2<br>Many ➔ <span class='hl-em'>not a few</span> | Much ➔ <span class='hl-pur'>not a little</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> <em>As soon as</em> উঠে <strong>No sooner had</strong> বসে, ১ম Verb-টি <strong>V3</strong> হয় এবং কমা উঠে <strong>than</strong> বসে। এছাড়া <strong>Many ➔ not a few</strong> এবং <strong>Much ➔ not a little</strong> হয়।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• As soon as we reached, the thief ran away ➔ <strong>No sooner had we reached than the thief ran away.</strong><br>• I have many friends ➔ <strong>I haven't a few friends.</strong></div>"
+                },
+                {
+                    id: "R8",
+                    badgeClass: "rb-8",
+                    title: "বাড়তি পরীক্ষার শর্টকাট ও উল্টো নিয়ম",
+                    formulaHTML: "Sometimes ➔ <span class='hl-ro'>not always</span> | As...as ➔ <span class='hl-sky'>not less...than</span><br>Both...and ➔ <span class='hl-amb'>Not only...but also</span> | Too...to ➔ <span class='hl-em'>So...that...cannot</span>",
+                    detailsHTML:
+                        "<p><strong>পরীক্ষার বাড়তি শর্টকাট:</strong></p>" +
+                        "<p>• <strong>Sometimes</strong> ➔ not always<br>• <strong>As...as</strong> ➔ not less...than<br>• <strong>Tried all / best</strong> ➔ left no plan untried / left no stone unturned<br>• <strong>Both...and</strong> ➔ Not only...but also<br>• <strong>Too...to</strong> ➔ So...that + Sub + cannot/could not + V1</p>" +
+                        "<div class='nb-box'><strong>উল্টো নিয়ম (Negative → Affirmative):</strong> উপরের প্রতিটি নিয়ম ঠিক উল্টোভাবে প্রয়োগ করলেই Affirmative হয়ে যায়।</div>"
+                }
+            ];
+
+            const ruleMap = {};
+            masterRules.forEach(function (r) { ruleMap[r.id] = r; });
+
+            // =================================================================
+            // 3. PRACTICE DATABASE (14 DEMO QUESTIONS COVERING R1–R8)
+            //    Paste your full 79 questions inside the markers below!
+            // =================================================================
+            // ===== DATABASE START (affNegData) =====
+            const affNegData = [
+                        // ==================== PART 1 (Questions 1 - 27) ====================
+        {
+            id: 1,
+            ruleId: "R1",
+            target: "Negative",
+            question: "Where there is smoke, there is fire.",
+            answer: "Where there is <b>no</b> smoke, there is <b>no</b> fire. (অথবা: <b>Without</b> smoke, there is <b>no</b> fire.)",
+            bn: "যেখানে ধোঁয়া নেই, সেখানে আগুনও নেই।",
+            ex: "<strong>না-বোধক + অর্থ ঠিক রাখা:</strong> উভয় অংশে <b>no</b> যুক্ত করলে (অথবা <i>Without smoke</i> ব্যবহার করলে) বাক্যটি নেগেটিভ হয় এবং মূল ভাব অক্ষুণ্ণ থাকে।"
+        },
+        {
+            id: 2,
+            ruleId: "R1",
+            target: "Negative",
+            question: "Man is mortal.",
+            answer: "Man is <b>not immortal</b>.",
+            bn: "মানুষ অমর নয়।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Auxiliary Verb-এর পরে <b>not</b> এবং <i>mortal</i>-এর বিপরীত শব্দ <b>immortal</b> বসেছে।"
+        },
+        {
+            id: 3,
+            ruleId: "R6",
+            target: "Negative",
+            question: "As soon as we have reached, the thief ran away.",
+            answer: "<b>No sooner had</b> we <b>reached than</b> the thief ran away.",
+            bn: "আমরা পৌঁছাতে না পৌঁছাতেই চোরটি পালিয়ে গেল।",
+            ex: "<strong>As soon as ➔ No sooner had:</strong> <b>As soon as</b> তুলে দিয়ে <b>No sooner had</b> + Sub + <b>V3 (reached)</b> + কমা উঠে <b>than</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 4,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Every mother loves her child.",
+            answer: "<b>There is no</b> mother <b>but</b> loves her child.",
+            bn: "এমন কোনো মা নেই যে তার সন্তানকে ভালোবাসে না।",
+            ex: "<strong>Every + Noun + Verb:</strong> <b>Every</b>-এর পরিবর্তে <b>There is no</b> + Noun (<i>mother</i>) + <b>but</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 5,
+            ruleId: "R2",
+            target: "Affirmative",
+            question: "Nobody cares a dishonest fellow.",
+            answer: "<b>Everybody</b> cares an <b>honest</b> fellow.",
+            bn: "প্রত্যেকেই সৎ লোককে গুরুত্ব দেয়।",
+            ex: "<strong>উল্টো নিয়ম (Nobody ↔ Everybody):</strong> <b>Nobody</b> বদলে <b>Everybody</b> এবং <i>dishonest</i>-এর বিপরীত শব্দ <b>honest</b> বসেছে।"
+        },
+        {
+            id: 6,
+            ruleId: "R1",
+            target: "Negative",
+            question: "He is weak in English and Mathematics.",
+            answer: "He is <b>not strong</b> in English and Mathematics.",
+            bn: "সে ইংরেজি ও গণিতে সবল নয়।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> <b>is</b>-এর পরে <b>not</b> এবং <i>weak</i>-এর বিপরীত শব্দ <b>strong</b> বসেছে।"
+        },
+        {
+            id: 7,
+            ruleId: "R3",
+            target: "Negative",
+            question: "A child likes only candy.",
+            answer: "A child likes <b>nothing but</b> candy.",
+            bn: "একটি শিশু ক্যান্ডি ছাড়া আর কিছুই পছন্দ করে না।",
+            ex: "<strong>Only / Alone (বস্তু):</strong> <i>candy</i> বস্তু হওয়ায় <b>only</b>-এর পরিবর্তে <b>nothing but</b> বসেছে।"
+        },
+        {
+            id: 8,
+            ruleId: "R2",
+            target: "Affirmative",
+            question: "Nobody will deny that I am right.",
+            answer: "<b>Everybody</b> will <b>admit</b> that I am right.",
+            bn: "প্রত্যেকেই স্বীকার করবে যে আমি সঠিক।",
+            ex: "<strong>উল্টো নিয়ম (Nobody ↔ Everybody):</strong> <b>Nobody</b> বদলে <b>Everybody</b> এবং <i>deny</i>-এর বিপরীত শব্দ <b>admit</b> বসেছে।"
+        },
+        {
+            id: 9,
+            ruleId: "R5",
+            target: "Negative",
+            question: "I shall always remember you.",
+            answer: "I shall <b>never forget</b> you.",
+            bn: "আমি তোমাকে কখনো ভুলব না।",
+            ex: "<strong>Always ↔ Never:</strong> <b>always</b>-এর বদলে <b>never</b> এবং <i>remember</i>-এর বিপরীত শব্দ <b>forget</b> বসেছে।"
+        },
+        {
+            id: 10,
+            ruleId: "R5",
+            target: "Negative",
+            question: "My friend sometimes visits me.",
+            answer: "My friend <b>does not always</b> visit me.",
+            bn: "আমার বন্ধু সবসময় আমার সাথে দেখা করে না।",
+            ex: "<strong>Sometimes ➔ not always:</strong> Present Indefinite (<i>visits</i>) থাকায় <b>does not</b> বসেছে, <b>sometimes → always</b> এবং <i>visits → visit</i> হয়েছে।"
+        },
+        {
+            id: 11,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everyone hates a liar.",
+            answer: "<b>No one loves</b> a liar. (অথবা: <b>Nobody likes</b> a liar.)",
+            bn: "কেউই মিথ্যাবাদীকে ভালোবাসে না।",
+            ex: "<strong>Everyone ↔ No one:</strong> <b>Everyone</b> বদলে <b>No one</b> এবং <i>hates</i>-এর বিপরীত শব্দ <b>loves</b> বসেছে।"
+        },
+        {
+            id: 12,
+            ruleId: "R7",
+            target: "Negative",
+            question: "He is as wise as you.",
+            answer: "He is <b>not less</b> wise <b>than</b> you.",
+            bn: "সে তোমার চেয়ে কম জ্ঞানী নয়।",
+            ex: "<strong>As...as ➔ not less...than:</strong> ১ম <b>as</b>-এর বদলে <b>not less</b> এবং ২য় <b>as</b>-এর বদলে <b>than</b> বসেছে।"
+        },
+        {
+            id: 13,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only he can do the work.",
+            answer: "<b>None but</b> he can do the work.",
+            bn: "সে ছাড়া আর কেউ কাজটি করতে পারে না।",
+            ex: "<strong>Only / Alone (ব্যক্তি):</strong> <i>he</i> ব্যক্তি হওয়ায় <b>Only</b>-এর পরিবর্তে <b>None but</b> বসেছে।"
+        },
+        {
+            id: 14,
+            ruleId: "R1",
+            target: "Negative",
+            question: "Karim is present today.",
+            answer: "Karim is <b>not absent</b> today.",
+            bn: "করিম আজ অনুপস্থিত নয়।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> <b>is</b>-এর পরে <b>not</b> এবং <i>present</i>-এর বিপরীত শব্দ <b>absent</b> বসেছে।"
+        },
+        {
+            id: 15,
+            ruleId: "R7",
+            target: "Negative",
+            question: "The earth moves round the sun.",
+            answer: "<b>Doesn't</b> the earth <b>move</b> round the sun?",
+            bn: "পৃথিবী কি সূর্যের চারদিকে ঘোরে না?",
+            ex: "<strong>চিরন্তন সত্য / প্রবাদ:</strong> চিরন্তন সত্য বাক্যকে Negative-Interrogative করতে হয়। <i>moves (V1+s)</i> থাকায় শুরুতে <b>Doesn't</b> এবং মূল Verb <b>move (V1)</b> ও শেষে <b>?</b> বসেছে।"
+        },
+        {
+            id: 16,
+            ruleId: "R8",
+            target: "Negative",
+            question: "He tried all plans.",
+            answer: "He <b>left no</b> plan <b>untried</b>.",
+            bn: "সে কোনো পরিকল্পনাই চেষ্টার বাকি রাখেনি।",
+            ex: "<strong>বিশেষ বাক্য:</strong> <i>tried all plans</i>-এর প্রচলিত নেগেটিভ রূপ হলো <b>left no plan untried</b>।"
+        },
+        {
+            id: 17,
+            ruleId: "R2",
+            target: "Affirmative",
+            question: "Nobody likes a liar.",
+            answer: "<b>Everybody hates</b> a liar.",
+            bn: "প্রত্যেকেই মিথ্যাবাদীকে ঘৃণা করে।",
+            ex: "<strong>উল্টো নিয়ম (Nobody ↔ Everybody):</strong> <b>Nobody</b> বদলে <b>Everybody</b> এবং <i>likes</i>-এর বিপরীত শব্দ <b>hates</b> বসেছে।"
+        },
+        {
+            id: 18,
+            ruleId: "R4",
+            target: "Negative",
+            question: "All men must die.",
+            answer: "<b>None can avoid</b> death. (অথবা: All men <b>cannot but</b> die.)",
+            bn: "কেউই মৃত্যু এড়াতে পারে না।",
+            ex: "<strong>All + Must (চিরন্তন সত্য):</strong> <i>All men must die</i> চিরন্তন সত্য হওয়ায় এর প্রচলিত নেগেটিভ রূপ <b>None can avoid death</b>।"
+        },
+        {
+            id: 19,
+            ruleId: "R3",
+            target: "Negative",
+            question: "A child likes only sweets.",
+            answer: "A child likes <b>nothing but</b> sweets.",
+            bn: "একটি শিশু মিষ্টি ছাড়া আর কিছুই পছন্দ করে না।",
+            ex: "<strong>Only / Alone (বস্তু):</strong> <i>sweets</i> বস্তু হওয়ায় <b>only</b>-এর পরিবর্তে <b>nothing but</b> বসেছে।"
+        },
+        {
+            id: 20,
+            ruleId: "R1",
+            target: "Negative",
+            question: "I shall remember you.",
+            answer: "I shall <b>not forget</b> you.",
+            bn: "আমি তোমাকে ভুলব না।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Auxiliary <b>shall</b>-এর পরে <b>not</b> এবং <i>remember</i>-এর বিপরীত শব্দ <b>forget</b> বসেছে।"
+        },
+        {
+            id: 21,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only Allah can help us.",
+            answer: "<b>None but</b> Allah can help us.",
+            bn: "আল্লাহ ছাড়া আর কেউ আমাদের সাহায্য করতে পারেন না।",
+            ex: "<strong>Only / Alone (ব্যক্তি/সৃষ্টিকর্তা):</strong> সৃষ্টিকর্তা বা ব্যক্তির ক্ষেত্রে <b>Only</b>-এর পরিবর্তে <b>None but</b> বসে।"
+        },
+        {
+            id: 22,
+            ruleId: "R3",
+            target: "Affirmative",
+            question: "A child likes nothing but sweets.",
+            answer: "A child likes <b>only</b> sweets.",
+            bn: "একটি শিশু শুধু মিষ্টি পছন্দ করে।",
+            ex: "<strong>উল্টো নিয়ম (Nothing but ➔ Only):</strong> বস্তুর আগে থাকা <b>nothing but</b> তুলে দিয়ে <b>only</b> বসানো হয়েছে।"
+        },
+        {
+            id: 23,
+            ruleId: "R4",
+            target: "Affirmative",
+            question: "You cannot but do it.",
+            answer: "You <b>must</b> do it.",
+            bn: "তোমাকে অবশ্যই এটি করতে হবে।",
+            ex: "<strong>উল্টো নিয়ম (Cannot but ➔ Must):</strong> <b>cannot but</b> তুলে দিয়ে <b>must</b> বসানো হয়েছে।"
+        },
+        {
+            id: 24,
+            ruleId: "R7",
+            target: "Negative",
+            question: "He is the best boy in the class.",
+            answer: "<b>No other</b> boy in the class is <b>as good as</b> he.",
+            bn: "ক্লাসে অন্য কোনো ছেলে তার মতো ভালো নয়।",
+            ex: "<strong>Superlative ➔ Positive (Negative):</strong> Superlative-কে <b>No other ... as + Positive + as</b> দিয়ে Positive করলেই তা Negative হয়ে যায়।"
+        },
+        {
+            id: 25,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody will admit that I am right.",
+            answer: "<b>Nobody</b> will <b>deny</b> that I am right.",
+            bn: "কেউই অস্বীকার করবে না যে আমি সঠিক।",
+            ex: "<strong>Everybody ↔ Nobody:</strong> <b>Everybody</b> বদলে <b>Nobody</b> এবং <i>admit</i>-এর বিপরীত শব্দ <b>deny</b> বসেছে।"
+        },
+        {
+            id: 26,
+            ruleId: "R1",
+            target: "Affirmative",
+            question: "My friend is not weak.",
+            answer: "My friend is <b>strong</b>.",
+            bn: "আমার বন্ধু সবল।",
+            ex: "<strong>উল্টো নিয়ম:</strong> <b>not</b> বাদ দিয়ে <i>weak</i>-এর বিপরীত শব্দ <b>strong</b> বসানো হয়েছে।"
+        },
+        {
+            id: 27,
+            ruleId: "R7",
+            target: "Negative-Interrogative",
+            question: "I have a red pen.",
+            answer: "<b>Haven't</b> I a red pen?",
+            bn: "আমার কি একটি লাল কলম নেই?",
+            ex: "<strong>Negative-Interrogative:</strong> Auxiliary Verb (<b>have</b>)-এর সাথে <i>n't</i> যুক্ত করে শুরুতে <b>Haven't</b> এবং শেষে <b>?</b> বসানো হয়েছে।"
+        },
+                // ==================== PART 2 (Questions 28 - 53) ====================
+        {
+            id: 28,
+            ruleId: "R1",
+            target: "Negative",
+            question: "He was absent in the class.",
+            answer: "He was <b>not present</b> in the class.",
+            bn: "সে ক্লাসে উপস্থিত ছিল না।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Auxiliary Verb (<b>was</b>)-এর পরে <b>not</b> এবং <i>absent</i>-এর বিপরীত শব্দ <b>present</b> বসেছে।"
+        },
+        {
+            id: 29,
+            ruleId: "R8",
+            target: "Negative",
+            question: "He tried his best.",
+            answer: "He <b>left no stone unturned</b>.",
+            bn: "সে চেষ্টার কোনো ত্রুটি রাখেনি।",
+            ex: "<strong>বিশেষ বাক্য:</strong> <i>tried his best</i>-এর প্রচলিত নেগেটিভ রূপ হলো <b>left no stone unturned</b> (বাগধারা)।"
+        },
+        {
+            id: 30,
+            ruleId: "R8",
+            target: "Affirmative",
+            question: "He left no plan untried.",
+            answer: "He <b>tried all plans</b>.",
+            bn: "সে সব পরিকল্পনাই চেষ্টা করেছিল।",
+            ex: "<strong>বিশেষ বাক্য (উল্টো):</strong> <b>left no plan untried</b>-কে Affirmative করলে <b>tried all plans</b> হয়।"
+        },
+        {
+            id: 31,
+            ruleId: "R4",
+            target: "Negative",
+            question: "All must submit to destiny.",
+            answer: "<b>No one can escape</b> destiny. (অথবা: <b>No one can defy</b> his/her destiny.)",
+            bn: "কেউই ভাগ্যকে এড়াতে পারে না।",
+            ex: "<strong>All + Must:</strong> <b>All</b>-এর বদলে <b>No one</b>, <i>must</i>-এর বদলে <b>can</b> এবং <i>submit to</i>-এর বিপরীত ভাব হিসেবে <b>escape / defy</b> বসেছে।"
+        },
+        {
+            id: 32,
+            ruleId: "R5",
+            target: "Negative",
+            question: "It always pours when it rains.",
+            answer: "It <b>never</b> rains <b>but</b> pours. (অথবা: It <b>never</b> pours when it <b>doesn't</b> rain.)",
+            bn: "বৃষ্টি হলে মুষলধারেই পড়ে (বিপদ কখনো একা আসে না)।",
+            ex: "<strong>Always ↔ Never (প্রবাদ):</strong> প্রবাদবাক্যটির সবচেয়ে প্রচলিত নেগেটিভ রূপ হলো <b>It never rains but pours</b>।"
+        },
+        {
+            id: 33,
+            ruleId: "R3",
+            target: "Negative",
+            question: "He is only ten.",
+            answer: "He is <b>not more than</b> ten.",
+            bn: "তার বয়স দশের বেশি নয়।",
+            ex: "<strong>Only / Alone (বয়স/সংখ্যা):</strong> <i>ten</i> বয়স বা সংখ্যা হওয়ায় <b>only</b>-এর পরিবর্তে <b>not more than</b> (অথবা <i>not less than</i>) বসেছে।"
+        },
+        {
+            id: 34,
+            ruleId: "R4",
+            target: "Negative",
+            question: "We must yield to our fate.",
+            answer: "We <b>cannot but</b> yield to our fate. (অথবা: We <b>cannot help yielding</b> to our fate.)",
+            bn: "আমরা আমাদের ভাগ্যের কাছে নতি স্বীকার না করে পারি না।",
+            ex: "<strong>Must / Have to:</strong> <b>must</b> তুলে দিয়ে <b>cannot but + V1 (yield)</b> অথবা <b>cannot help + V+ing (yielding)</b> বসেছে।"
+        },
+        {
+            id: 35,
+            ruleId: "R5",
+            target: "Affirmative",
+            question: "He is never late to go to school.",
+            answer: "He is <b>always punctual</b> to go to school. (অথবা: <b>always early</b>)",
+            bn: "সে স্কুলে যেতে সবসময় সময়নিষ্ঠ।",
+            ex: "<strong>উল্টো নিয়ম (Never ➔ Always):</strong> <b>never</b> বদলে <b>always</b> এবং <i>late</i>-এর বিপরীত শব্দ <b>punctual / early</b> বসেছে।"
+        },
+        {
+            id: 36,
+            ruleId: "R8",
+            target: "Negative",
+            question: "I drank much milk.",
+            answer: "I <b>did not</b> drink <b>a little</b> milk.",
+            bn: "আমি অল্প দুধ পান করিনি (অর্থাৎ অনেক দুধ পান করেছিলাম)।",
+            ex: "<strong>Many / Much:</strong> Past Indefinite (<i>drank</i>) থাকায় <b>did not + V1 (drink)</b> বসেছে এবং <b>much → a little</b> হয়েছে।"
+        },
+        {
+            id: 37,
+            ruleId: "R1",
+            target: "Negative",
+            question: "The man is kind.",
+            answer: "The man is <b>not unkind</b>.",
+            bn: "লোকটি নির্দয় নয়।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> <b>is</b>-এর পরে <b>not</b> এবং <i>kind</i>-এর বিপরীত শব্দ <b>unkind</b> বসেছে।"
+        },
+        {
+            id: 38,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody likes flower.",
+            answer: "<b>There is nobody but</b> likes flower. (অথবা: <b>Nobody dislikes</b> flower.)",
+            bn: "এমন কেউ নেই যে ফুল পছন্দ করে না।",
+            ex: "<strong>Everybody ➔ There is nobody but:</strong> <b>Everybody</b> তুলে দিয়ে <b>There is nobody but</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 39,
+            ruleId: "R1",
+            target: "Negative",
+            question: "She is delighted.",
+            answer: "She is <b>not disappointed</b>. (অথবা: <b>not sad / unhappy</b>)",
+            bn: "সে হতাশ নয় (খুবই আনন্দিত)।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> <b>is</b>-এর পরে <b>not</b> এবং <i>delighted</i>-এর বিপরীত শব্দ <b>disappointed</b> বসেছে।"
+        },
+        {
+            id: 40,
+            ruleId: "R7",
+            target: "Negative",
+            question: "India is the biggest democracy in the world.",
+            answer: "<b>No other</b> democracy in the world is <b>as big as</b> India.",
+            bn: "বিশ্বের অন্য কোনো গণতন্ত্র ভারতের মতো বড় নয়।",
+            ex: "<strong>Superlative ➔ Positive (Negative):</strong> <b>No other</b> + পরের অংশ + Verb + <b>as + Positive (big) + as</b> + Subject বসেছে।"
+        },
+        {
+            id: 41,
+            ruleId: "R1",
+            target: "Negative",
+            question: "We honour him.",
+            answer: "We <b>do not dishonour</b> him.",
+            bn: "আমরা তাকে অসম্মান করি না।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Present Indefinite হওয়ায় <b>do not</b> বসেছে এবং <i>honour</i>-এর বিপরীত শব্দ <b>dishonour</b> বসেছে।"
+        },
+        {
+            id: 42,
+            ruleId: "R7",
+            target: "Negative",
+            question: "He is the best player.",
+            answer: "<b>No other</b> player is <b>as good as</b> he.",
+            bn: "অন্য কোনো খেলোয়াড় তার মতো ভালো নয়।",
+            ex: "<strong>Superlative ➔ Positive (Negative):</strong> <b>No other</b> + <i>player</i> + <i>is</i> + <b>as good as</b> + <i>he</i> বসেছে।"
+        },
+        {
+            id: 43,
+            ruleId: "R5",
+            target: "Negative",
+            question: "I always obey you.",
+            answer: "I <b>never disobey</b> you.",
+            bn: "আমি কখনো তোমাকে অমান্য করি না।",
+            ex: "<strong>Always ↔ Never:</strong> <b>always</b>-এর বদলে <b>never</b> এবং <i>obey</i>-এর বিপরীত শব্দ <b>disobey</b> বসেছে।"
+        },
+        {
+            id: 44,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody hates a liar.",
+            answer: "<b>Nobody likes</b> a liar. (অথবা: <b>Nobody loves</b> a liar.)",
+            bn: "কেউই মিথ্যাবাদীকে পছন্দ করে না।",
+            ex: "<strong>Everybody ↔ Nobody:</strong> <b>Everybody</b> বদলে <b>Nobody</b> এবং <i>hates</i>-এর বিপরীত শব্দ <b>likes</b> বসেছে।"
+        },
+        {
+            id: 45,
+            ruleId: "R3",
+            target: "Negative",
+            question: "His boy likes only desserts.",
+            answer: "His boy likes <b>nothing but</b> desserts.",
+            bn: "তার ছেলে মিষ্টান্ন ছাড়া আর কিছুই পছন্দ করে না।",
+            ex: "<strong>Only / Alone (বস্তু):</strong> <i>desserts</i> বস্তু হওয়ায় <b>only</b>-এর পরিবর্তে <b>nothing but</b> বসেছে।"
+        },
+        {
+            id: 46,
+            ruleId: "R8",
+            target: "Negative",
+            question: "Who respects him?",
+            answer: "<b>Nobody</b> respects him.",
+            bn: "কেউ তাকে সম্মান করে না।",
+            ex: "<strong>Interrogative ➔ Negative:</strong> হ্যাঁ-বোধক <b>Who</b> যুক্ত প্রশ্নকে Negative (Assertive) করতে শুরুতে <b>Nobody</b> বসিয়ে <b>?</b> তুলে দেওয়া হয়।"
+        },
+        {
+            id: 47,
+            ruleId: "R1",
+            target: "Negative",
+            question: "I missed the train.",
+            answer: "I <b>didn't catch</b> the train.",
+            bn: "আমি ট্রেনটি ধরতে পারিনি।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Past Indefinite (<i>missed</i>) থাকায় <b>didn't</b> বসেছে এবং <i>missed</i>-এর বিপরীত Verb <b>catch (V1)</b> হয়েছে।"
+        },
+        {
+            id: 48,
+            ruleId: "R2",
+            target: "Negative",
+            question: "All men are mortal.",
+            answer: "<b>No</b> man is <b>immortal</b>.",
+            bn: "কোনো মানুষই অমর নয়।",
+            ex: "<strong>All + Noun:</strong> <b>All men</b> বদলে Singular <b>No man is</b> বসেছে এবং <i>mortal</i>-এর বিপরীত শব্দ <b>immortal</b> বসেছে।"
+        },
+        {
+            id: 49,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody likes flowers.",
+            answer: "<b>Nobody dislikes</b> flowers.",
+            bn: "কেউই ফুল অপছন্দ করে না।",
+            ex: "<strong>Everybody ↔ Nobody:</strong> <b>Everybody</b> বদলে <b>Nobody</b> এবং <i>likes</i>-এর বিপরীত শব্দ <b>dislikes</b> বসেছে।"
+        },
+        {
+            id: 50,
+            ruleId: "R6",
+            target: "Negative",
+            question: "As soon as he sensed danger, he fled.",
+            answer: "<b>No sooner had</b> he <b>sensed</b> danger <b>than</b> he fled.",
+            bn: "বিপদ টের পেতে না পেতেই সে পালিয়ে গেল।",
+            ex: "<strong>As soon as ➔ No sooner had:</strong> <b>As soon as</b> তুলে দিয়ে <b>No sooner had</b> + Sub + <b>V3 (sensed)</b> + কমা উঠে <b>than</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 51,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everything in the shop was costly.",
+            answer: "<b>Nothing</b> in the shop was <b>cheap</b>.",
+            bn: "দোকানের কোনো কিছুই সস্তা ছিল না।",
+            ex: "<strong>Everything ↔ Nothing:</strong> <b>Everything</b> বদলে <b>Nothing</b> এবং <i>costly</i>-এর বিপরীত শব্দ <b>cheap</b> বসেছে।"
+        },
+        {
+            id: 52,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Allah alone can help us.",
+            answer: "<b>None but</b> Allah can help us.",
+            bn: "আল্লাহ ছাড়া আর কেউ আমাদের সাহায্য করতে পারেন না।",
+            ex: "<strong>Only / Alone (ব্যক্তি/সৃষ্টিকর্তা):</strong> <b>alone</b> তুলে দিয়ে বাক্যের শুরুতে <b>None but</b> বসানো হয়েছে।"
+        },
+        {
+            id: 53,
+            ruleId: "R3",
+            target: "Affirmative",
+            question: "None but the brave deserves the fair.",
+            answer: "<b>Only</b> the brave deserves the fair.",
+            bn: "কেবল সাহসীরাই সুন্দরের যোগ্য।",
+            ex: "<strong>উল্টো নিয়ম (None but ➔ Only):</strong> <b>None but</b> তুলে দিয়ে শুরুতে <b>Only</b> বসানো হয়েছে।"
+        },
+                // ==================== PART 3 (Questions 54 - 79 - FINAL) ====================
+        {
+            id: 54,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only Sabbir can solve this problem.",
+            answer: "<b>None but</b> Sabbir can solve this problem.",
+            bn: "সাব্বির ছাড়া আর কেউ এই সমস্যাটি সমাধান করতে পারবে না।",
+            ex: "<strong>Only / Alone (ব্যক্তি):</strong> <i>Sabbir</i> ব্যক্তি হওয়ায় <b>Only</b>-এর পরিবর্তে <b>None but</b> বসেছে।"
+        },
+        {
+            id: 55,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only Allah can stop it.",
+            answer: "<b>None but</b> Allah can stop it.",
+            bn: "আল্লাহ ছাড়া আর কেউ এটি থামাতে পারবেন না।",
+            ex: "<strong>Only / Alone (ব্যক্তি/সৃষ্টিকর্তা):</strong> সৃষ্টিকর্তা বা ব্যক্তির ক্ষেত্রে <b>Only</b>-এর পরিবর্তে <b>None but</b> বসে।"
+        },
+        {
+            id: 56,
+            ruleId: "R1",
+            target: "Negative",
+            question: "He was unmarried.",
+            answer: "He was <b>not married</b>.",
+            bn: "সে বিবাহিত ছিল না।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> Auxiliary Verb (<b>was</b>)-এর পরে <b>not</b> এবং <i>unmarried</i>-এর বিপরীত শব্দ <b>married</b> বসেছে।"
+        },
+        {
+            id: 57,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only Karim can do it.",
+            answer: "<b>None but</b> Karim can do it.",
+            bn: "করিম ছাড়া আর কেউ এটি করতে পারে না।",
+            ex: "<strong>Only / Alone (ব্যক্তি):</strong> <i>Karim</i> ব্যক্তি হওয়ায় <b>Only</b>-এর পরিবর্তে <b>None but</b> বসেছে।"
+        },
+        {
+            id: 58,
+            ruleId: "R6",
+            target: "Negative",
+            question: "As soon as she heard the news, she left the house.",
+            answer: "<b>No sooner had</b> she <b>heard</b> the news <b>than</b> she left the house.",
+            bn: "খবরটি শুনতে না শুনতেই সে বাড়ি থেকে চলে গেল।",
+            ex: "<strong>As soon as ➔ No sooner had:</strong> <b>As soon as</b> তুলে দিয়ে <b>No sooner had</b> + Sub + <b>V3 (heard)</b> + কমা উঠে <b>than</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 59,
+            ruleId: "R2",
+            target: "Affirmative",
+            question: "There is no rose but has a thorn.",
+            answer: "<b>Every</b> rose has a thorn.",
+            bn: "প্রত্যেক গোলাপেই কাঁটা থাকে।",
+            ex: "<strong>উল্টো নিয়ম (There is no...but ➔ Every):</strong> <b>There is no</b> তুলে দিয়ে <b>Every</b> এবং <b>but</b> বাদ দিয়ে বাকি অংশ বসানো হয়েছে।"
+        },
+        {
+            id: 60,
+            ruleId: "R4",
+            target: "Negative",
+            question: "We must help him.",
+            answer: "We <b>cannot but</b> help him. (অথবা: We <b>cannot help helping</b> him.)",
+            bn: "আমরা তাকে সাহায্য না করে পারি না।",
+            ex: "<strong>Must / Have to:</strong> <b>must</b> তুলে দিয়ে <b>cannot but + V1 (help)</b> অথবা <b>cannot help + V+ing (helping)</b> বসেছে।"
+        },
+        {
+            id: 61,
+            ruleId: "R5",
+            target: "Negative",
+            question: "He always minds his lesson.",
+            answer: "He <b>never neglects</b> his lesson.",
+            bn: "সে কখনো তার পড়াশোনায় অবহেলা করে না।",
+            ex: "<strong>Always ↔ Never:</strong> <b>always</b>-এর বদলে <b>never</b> এবং <i>minds</i>-এর বিপরীত শব্দ <b>neglects</b> বসেছে।"
+        },
+        {
+            id: 62,
+            ruleId: "R8",
+            target: "Negative",
+            question: "He has much money.",
+            answer: "He has <b>not a little</b> money.",
+            bn: "তার অল্প টাকা নেই (অর্থাৎ অনেক টাকা আছে)।",
+            ex: "<strong>Many / Much:</strong> <b>much</b>-এর পরিবর্তে না-বোধক (<b>not</b>) + <b>a little</b> বসেছে।"
+        },
+        {
+            id: 63,
+            ruleId: "R3",
+            target: "Negative",
+            question: "I need hundred taka only.",
+            answer: "I <b>do not</b> need <b>more than</b> hundred taka. (অথবা: I need <b>not more than</b> hundred taka.)",
+            bn: "আমার একশ টাকার বেশি প্রয়োজন নেই।",
+            ex: "<strong>Only / Alone (সংখ্যা/পরিমাণ):</strong> সংখ্যা (<i>hundred taka</i>) বোঝানোয় <b>only</b>-এর বদলে <b>not more than</b> বসেছে।"
+        },
+        {
+            id: 64,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only Allah can help you.",
+            answer: "<b>None but</b> Allah can help you.",
+            bn: "আল্লাহ ছাড়া আর কেউ তোমাকে সাহায্য করতে পারবেন না।",
+            ex: "<strong>Only / Alone (ব্যক্তি/সৃষ্টিকর্তা):</strong> <b>Only</b> তুলে দিয়ে শুরুতে <b>None but</b> বসানো হয়েছে।"
+        },
+        {
+            id: 65,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only the graduates should apply.",
+            answer: "<b>None but</b> the graduates should apply.",
+            bn: "স্নাতকদের ছাড়া আর কারো আবেদন করা উচিত নয়।",
+            ex: "<strong>Only / Alone (ব্যক্তি):</strong> <i>the graduates</i> ব্যক্তি শ্রেণি হওয়ায় <b>Only</b>-এর পরিবর্তে <b>None but</b> বসেছে।"
+        },
+        {
+            id: 66,
+            ruleId: "R8",
+            target: "Affirmative",
+            question: "Does John often swim across the river?",
+            answer: "John often <b>swims</b> across the river.",
+            bn: "জন প্রায়ই সাঁতরে নদী পার হয়।",
+            ex: "<strong>Interrogative ➔ Affirmative:</strong> শুরুতে থাকা <b>Does</b> তুলে দিয়ে Subject-এর পরে মূল Verb-এর সাথে <i>s (swims)</i> যুক্ত হয়েছে এবং <b>?</b> উঠে ফুলস্টপ বসেছে।"
+        },
+        {
+            id: 67,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody wants friends.",
+            answer: "<b>There is nobody but</b> wants friends. (অথবা: <b>Nobody</b> wants <b>foes</b>.)",
+            bn: "এমন কেউ নেই যে বন্ধু চায় না।",
+            ex: "<strong>Everybody ➔ There is nobody but:</strong> <b>Everybody</b> তুলে দিয়ে <b>There is nobody but</b> + বাকি অংশ (অথবা <i>Nobody</i> + বিপরীত শব্দ <i>foes</i>) বসেছে।"
+        },
+        {
+            id: 68,
+            ruleId: "R1",
+            target: "Negative",
+            question: "He is a rich man.",
+            answer: "He is <b>not a poor</b> man.",
+            bn: "সে একজন গরিব লোক নয়।",
+            ex: "<strong>না-বোধক + বিপরীত শব্দ:</strong> <b>is</b>-এর পরে <b>not</b> এবং <i>rich</i>-এর বিপরীত শব্দ <b>poor</b> বসেছে।"
+        },
+        {
+            id: 69,
+            ruleId: "R5",
+            target: "Negative",
+            question: "He is always on time.",
+            answer: "He is <b>never late</b>.",
+            bn: "সে কখনো দেরি করে না।",
+            ex: "<strong>Always ↔ Never:</strong> <b>always</b>-এর বদলে <b>never</b> এবং <i>on time</i>-এর বিপরীত শব্দ <b>late</b> বসেছে।"
+        },
+        {
+            id: 70,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Everybody wants friend.",
+            answer: "<b>There is nobody but</b> wants friend.",
+            bn: "এমন কেউ নেই যে বন্ধু চায় না।",
+            ex: "<strong>Everybody ➔ There is nobody but:</strong> <b>Everybody</b>-এর পরিবর্তে <b>There is nobody but</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 71,
+            ruleId: "R1",
+            target: "Affirmative",
+            question: "He did not live long.",
+            answer: "He lived a <b>short life</b>.",
+            bn: "সে স্বল্পায়ু জীবনযাপন করেছিল।",
+            ex: "<strong>উল্টো নিয়ম:</strong> <b>did not</b> তুলে দিয়ে Past Tense (<b>lived</b>) এবং <i>long</i>-এর বিপরীত ভাব হিসেবে <b>a short life</b> বসেছে।"
+        },
+        {
+            id: 72,
+            ruleId: "R2",
+            target: "Negative",
+            question: "Every rose has a thorn.",
+            answer: "<b>There is no</b> rose <b>without</b> a thorn.",
+            bn: "কাঁটা ছাড়া কোনো গোলাপ নেই।",
+            ex: "<strong>Every + Noun + has:</strong> <b>Every</b>-এর বদলে <b>There is no</b> + Noun (<i>rose</i>) এবং <b>has</b> তুলে দিয়ে <b>without</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 73,
+            ruleId: "R5",
+            target: "Negative",
+            question: "He was always punctual.",
+            answer: "He was <b>never late</b>.",
+            bn: "সে কখনো দেরি করত না।",
+            ex: "<strong>Always ↔ Never:</strong> <b>always</b>-এর বদলে <b>never</b> এবং <i>punctual</i>-এর বিপরীত শব্দ <b>late</b> বসেছে।"
+        },
+        {
+            id: 74,
+            ruleId: "R3",
+            target: "Negative",
+            question: "Only God can help us.",
+            answer: "<b>None but</b> God can help us.",
+            bn: "ঈশ্বর ছাড়া আর কেউ আমাদের সাহায্য করতে পারেন না।",
+            ex: "<strong>Only / Alone (ব্যক্তি/সৃষ্টিকর্তা):</strong> সৃষ্টিকর্তার আগে থাকা <b>Only</b> তুলে দিয়ে <b>None but</b> বসানো হয়েছে।"
+        },
+        {
+            id: 75,
+            ruleId: "R4",
+            target: "Affirmative",
+            question: "No one can escape his destiny.",
+            answer: "<b>Everyone must</b> resign himself to his destiny. (অথবা: <b>Everyone must submit</b> to his destiny.)",
+            bn: "প্রত্যেককেই তার ভাগ্যের কাছে নতি স্বীকার করতে হবে।",
+            ex: "<strong>উল্টো নিয়ম (No one can escape ➔ Everyone must):</strong> <b>No one</b> বদলে <b>Everyone</b>, <i>can</i> বদলে <b>must</b> এবং <i>escape</i>-এর বিপরীত ভাব হিসেবে <b>resign/submit to</b> বসেছে।"
+        },
+        {
+            id: 76,
+            ruleId: "R7",
+            target: "Negative",
+            question: "Gold is softer than copper.",
+            answer: "Copper is <b>not as soft as</b> gold.",
+            bn: "তামা সোনার মতো নরম নয়।",
+            ex: "<strong>Comparative ➔ Positive (Negative):</strong> শেষের Subject (<i>Copper</i>) সামনে এনে Verb + <b>not as + Positive (soft) + as</b> + ১ম Subject বসেছে।"
+        },
+        {
+            id: 77,
+            ruleId: "R4",
+            target: "Negative",
+            question: "You must respect your parents.",
+            answer: "You <b>cannot but</b> respect your parents. (অথবা: You <b>cannot help respecting</b> your parents.)",
+            bn: "তুমি তোমার বাবা-মাকে সম্মান না করে পারো না।",
+            ex: "<strong>Must / Have to:</strong> <b>must</b> তুলে দিয়ে <b>cannot but + V1 (respect)</b> অথবা <b>cannot help + V+ing (respecting)</b> বসেছে।"
+        },
+        {
+            id: 78,
+            ruleId: "R6",
+            target: "Negative",
+            question: "As soon as I reached home, it rained heavily.",
+            answer: "<b>No sooner had</b> I <b>reached</b> home <b>than</b> it rained heavily.",
+            bn: "আমি বাড়ি পৌঁছাতে না পৌঁছাতেই মুষলধারে বৃষ্টি নামল।",
+            ex: "<strong>As soon as ➔ No sooner had:</strong> <b>As soon as</b> তুলে দিয়ে <b>No sooner had</b> + Sub + <b>V3 (reached)</b> + কমা উঠে <b>than</b> + বাকি অংশ বসেছে।"
+        },
+        {
+            id: 79,
+            ruleId: "R7",
+            target: "Negative",
+            question: "To err is human.",
+            answer: "<b>Isn't</b> to err human?",
+            bn: "মানুষ মাত্রই কি ভুল হয় না?",
+            ex: "<strong>চিরন্তন সত্য / প্রবাদ:</strong> চিরন্তন সত্য বাক্যকে Negative-Interrogative করতে হয়। <b>is</b>-এর সাথে <i>n't</i> যুক্ত করে শুরুতে <b>Isn't</b> এবং শেষে <b>?</b> বসেছে।"
+        }
+
+
+
+            ];
+            // ===== DATABASE END =====
+
+            // =================================================================
+            // 4. STATE, BOOKMARKS & NON-REPEATING RANDOM SHUFFLE POOL
+            // =================================================================
+            let bookmarks = [];
+            try {
+                const rawBm = safeGet(BM_KEY);
+                if (rawBm) {
+                    const parsed = JSON.parse(rawBm);
+                    if (Array.isArray(parsed)) bookmarks = parsed;
+                }
+            } catch (e) {
+                bookmarks = [];
+            }
+
+            // Smart non-repeating shuffle pool for Tab 3 (Random Self-Test)
+            const randomPool = {
+                order: [],
+                cursor: -1,
+                currentItem: null
+            };
+
+            function refillRandomPool(lastShownId) {
+                const ids = affNegData.map(function (q) { return q.id; });
+                for (let i = ids.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = ids[i];
+                    ids[i] = ids[j];
+                    ids[j] = tmp;
+                }
+                // Prevent exact back-to-back repeat across pool boundary
+                if (ids.length > 1 && lastShownId !== null && ids[0] === lastShownId) {
+                    const swapIdx = Math.floor(Math.random() * (ids.length - 1)) + 1;
+                    const tmp = ids[0];
+                    ids[0] = ids[swapIdx];
+                    ids[swapIdx] = tmp;
+                }
+                randomPool.order = ids;
+                randomPool.cursor = 0;
+            }
+
+            function pickNextRandomQuestion() {
+                if (affNegData.length === 0) {
+                    randomPool.currentItem = null;
+                    return null;
+                }
+                const prevId = randomPool.currentItem ? randomPool.currentItem.id : null;
+                if (randomPool.order.length !== affNegData.length || randomPool.cursor < 0 || randomPool.cursor >= randomPool.order.length - 1) {
+                    refillRandomPool(prevId);
+                } else {
+                    randomPool.cursor += 1;
+                }
+                const targetId = randomPool.order[randomPool.cursor];
+                randomPool.currentItem = affNegData.find(function (q) { return q.id === targetId; }) || affNegData[0];
+                return randomPool.currentItem;
+            }
+
+            const state = {
+                tab: "rules",          // 'rules' | 'all' | 'random' | 'bookmarks'
+                activeRuleId: null,    // e.g. 'R1' when inside Rule Detail View
+                searchQuery: "",
+                revealAll: false,
+                rulesScrollTop: 0
+            };
+
+            const topHeader = document.getElementById("topHeader");
+            const mainView = document.getElementById("mainView");
+            const totalCountPill = document.getElementById("totalCountPill");
+            const dockBmBadge = document.getElementById("dockBmBadge");
+
+            function updateCounters() {
+                totalCountPill.textContent = toBn(affNegData.length) + "টি প্রশ্ন";
+                if (bookmarks.length > 0) {
+                    dockBmBadge.textContent = toBn(bookmarks.length);
+                    dockBmBadge.classList.add("show");
+                } else {
+                    dockBmBadge.classList.remove("show");
+                }
+            }
+
+            function syncDock(tabName) {
+                document.querySelectorAll(".dock-tab").forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+            }
+
+            // =================================================================
+            // 5. QUESTION CARD BUILDER (ZERO RULE CLUES BEFORE TAP)
+            // =================================================================
+            function buildQuestionCardHTML(item, isRandomHero) {
+                const isSaved = bookmarks.indexOf(item.id) !== -1;
+                const rule = ruleMap[item.ruleId];
+                const pillLabel = rule ? (rule.id + " • " + rule.title) : item.ruleId;
+                const openCls = (!isRandomHero && state.revealAll) ? " open" : "";
+                const heroCls = isRandomHero ? " random-hero" : "";
+
+                return (
+                    '<article class="q-card' + heroCls + openCls + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div class="q-main">' +
+                                '<span class="q-id">#' + item.id + '</span>' +
+                                '<span>' + item.question + '</span>' +
+                                '<span class="q-target qt-' + item.target + '">(' + item.target + ')</span>' +
+                            '</div>' +
+                            '<button type="button" class="bm-btn' + (isSaved ? ' saved' : '') + '" data-bm-id="' + item.id + '" aria-label="বুকমার্ক">' +
+                                (isSaved ? '★' : '☆') +
+                            '</button>' +
+                        '</div>' +
+
+                        (isRandomHero
+                            ? '<button type="button" class="reveal-single-btn" data-action="reveal-random">👁️ উত্তর দেখুন</button>'
+                            : '<div class="tap-prompt">👆 উত্তর ও রুল দেখতে ট্যাপ করুন</div>') +
+
+                        '<div class="ans-drawer">' +
+                            '<button type="button" class="rule-pill-btn" data-jump-rule="' + item.ruleId + '" title="এই রুলটি দেখুন">⚡ ' + pillLabel + '</button>' +
+                            '<div class="ans-box">' +
+                                '<span class="ans-tag">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="bn-line">🇧🇩 ' + item.bn + '</div>' +
+                            '<div class="ex-box">💡 <strong>ব্যাখ্যা:</strong> ' + item.ex + '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHome(restoreScroll) {
+                state.activeRuleId = null;
+                topHeader.classList.remove("header-hidden");
+
+                let cardsHTML = "";
+                masterRules.forEach(function (rule) {
+                    const count = affNegData.filter(function (q) { return q.ruleId === rule.id; }).length;
+                    cardsHTML +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.id + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-top-row">' +
+                                    '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                    '<span class="r-count">' + toBn(count) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '</div>' +
+                            '<div class="formula-box">' + rule.formulaHTML + '</div>' +
+                        '</section>';
+                });
+
+                mainView.innerHTML =
+                    '<div class="legend-row">' +
+                        '<div class="legend-chips">' +
+                            '<span class="legend-chip lc-aff">Affirmative</span>' +
+                            '<span class="legend-chip lc-neg">Negative</span>' +
+                        '</div>' +
+                        '<span class="legend-hint">ট্যাপ করে বিস্তারিত ও প্রশ্ন দেখুন</span>' +
+                    '</div>' +
+                    '<div class="rules-grid">' + cardsHTML + '</div>';
+
+                mainView.scrollTop = restoreScroll ? state.rulesScrollTop : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                const rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.rulesScrollTop = mainView.scrollTop;
+                }
+                const prevScroll = mainView.scrollTop;
+                state.activeRuleId = ruleId;
+                topHeader.classList.remove("header-hidden");
+
+                const ruleQuestions = affNegData.filter(function (q) { return q.ruleId === ruleId; });
+
+                let html =
+                    '<div class="detail-bar">' +
+                        '<button type="button" class="back-btn" id="backRulesBtn">← ফিরে যান</button>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="detailRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-top-row">' +
+                                '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                '<span class="r-count">' + toBn(ruleQuestions.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                        '</div>' +
+                        '<div class="formula-box">' + rule.formulaHTML + '</div>' +
+                    '</section>' +
+
+                    /* Collapsed-by-default Details Drawer */
+                    '<button type="button" class="note-toggle-btn" id="noteToggleBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, N.B. ও Exam Tips দেখুন</span>' +
+                        '<span class="note-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="note-drawer" id="noteDrawer">' +
+                        rule.detailsHTML +
+                    '</div>' +
+
+                    '<div class="section-heading">' +
+                        '<h3>📝 এই রুলের প্র্যাকটিস প্রশ্ন</h3>' +
+                        '<span>' + toBn(ruleQuestions.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (ruleQuestions.length === 0) {
+                    html += '<div class="empty-state"><span class="empty-emoji">📭</span>এই রুলের ডাটাবেজে এখনো কোনো প্রশ্ন যুক্ত করা হয়নি।</div>';
+                } else {
+                    ruleQuestions.forEach(function (q) {
+                        html += buildQuestionCardHTML(q, false);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllQuestionsTab(keepScroll) {
+                state.activeRuleId = null;
+                const prevScroll = mainView.scrollTop;
+                topHeader.classList.remove("header-hidden");
+
+                const html =
+                    '<div class="search-wrap">' +
+                        '<span class="search-icon">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<input type="text" class="search-input" id="allSearchInput" placeholder="ইংরেজি প্রশ্ন, উত্তর বা বাংলা অর্থ খুঁজুন..." value="' + state.searchQuery.replace(/"/g, "&quot;") + '">' +
+                        '<button type="button" class="search-clear' + (state.searchQuery ? ' show' : '') + '" id="searchClearBtn" aria-label="Clear">✕</button>' +
+                    '</div>' +
+                    '<div id="allListContainer"></div>';
+
+                mainView.innerHTML = html;
+                renderAllListOnly();
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllListOnly() {
+                const container = document.getElementById("allListContainer");
+                if (!container) return;
+
+                const qLower = state.searchQuery.trim().toLowerCase();
+                const filtered = affNegData.filter(function (item) {
+                    if (!qLower) return true;
+                    const plainAns = item.answer.replace(/<[^>]*>/g, "").toLowerCase();
+                    return (
+                        item.question.toLowerCase().indexOf(qLower) !== -1 ||
+                        plainAns.indexOf(qLower) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qLower) !== -1 ||
+                        String(item.id) === qLower
+                    );
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🔍</span>কোনো প্রশ্ন পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>';
+                    return;
+                }
+
+                let cards = "";
+                filtered.forEach(function (q) {
+                    cards += buildQuestionCardHTML(q, false);
+                });
+                container.innerHTML = cards;
+            }
+
+            function renderRandomQuizTab(forceNewQuestion) {
+                state.activeRuleId = null;
+                topHeader.classList.remove("header-hidden");
+
+                if (affNegData.length === 0) {
+                    mainView.innerHTML = '<div class="empty-state"><span class="empty-emoji">📭</span>ডাটাবেজে কোনো প্রশ্ন নেই।</div>';
+                    return;
+                }
+
+                if (forceNewQuestion || !randomPool.currentItem) {
+                    pickNextRandomQuestion();
+                }
+
+                const item = randomPool.currentItem;
+                const progressText = "র‍্যান্ডম কুইজ • " + toBn(randomPool.cursor + 1) + " / " + toBn(affNegData.length);
+
+                mainView.innerHTML =
+                    '<div class="random-stage">' +
+                        '<div class="random-top-bar">' +
+                            '<span class="random-progress-pill">🎯 ' + progressText + '</span>' +
+                            '<span class="random-hint-text">নিজেকে যাচাই করুন</span>' +
+                        '</div>' +
+                        buildQuestionCardHTML(item, true) +
+                        '<button type="button" class="next-random-btn" id="nextRandomBtn">🎲 পরের র‍্যান্ডম প্রশ্ন</button>' +
+                    '</div>';
+
+                mainView.scrollTop = 0;
+            }
+
+            function renderBookmarksTab(keepScroll) {
+                state.activeRuleId = null;
+                const prevScroll = mainView.scrollTop;
+                topHeader.classList.remove("header-hidden");
+
+                const savedList = affNegData.filter(function (q) {
+                    return bookmarks.indexOf(q.id) !== -1;
+                });
+
+                let html =
+                    '<div class="section-heading">' +
+                        '<h3>⭐ বুকমার্ক করা প্রশ্ন</h3>' +
+                        '<span>' + toBn(savedList.length) + 'টি সেভ করা</span>' +
+                    '</div>';
+
+                if (savedList.length === 0) {
+                    html +=
+                        '<div class="empty-state">' +
+                            '<span class="empty-emoji">⭐</span>' +
+                            'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।<br>' +
+                            'গুরুত্বপূর্ণ বা কঠিন প্রশ্নগুলো সেভ করতে কার্ডের ☆ বাটনে ট্যাপ করুন।' +
+                        '</div>';
+                } else {
+                    savedList.forEach(function (q) {
+                        html += buildQuestionCardHTML(q, false);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderCurrentView(keepScroll) {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, Boolean(keepScroll));
+                    else renderRulesHome(false);
+                } else if (state.tab === "all") {
+                    renderAllQuestionsTab(Boolean(keepScroll));
+                } else if (state.tab === "random") {
+                    renderRandomQuizTab(false);
+                } else if (state.tab === "bookmarks") {
+                    renderBookmarksTab(Boolean(keepScroll));
+                }
+            }
+
+            // =================================================================
+            // 7. AUTO-HIDING FROSTED TOP HEADER ON SCROLL
+            // =================================================================
+            let lastScrollTop = 0;
+            mainView.addEventListener("scroll", function () {
+                const cur = mainView.scrollTop;
+                if (cur <= 30) {
+                    topHeader.classList.remove("header-hidden");
+                } else if (cur > lastScrollTop + 8 && cur > 56) {
+                    topHeader.classList.add("header-hidden");
+                } else if (cur < lastScrollTop - 6) {
+                    topHeader.classList.remove("header-hidden");
+                }
+                lastScrollTop = cur;
+            }, { passive: true });
+
+            // =================================================================
+            // 8. DELEGATED EVENT HANDLERS
+            // =================================================================
+            mainView.addEventListener("click", function (e) {
+                const target = e.target;
+
+                // Back to Rules Home / previous tab
+                if (target.closest("#backRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHome(true);
+                    else renderCurrentView(false);
+                    return;
+                }
+
+                // Reveal All inside Rule Detail
+                if (target.closest("#detailRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+
+                // Next Random Question Button
+                if (target.closest("#nextRandomBtn")) {
+                    renderRandomQuizTab(true);
+                    return;
+                }
+
+                // Reveal Answer Button inside Random Hero Card
+                const revBtn = target.closest("[data-action='reveal-random']");
+                if (revBtn) {
+                    e.stopPropagation();
+                    const card = revBtn.closest(".q-card");
+                    if (card) card.classList.add("open");
+                    return;
+                }
+
+                // Collapsible Rule Details Drawer Toggle
+                const noteBtn = target.closest("#noteToggleBtn");
+                if (noteBtn) {
+                    const drawer = document.getElementById("noteDrawer");
+                    if (drawer) {
+                        const isOpen = drawer.classList.toggle("open");
+                        noteBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Clear Search Input
+                if (target.closest("#searchClearBtn")) {
+                    state.searchQuery = "";
+                    const inp = document.getElementById("allSearchInput");
+                    const clr = document.getElementById("searchClearBtn");
+                    if (inp) { inp.value = ""; inp.focus(); }
+                    if (clr) clr.classList.remove("show");
+                    renderAllListOnly();
+                    return;
+                }
+
+                // Bookmark Star Toggle
+                const bmBtn = target.closest(".bm-btn");
+                if (bmBtn) {
+                    e.stopPropagation();
+                    const qid = Number(bmBtn.getAttribute("data-bm-id"));
+                    const idx = bookmarks.indexOf(qid);
+
+                    if (idx !== -1) {
+                        bookmarks.splice(idx, 1);
+                        bmBtn.classList.remove("saved");
+                        bmBtn.textContent = "☆";
+                    } else {
+                        bookmarks.push(qid);
+                        bmBtn.classList.add("saved");
+                        bmBtn.textContent = "★";
+                    }
+                    safeSet(BM_KEY, JSON.stringify(bookmarks));
+                    updateCounters();
+
+                    if (state.tab === "bookmarks" && !state.activeRuleId) {
+                        renderBookmarksTab(true);
+                    }
+                    return;
+                }
+
+                // Jump to Rule Detail from Purple Rule Badge Pill
+                const jumpPill = target.closest(".rule-pill-btn");
+                if (jumpPill) {
+                    e.stopPropagation();
+                    const rId = jumpPill.getAttribute("data-jump-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Open Rule Detail from Compact Rule Card on Home
+                const ruleCard = target.closest(".rule-card.clickable");
+                if (ruleCard) {
+                    const rId = ruleCard.getAttribute("data-open-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Allow text selection inside answer/explanation without closing card
+                if (target.closest(".ex-box") || target.closest(".ans-box")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Toggle Question Card Answer Panel
+                const qCard = target.closest(".q-card");
+                if (qCard) {
+                    qCard.classList.toggle("open");
+                }
+            });
+
+            // Live Search Input Handler
+            mainView.addEventListener("input", function (e) {
+                if (e.target && e.target.id === "allSearchInput") {
+                    state.searchQuery = e.target.value;
+                    const clr = document.getElementById("searchClearBtn");
+                    if (clr) clr.classList.toggle("show", state.searchQuery.length > 0);
+                    renderAllListOnly();
+                }
+            });
+
+            // Floating 4-Tab Liquid Glass Dock Navigation
+            document.querySelector(".liquid-dock").addEventListener("click", function (e) {
+                const tabBtn = e.target.closest(".dock-tab");
+                if (!tabBtn) return;
+
+                const nextTab = tabBtn.getAttribute("data-tab");
+
+                // If already on Random tab and user taps Random again -> load new random question immediately
+                if (nextTab === "random" && state.tab === "random" && !state.activeRuleId) {
+                    renderRandomQuizTab(true);
+                    return;
+                }
+
+                state.tab = nextTab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                syncDock(nextTab);
+
+                if (nextTab === "random") {
+                    renderRandomQuizTab(true);
+                } else {
+                    renderCurrentView(false);
+                }
+            });
+
+            // =================================================================
+            // 9. INITIALIZE APPLICATION
+            // =================================================================
+            function init() {
+                updateCounters();
+                renderRulesHome(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

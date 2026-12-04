@@ -1,0 +1,3071 @@
+<!DOCTYPE html>
+<html lang="bn" style="background-color:#0f172a;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Narration | iOS Master Rules &amp; Practice</title>
+    <style>
+        /* =====================================================================
+           1. EYE-CARE DARK SLATE & iOS 18 LIQUID GLASS DESIGN TOKENS
+              100% Offline • Zero External CDNs / Fonts / Libraries
+           ===================================================================== */
+        :root {
+            --bg-page: #0f172a;
+            --bg-surface: #1e293b;
+            --bg-glass: rgba(30, 41, 59, 0.72);
+            --bg-glass-hover: rgba(38, 52, 74, 0.85);
+            --bg-glass-open: rgba(34, 48, 70, 0.92);
+            --bg-formula: rgba(15, 23, 42, 0.76);
+
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --border-specular: rgba(255, 255, 255, 0.14);
+            --border-active: rgba(129, 140, 248, 0.45);
+
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+
+            /* Accents */
+            --c-indigo: #818cf8;
+            --c-indigo-solid: #6366f1;
+            --bg-indigo: rgba(129, 140, 248, 0.15);
+            --bd-indigo: rgba(129, 140, 248, 0.36);
+
+            --c-emerald: #34d399;
+            --bg-emerald: rgba(52, 211, 153, 0.14);
+            --bd-emerald: rgba(52, 211, 153, 0.34);
+
+            --c-amber: #fbbf24;
+            --bg-amber: rgba(251, 191, 36, 0.13);
+            --bd-amber: rgba(251, 191, 36, 0.36);
+
+            --c-sky: #38bdf8;
+            --bg-sky: rgba(56, 189, 248, 0.14);
+            --bd-sky: rgba(56, 189, 248, 0.34);
+
+            --c-rose: #fb7185;
+            --bg-rose: rgba(251, 113, 133, 0.14);
+            --bd-rose: rgba(251, 113, 133, 0.34);
+
+            --spring: cubic-bezier(0.22, 1, 0.36, 1);
+            --header-h: 66px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", Arial, sans-serif;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.10), transparent 44%),
+                radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.08), transparent 44%),
+                var(--bg-page);
+        }
+
+        /* =====================================================================
+           2. APP SHELL, AUTO-HIDING LIQUID GLASS HEADER & SCROLL VIEWPORT
+           ===================================================================== */
+        .app-shell {
+            width: 100%;
+            max-width: 720px;
+            height: 100vh;
+            height: 100dvh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateY(0);
+            width: 100%;
+            max-width: 720px;
+            min-height: var(--header-h);
+            padding: 11px 16px;
+            z-index: 80;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-bottom: 1px solid var(--border-hairline);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28), inset 0 1px 0 var(--border-specular);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transition: transform 0.3s var(--spring), opacity 0.24s ease;
+        }
+
+        .top-header.header-hidden {
+            transform: translateX(-50%) translateY(-118%);
+            opacity: 0.3;
+        }
+
+        .header-titles {
+            min-width: 0;
+        }
+        .header-titles h1 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+        .header-titles p {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .header-pill {
+            flex-shrink: 0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--bg-indigo);
+            border: 1px solid var(--bd-indigo);
+            color: #c7d2fe;
+            font-size: 0.74rem;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: calc(var(--header-h) + 14px) 14px 116px 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .scroll-view::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* =====================================================================
+           3. MASTER RULES HOME (VERTICAL STACK OF COMPACT FORMULA CARDS)
+           ===================================================================== */
+        .legend-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 13px;
+            padding: 0 2px;
+        }
+        .legend-chips {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .legend-chip {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .lc-ind { background: var(--bg-sky); color: var(--c-sky); border: 1px solid var(--bd-sky); }
+        .lc-dir { background: var(--bg-emerald); color: var(--c-emerald); border: 1px solid var(--bd-emerald); }
+        .legend-hint {
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+        }
+
+        .rules-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .rule-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--border-hairline);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24), inset 0 1px 0 var(--border-specular);
+            transition: transform 0.18s var(--spring), border-color 0.2s ease, background 0.2s ease;
+        }
+        .rule-card.clickable {
+            cursor: pointer;
+        }
+        .rule-card.clickable:active {
+            transform: scale(0.984);
+        }
+        .rule-card.clickable:hover {
+            background: var(--bg-glass-hover);
+            border-color: var(--border-active);
+        }
+
+        .rule-head {
+            padding: 13px 15px 8px 15px;
+        }
+        .rule-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 7px;
+        }
+
+        .r-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        }
+        .rb-1 { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .rb-2 { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+        .rb-3 { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .rb-4 { background: linear-gradient(135deg, #10b981, #059669); }
+        .rb-5 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+        .rb-6 { background: linear-gradient(135deg, #ec4899, #db2777); }
+        .rb-7 { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .rb-8 { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+
+        .r-count {
+            font-size: 0.71rem;
+            font-weight: 700;
+            color: var(--c-sky);
+            background: var(--bg-sky);
+            border: 1px solid var(--bd-sky);
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .rule-title {
+            font-size: 0.97rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.38;
+        }
+
+        .formula-chip {
+            margin: 6px 13px 13px 13px;
+            padding: 10px 12px;
+            background: var(--bg-formula);
+            border: 1px solid var(--border-hairline);
+            border-left: 3.5px solid var(--c-indigo);
+            border-radius: 14px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            line-height: 1.54;
+            color: #e2e8f0;
+            word-break: break-word;
+        }
+        .hl-ind { color: var(--c-indigo); font-weight: 800; }
+        .hl-em  { color: var(--c-emerald); font-weight: 800; }
+        .hl-sky { color: var(--c-sky); font-weight: 800; }
+        .hl-amb { color: var(--c-amber); font-weight: 800; }
+        .hl-ro  { color: var(--c-rose); font-weight: 800; }
+
+        /* =====================================================================
+           4. RULE DETAIL VIEW & COLLAPSIBLE NOTE DRAWER (COLLAPSED BY DEFAULT)
+           ===================================================================== */
+        .detail-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 15px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-sky);
+            background: var(--bg-sky);
+            color: var(--c-sky);
+            font-size: 0.83rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring);
+        }
+        .back-btn:active { transform: scale(0.93); }
+
+        .reveal-all-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.77rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.16s var(--spring), background 0.16s ease;
+        }
+        .reveal-all-btn:active { transform: scale(0.93); }
+        .reveal-all-btn.active {
+            background: var(--c-rose);
+            border-color: var(--c-rose);
+            color: #ffffff;
+        }
+
+        .note-toggle-btn {
+            width: 100%;
+            padding: 13px 15px;
+            margin: 12px 0;
+            border-radius: 16px;
+            background: var(--bg-amber);
+            border: 1px dashed var(--bd-amber);
+            color: var(--c-amber);
+            font-size: 0.84rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: background 0.18s ease, transform 0.16s var(--spring);
+        }
+        .note-toggle-btn:active { transform: scale(0.985); }
+        .note-toggle-btn.open {
+            background: rgba(251, 191, 36, 0.17);
+            border-style: solid;
+            margin-bottom: 8px;
+        }
+        .note-chevron {
+            flex-shrink: 0;
+            font-size: 0.95rem;
+            transition: transform 0.24s var(--spring);
+        }
+        .note-toggle-btn.open .note-chevron {
+            transform: rotate(180deg);
+        }
+
+        .note-drawer {
+            display: none;
+            margin-bottom: 16px;
+            padding: 15px 15px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.10), rgba(30, 41, 59, 0.95));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--bd-amber);
+            border-left: 4px solid var(--c-amber);
+            color: #fef3c7;
+            font-size: 0.84rem;
+            line-height: 1.64;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+        .note-drawer.open {
+            display: block;
+        }
+        .note-drawer p {
+            margin-bottom: 9px;
+        }
+        .note-drawer p:last-child {
+            margin-bottom: 0;
+        }
+        .note-drawer strong {
+            color: #fde047;
+        }
+
+        .mini-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 0.78rem;
+            background: rgba(15, 23, 42, 0.72);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-hairline);
+        }
+        .mini-table th, .mini-table td {
+            padding: 7px 9px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+        .mini-table th {
+            background: rgba(99, 102, 241, 0.22);
+            color: #c7d2fe;
+            font-weight: 800;
+        }
+        .mini-table td {
+            color: #e2e8f0;
+        }
+        .mini-table tr:last-child td {
+            border-bottom: none;
+        }
+        .mini-table b {
+            color: var(--c-emerald);
+        }
+
+        .nb-box {
+            margin-top: 9px;
+            padding: 9px 11px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.68);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            color: #e2e8f0;
+            font-size: 0.81rem;
+            line-height: 1.56;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 4px 2px 10px 2px;
+        }
+        .section-heading h3 {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .section-heading span {
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        /* =====================================================================
+           5. ALL QUESTIONS TAB: SEARCH BAR & TARGET FILTER CHIPS
+           ===================================================================== */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 11px;
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            display: flex;
+        }
+        .search-input {
+            width: 100%;
+            padding: 12px 40px 12px 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            color: var(--text-primary);
+            font-size: 0.89rem;
+            font-family: inherit;
+            outline: none;
+            box-shadow: inset 0 1px 0 var(--border-specular);
+            transition: border-color 0.2s ease;
+        }
+        .search-input:focus {
+            border-color: var(--c-indigo);
+        }
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(148, 163, 184, 0.22);
+            color: var(--text-primary);
+            font-size: 0.78rem;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .search-clear.show {
+            display: flex;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .filter-chip {
+            padding: 7px 13px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-hairline);
+            cursor: pointer;
+            transition: transform 0.15s var(--spring), background 0.15s ease, color 0.15s ease;
+        }
+        .filter-chip:active { transform: scale(0.93); }
+        .filter-chip.active-all {
+            background: var(--c-indigo-solid);
+            color: #ffffff;
+            border-color: var(--c-indigo);
+        }
+        .filter-chip.active-Indirect {
+            background: var(--c-sky);
+            color: #0f172a;
+            border-color: var(--c-sky);
+        }
+        .filter-chip.active-Direct {
+            background: var(--c-emerald);
+            color: #0f172a;
+            border-color: var(--c-emerald);
+        }
+
+        /* =====================================================================
+           6. SELF-TESTING QUESTION CARDS (ZERO RULE CLUES BEFORE TAP)
+           ===================================================================== */
+        .q-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--border-hairline);
+            border-radius: 20px;
+            padding: 15px 15px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22), inset 0 1px 0 var(--border-specular);
+            transition: transform 0.18s var(--spring), background 0.18s ease, border-color 0.18s ease;
+        }
+        .q-card:active {
+            transform: scale(0.986);
+        }
+        .q-card.open {
+            background: var(--bg-glass-open);
+            border-color: rgba(129, 140, 248, 0.42);
+        }
+
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .q-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 7px;
+            flex-wrap: wrap;
+        }
+        .q-num {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--c-indigo);
+        }
+        .q-target {
+            display: inline-block;
+            padding: 2px 9px;
+            border-radius: 999px;
+            font-size: 0.71rem;
+            font-weight: 800;
+        }
+        .qt-Indirect {
+            background: var(--bg-sky);
+            color: var(--c-sky);
+            border: 1px solid var(--bd-sky);
+        }
+        .qt-Direct {
+            background: var(--bg-emerald);
+            color: var(--c-emerald);
+            border: 1px solid var(--bd-emerald);
+        }
+
+        .q-text {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.56;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .bm-btn {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border-hairline);
+            background: rgba(15, 23, 42, 0.55);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.18s var(--spring), color 0.18s ease, background 0.18s ease;
+        }
+        .bm-btn:active { transform: scale(0.84); }
+        .bm-btn.saved {
+            color: var(--c-amber);
+            background: var(--bg-amber);
+            border-color: var(--bd-amber);
+        }
+
+        .tap-hint {
+            margin-top: 10px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 500;
+        }
+        .q-card.open .tap-hint {
+            display: none;
+        }
+
+        /* Revealed Answer Panel */
+        .ans-drawer {
+            display: none;
+            margin-top: 13px;
+            padding-top: 13px;
+            border-top: 1px solid var(--border-hairline);
+        }
+        .q-card.open .ans-drawer {
+            display: block;
+            animation: fadeSlide 0.22s var(--spring);
+        }
+
+        .rule-pill-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: var(--bg-indigo);
+            border: 1px solid var(--bd-indigo);
+            color: #c7d2fe;
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .rule-pill-btn:active { transform: scale(0.93); }
+
+        .ans-box {
+            padding: 12px 14px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.84);
+            border: 1px solid var(--border-hairline);
+            border-left: 4px solid var(--c-emerald);
+            font-size: 0.97rem;
+            font-weight: 600;
+            line-height: 1.54;
+            color: var(--text-primary);
+        }
+        .ans-box b {
+            color: var(--c-emerald);
+            font-weight: 800;
+        }
+        .ans-tag {
+            display: block;
+            font-size: 0.67rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 3px;
+        }
+
+        .bn-line {
+            margin-top: 10px;
+            font-size: 0.89rem;
+            font-weight: 600;
+            color: #6ee7b7;
+            line-height: 1.5;
+        }
+
+        .ex-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.66);
+            border-left: 3px solid var(--c-indigo);
+            font-size: 0.84rem;
+            line-height: 1.58;
+            color: #cbd5e1;
+        }
+        .ex-box strong { color: var(--c-amber); }
+        .ex-box b { color: var(--c-sky); }
+
+        /* =====================================================================
+           7. DEDICATED RANDOM QUIZ TAB (SINGLE-CARD SELF-TEST MODE)
+           ===================================================================== */
+        .random-stage {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .random-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .random-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: var(--bg-indigo);
+            border: 1px solid var(--bd-indigo);
+            color: #c7d2fe;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+        .reshuffle-mini-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-glass);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring), color 0.15s ease;
+        }
+        .reshuffle-mini-btn:active { transform: scale(0.92); color: var(--text-primary); }
+
+        .q-card.random-hero {
+            padding: 20px 18px;
+            border-radius: 24px;
+            margin-bottom: 0;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34), inset 0 1px 0 var(--border-specular);
+        }
+        .q-card.random-hero .q-text {
+            font-size: 1.1rem;
+            line-height: 1.62;
+        }
+
+        .toggle-reveal-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 15px;
+            border: 1px solid var(--bd-amber);
+            background: var(--bg-amber);
+            color: var(--c-amber);
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.16s var(--spring), background 0.18s ease;
+        }
+        .toggle-reveal-btn:active { transform: scale(0.97); }
+        .q-card.open .toggle-reveal-btn {
+            background: rgba(148, 163, 184, 0.14);
+            border-color: var(--border-hairline);
+            color: var(--text-secondary);
+        }
+
+        .next-random-btn {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(135deg, #6366f1 0%, #818cf8 55%, #38bdf8 100%);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 28px rgba(99, 102, 241, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+            transition: transform 0.18s var(--spring), filter 0.18s ease;
+        }
+        .next-random-btn:active {
+            transform: scale(0.96);
+            filter: brightness(0.95);
+        }
+
+        /* =====================================================================
+           8. BOOKMARKS CLEAR BUTTON, EMPTY STATE & CUSTOM CONFIRM MODAL
+           ===================================================================== */
+        .clear-bm-btn {
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--bd-rose);
+            background: var(--bg-rose);
+            color: var(--c-rose);
+            font-size: 0.74rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .clear-bm-btn:active { transform: scale(0.93); }
+
+        .empty-state {
+            text-align: center;
+            padding: 54px 20px;
+            color: var(--text-secondary);
+            font-size: 0.89rem;
+            line-height: 1.65;
+        }
+        .empty-state .empty-emoji {
+            font-size: 2.1rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* Custom In-App Confirmation Modal (No browser confirm/alert) */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(2, 6, 23, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-backdrop.show {
+            display: flex;
+            animation: fadeSlide 0.2s var(--spring);
+        }
+        .modal-card {
+            width: 100%;
+            max-width: 340px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-specular);
+            border-radius: 22px;
+            padding: 20px 18px 16px 18px;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+            text-align: center;
+        }
+        .modal-card h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .modal-card p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .modal-btn {
+            flex: 1;
+            padding: 11px 12px;
+            border-radius: 14px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.15s var(--spring);
+        }
+        .modal-btn:active { transform: scale(0.95); }
+        .modal-cancel {
+            background: rgba(148, 163, 184, 0.16);
+            color: var(--text-primary);
+        }
+        .modal-confirm {
+            background: var(--c-rose);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           9. FLOATING 4-TAB iOS 18 LIQUID GLASS BOTTOM DOCK
+           ===================================================================== */
+        .liquid-dock {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 20px);
+            max-width: 480px;
+            height: 66px;
+            padding: 6px;
+            border-radius: 34px;
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.74) 0%, rgba(15, 23, 42, 0.90) 100%);
+            backdrop-filter: blur(20px) saturate(190%);
+            -webkit-backdrop-filter: blur(20px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            z-index: 900;
+        }
+        .dock-tab {
+            position: relative;
+            flex: 1;
+            height: 100%;
+            border: none;
+            background: transparent;
+            border-radius: 28px;
+            color: rgba(241, 245, 249, 0.58);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: all 0.22s var(--spring);
+        }
+        .dock-tab svg {
+            width: 20px;
+            height: 20px;
+        }
+        .dock-tab span {
+            font-size: 0.64rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .dock-tab:active {
+            transform: scale(0.92);
+        }
+        .dock-tab.active {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .dock-tab.active svg {
+            color: var(--c-indigo);
+        }
+
+        .dock-badge {
+            position: absolute;
+            top: 4px;
+            right: 14%;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: var(--c-amber);
+            color: #0f172a;
+            font-size: 0.63rem;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.45);
+        }
+        .dock-badge.show {
+            display: inline-flex;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body style="background-color:#0f172a;">
+    <div class="app-shell">
+
+        <!-- Auto-Hiding iOS 18 Liquid Glass Top Header -->
+        <header class="top-header" id="topHeader">
+            <div class="header-titles">
+                <h1>Narration</h1>
+                <p>মাস্টার রুলস ও প্র্যাকটিস</p>
+            </div>
+            <div class="header-pill" id="headerCountPill">১৬টি প্রশ্ন</div>
+        </header>
+
+        <!-- Main Scrollable Viewport -->
+        <main class="scroll-view" id="mainView"></main>
+
+        <!-- Floating 4-Tab iOS 18 Liquid Glass Bottom Dock -->
+        <nav class="liquid-dock" aria-label="Main Navigation">
+            <button type="button" class="dock-tab active" data-tab="rules">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                </svg>
+                <span>মাস্টার রুলস</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="all">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"/>
+                    <line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+                <span>সব প্রশ্ন</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="random">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 3 21 3 21 8"/>
+                    <line x1="4" y1="20" x2="21" y2="3"/>
+                    <polyline points="21 16 21 21 16 21"/>
+                    <line x1="15" y1="15" x2="21" y2="21"/>
+                    <line x1="4" y1="4" x2="9" y2="9"/>
+                </svg>
+                <span>র‍্যান্ডম</span>
+            </button>
+
+            <button type="button" class="dock-tab" data-tab="bookmarks">
+                <span class="dock-badge" id="dockBmBadge">০</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span>বুকমার্ক</span>
+            </button>
+        </nav>
+
+        <!-- Custom Confirmation Modal for Clearing Bookmarks -->
+        <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-card">
+                <h4 id="modalTitle">সব বুকমার্ক মুছবেন?</h4>
+                <p>আপনার সেভ করা সব বুকমার্ক প্রশ্ন তালিকা থেকে মুছে যাবে। আপনি কি নিশ্চিত?</p>
+                <div class="modal-actions">
+                    <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">বাতিল</button>
+                    <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">হ্যাঁ, মুছুন</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // =================================================================
+            // 1. SAFE LOCALSTORAGE & BENGALI NUMERAL HELPERS
+            // =================================================================
+            const BM_KEY = "bilas_narration_bookmarks";
+            const memFallback = {};
+
+            function safeGet(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (e) {
+                    return Object.prototype.hasOwnProperty.call(memFallback, key) ? memFallback[key] : null;
+                }
+            }
+
+            function safeSet(key, val) {
+                memFallback[key] = val;
+                try {
+                    window.localStorage.setItem(key, val);
+                } catch (e) {}
+            }
+
+            function toBn(num) {
+                const digits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+                return String(num).replace(/\d/g, function (d) { return digits[Number(d)]; });
+            }
+
+            // =================================================================
+            // 2. ALL 8 MASTER RULES (R1–R8) WITH COMPLETE BENGALI NOTES
+            // =================================================================
+            const masterRules = [
+                {
+                    id: "R1",
+                    badgeClass: "rb-1",
+                    shortTitle: "বেসিক ও Assertive",
+                    title: "বেসিক ও Assertive (S-O-N, Tense ও সময়)",
+                    formulaHTML: "<span class='hl-ind'>said to ➔ told</span> | <span class='hl-sky'>\" \" ➔ that</span> | <span class='hl-em'>Tense ১ ধাপ Past</span>",
+                    detailsHTML:
+                        "<p><strong>১) Person পরিবর্তনের S-O-N সূত্র:</strong><br>" +
+                        "• <strong>1st Person</strong> (I, me, my, we, us, our) ➔ বাইরের <strong>S</strong>ubject অনুযায়ী।<br>" +
+                        "• <strong>2nd Person</strong> (you, your) ➔ বাইরের <strong>O</strong>bject অনুযায়ী।<br>" +
+                        "• <strong>3rd Person</strong> (he, she, it, they, নাম) ➔ <strong>N</strong>o Change (বদলাবে না)।</p>" +
+                        "<p><strong>২) Tense পরিবর্তনের মিনি-চার্ট (বাইরে Past থাকলে):</strong></p>" +
+                        "<table class='mini-table'><thead><tr><th>Direct</th><th>Indirect</th><th>Direct</th><th>Indirect</th></tr></thead><tbody>" +
+                        "<tr><td>V₁</td><td><b>V₂</b></td><td>will / shall</td><td><b>would</b></td></tr>" +
+                        "<tr><td>am / is / are</td><td><b>was / were</b></td><td>can</td><td><b>could</b></td></tr>" +
+                        "<tr><td>have / has</td><td><b>had</b></td><td>may</td><td><b>might</b></td></tr>" +
+                        "<tr><td>V₂</td><td><b>had + V₃</b></td><td>must</td><td><b>had to</b></td></tr>" +
+                        "<tr><td>was / were</td><td><b>had been</b></td><td>have/has to</td><td><b>had to</b></td></tr>" +
+                        "</tbody></table>" +
+                        "<p><strong>৩) সময় ও স্থানের শব্দ পরিবর্তন:</strong></p>" +
+                        "<table class='mini-table'><thead><tr><th>Direct</th><th>Indirect</th><th>Direct</th><th>Indirect</th></tr></thead><tbody>" +
+                        "<tr><td>now</td><td><b>then</b></td><td>yesterday</td><td><b>the previous day</b></td></tr>" +
+                        "<tr><td>today</td><td><b>that day</b></td><td>this</td><td><b>that</b></td></tr>" +
+                        "<tr><td>tomorrow</td><td><b>the next day</b></td><td>these</td><td><b>those</b></td></tr>" +
+                        "</tbody></table>"
+                },
+                {
+                    id: "R2",
+                    badgeClass: "rb-2",
+                    shortTitle: "Tense অপরিবর্তিত",
+                    title: "Tense অপরিবর্তিত (Present/Future ও চিরন্তন সত্য)",
+                    formulaHTML: "<span class='hl-sky'>says / will say</span> / <span class='hl-em'>চিরন্তন সত্য</span> ➔ <span class='hl-amb'>Tense বদলাবে না</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> Reporting Verb যদি <strong>Present</strong> (<em>say / says / has said</em>) অথবা <strong>Future</strong> (<em>will say</em>) হয়, তবে Reported Speech-এর <strong>Tense পরিবর্তন হয় না</strong>, শুধু প্রয়োজনমতো Person বদলায়।</p>" +
+                        "<p><strong>চিরন্তন সত্য / প্রবাদ / অভ্যাসগত সত্য:</strong> বাইরে <em>said</em> (Past) থাকলেও ভেতরের বাক্য চিরন্তন সত্য বা প্রবাদ হলে <strong>Tense অপরিবর্তিত থাকে</strong>।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong><br>• Azim said to me, \"The sun rises in the east.\" ➔ Azim told me that <strong>the sun rises</strong> in the east.<br>• He says to me, \"I go to school.\" ➔ He tells me that <strong>he goes</strong> to school.</div>"
+                },
+                {
+                    id: "R3",
+                    badgeClass: "rb-3",
+                    shortTitle: "Interrogative",
+                    title: "Interrogative (প্রশ্নবোধক বাক্য)",
+                    formulaHTML: "<span class='hl-ind'>said to ➔ asked</span> | <span class='hl-sky'>Aux ➔ if</span> | <span class='hl-em'>WH ➔ WH</span> | <span class='hl-ro'>? উঠে (.)</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> প্রশ্নবোধক বাক্য Indirect করার সময় সবসময় <strong>সাধারণ বাক্য (Sub + Verb)</strong> হয়ে যায় এবং শেষে <strong>?</strong> উঠে ফুলস্টপ (<strong>.</strong>) বসে।</p>" +
+                        "<p>• Auxiliary Verb দিয়ে শুরু হলে কমা উঠে <strong>if</strong> (বা <em>whether</em>) বসে।<br>" +
+                        "• WH-word (<em>what, where, when, why, how</em>) থাকলে <strong>ওই WH-word-ই</strong> বসে (আলাদা <em>if</em> বা <em>that</em> বসে না)।</p>" +
+                        "<div class='nb-box'><strong>Exam Tip:</strong> প্রশ্নবোধক বাক্যে <strong>do / does</strong> থাকলে তা উঠে মূল Verb-টি <strong>V₂</strong> হয়; আর <strong>did</strong> থাকলে তা উঠে <strong>had + V₃</strong> হয়।</div>"
+                },
+                {
+                    id: "R4",
+                    badgeClass: "rb-4",
+                    shortTitle: "Imperative (আদেশ/অনুরোধ)",
+                    title: "Imperative (আদেশ, অনুরোধ, উপদেশ, নিষেধ)",
+                    formulaHTML: "<span class='hl-em'>ordered / requested / advised / told</span> + <span class='hl-sky'>to + V₁</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> ভাব অনুযায়ী <em>said to</em>-এর বদলে <strong>ordered</strong> (আদেশ), <strong>requested</strong> (অনুরোধ), <strong>advised</strong> (উপদেশ) বা না বুঝলে <strong>told</strong> বসে এবং কমা উঠে <strong>to + V₁</strong> বসে।</p>" +
+                        "<p>• <strong>Please / Kindly</strong> থাকলে তা বাদ দিয়ে <strong>requested</strong> বসে।<br>" +
+                        "• <strong>Don't</strong> থাকলে <strong>not to + V₁</strong> (অথবা <strong>forbade + Obj + to + V₁</strong>) বসে।<br>" +
+                        "• <strong>You had better</strong> থাকলে <strong>advised + Obj + to + V₁</strong> বসে।</p>" +
+                        "<div class='nb-box'><strong>উদাহরণ:</strong> Father said to his sons, \"Don't quarrel.\" ➔ Father told his sons <strong>not to quarrel</strong>.</div>"
+                },
+                {
+                    id: "R5",
+                    badgeClass: "rb-5",
+                    shortTitle: "Imperative (Let)",
+                    title: "Imperative (Let's বনাম Let me/him)",
+                    formulaHTML: "<span class='hl-amb'>Let us ➔ proposed/suggested + that + we/they should</span><br><span class='hl-sky'>Let me ➔ requested + that + might</span>",
+                    detailsHTML:
+                        "<p><strong>১) Let us / Let's (প্রস্তাব):</strong> <em>said to</em> বদলে <strong>proposed / suggested (to)</strong> + <strong>that</strong> + <strong>we / they + should + V₁</strong> বসে।</p>" +
+                        "<div class='nb-box'><strong>we নাকি they?</strong> Reporting Verb-এর Subject বা Object-এর যেকোনো একটি 1st Person (I/me/we/us) হলে <strong>we</strong>, আর দুটিই 3rd Person হলে <strong>they</strong> বসে।</div>" +
+                        "<p style='margin-top:9px;'><strong>২) Let me / him / them (অনুমতি বা ইচ্ছা):</strong> <em>said to</em> বদলে <strong>requested / desired / told</strong> + <strong>that</strong> + <strong>Sub + might + V₁</strong> বসে।</p>"
+                },
+                {
+                    id: "R6",
+                    badgeClass: "rb-6",
+                    shortTitle: "Optative",
+                    title: "Optative (ইচ্ছা ও প্রার্থনা)",
+                    formulaHTML: "<span class='hl-ind'>May / Long live</span> ➔ <span class='hl-em'>prayed / wished + that + Sub + might + V₁</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> বাক্যে <em>God / Allah</em> থাকলে <strong>prayed</strong> এবং সাধারণ শুভেচ্ছা বা ইচ্ছা বোঝালে <strong>wished</strong> বসে। এরপর <strong>that + Sub + might + V₁</strong> বসে।</p>" +
+                        "<div class='nb-box'><strong>N.B. (খুবই জরুরি):</strong> Optative-এ Reporting Verb-এর Object সাধারণত <strong>that-এর আগে বসে না</strong>।<br>• \"Long live the king.\" ➔ They prayed/wished <strong>that the king might live long</strong>.</div>"
+                },
+                {
+                    id: "R7",
+                    badgeClass: "rb-7",
+                    shortTitle: "Exclamatory",
+                    title: "Exclamatory (আবেগ ও বিস্ময়)",
+                    formulaHTML: "<span class='hl-ro'>exclaimed with joy/sorrow</span> + <span class='hl-sky'>that + Sub + Verb (very/great)</span>",
+                    detailsHTML:
+                        "<p><strong>মূল নিয়ম:</strong> আনন্দ (<em>Hurrah!</em>) বোঝালে <strong>exclaimed with joy</strong>, দুঃখ (<em>Alas!</em>) বোঝালে <strong>exclaimed with sorrow</strong> এবং সাধারণ বিস্ময়ে <strong>exclaimed</strong> বসে। এরপর <strong>that</strong> বসিয়ে বাক্যটিকে Assertive (Sub + Verb) করতে হয়।</p>" +
+                        "<div class='nb-box'><strong>What / How থাকলে:</strong> Adjective-এর আগে <strong>very</strong> এবং Noun-এর আগে <strong>great</strong> বসে।<br>• \"What a fool I am!\" ➔ The man exclaimed that <strong>he was a great fool</strong>.</div>"
+                },
+                {
+                    id: "R8",
+                    badgeClass: "rb-8",
+                    shortTitle: "বিশেষ ও Exam Boosters",
+                    title: "বিশেষ বাক্য ও Exam Boosters",
+                    formulaHTML: "<span class='hl-em'>Good morning ➔ wished</span> | <span class='hl-amb'>Sir ➔ respectfully</span> | <span class='hl-sky'>Yes/No | Direct ↔ Indirect</span>",
+                    detailsHTML:
+                        "<table class='mini-table'><thead><tr><th>Direct-এ যা থাকলে</th><th>Indirect-এ যা বসবে</th></tr></thead><tbody>" +
+                        "<tr><td>Good morning / evening</td><td><b>wished</b> + Obj + good morning</td></tr>" +
+                        "<tr><td>Good bye / Good night</td><td><b>bade</b> + Obj + good bye</td></tr>" +
+                        "<tr><td>Thank you / Congratulations</td><td><b>thanked</b> / <b>congratulated</b> + Obj</td></tr>" +
+                        "<tr><td>Sir / Madam</td><td><b>respectfully</b></td></tr>" +
+                        "<tr><td>Yes / No</td><td><b>replied in the affirmative / negative</b></td></tr>" +
+                        "<tr><td>Vocative (Friends, ...)</td><td><b>Addressing them as friends, ...</b></td></tr>" +
+                        "</tbody></table>" +
+                        "<div class='nb-box'><strong>Indirect ➔ Direct (উল্টো টেকনিক):</strong> <em>asked ➔ said to</em>, <em>had + V₃ ➔ V₂ / did + V₁</em>, <em>the previous day ➔ yesterday</em> এবং ইনভার্টেড কমা ও প্রশ্নবোধক চিহ্ন ফিরিয়ে আনুন।</div>"
+                }
+            ];
+
+            const ruleMap = {};
+            masterRules.forEach(function (r) { ruleMap[r.id] = r; });
+
+            // =================================================================
+            // 3. PRACTICE DATABASE (16 HIGH-QUALITY DEMO QUESTIONS: 2 PER RULE)
+            //    Replace inside markers below when pasting your full dataset!
+            // =================================================================
+            // ===== DATABASE START (narrationData) =====
+            const narrationData = [
+                        // ==================== PART 1 (Questions 1 - 34) ====================
+        {
+            id: 1,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'She told me, "I will not listen to you."',
+            answer: "She told me <b>that</b> she <b>would not</b> listen to <b>me</b>.",
+            bn: "সে আমাকে বলল যে সে আমার কথা শুনবে না।",
+            ex: "<strong>Assertive:</strong> কমা উঠে <b>that</b> বসেছে। <i>I</i> (1st Person) → <b>she</b>, <i>you</i> (2nd Person) → <b>me</b> এবং <b>will → would</b> হয়েছে।"
+        },
+        {
+            id: 2,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'You said to me, "Would you help me please?"',
+            answer: "You <b>requested</b> me <b>to</b> help you.",
+            bn: "তুমি আমাকে তোমাকে সাহায্য করতে অনুরোধ করেছিলে।",
+            ex: "<strong>Imperative (ভদ্র অনুরোধ):</strong> <i>Would you...please?</i> দেখতে প্রশ্নবোধক হলেও এটি মূলত অনুরোধ। তাই <b>requested + to + V1</b> বসেছে।"
+        },
+        {
+            id: 3,
+            ruleId: "R8",
+            target: "Direct",
+            question: "The teacher ordered to student to go out.",
+            answer: 'The teacher <b>said to</b> student, <b>"Go out."</b>',
+            bn: "শিক্ষক ছাত্রকে বললেন, 'বাইরে যাও।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>ordered...to</i> থাকায় এটি Imperative বাক্য। তাই <b>said to</b> বসিয়ে ইনভার্টেড কমার ভেতরে মূল Verb (<b>Go out.</b>) বসানো হয়েছে।"
+        },
+        {
+            id: 4,
+            ruleId: "R8",
+            target: "Direct",
+            question: "Mamun exclaimed that he was a great fool.",
+            answer: 'Mamun <b>said, "What a fool I am!"</b>',
+            bn: "মামুন বলল, 'আমি কী বোকা!'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>exclaimed + a great fool</i> থাকায় Direct-এ <b>What a fool I am!</b> এবং Tense এক ধাপ Present (<b>was → am</b>) হয়েছে।"
+        },
+        {
+            id: 5,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I was writing a letter."',
+            answer: "He said <b>that</b> he <b>had been writing</b> a letter.",
+            bn: "সে বলল যে সে একটি চিঠি লিখছিল।",
+            ex: "<strong>Assertive (Tense পরিবর্তন):</strong> Past Continuous (<i>was writing</i>) বদলে Past Perfect Continuous (<b>had been writing</b>) হয়েছে।"
+        },
+        {
+            id: 6,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Neena said to Lina, "You are very beautiful."',
+            answer: "Neena <b>told</b> Lina <b>that</b> she <b>was</b> very beautiful.",
+            bn: "নীনা লীনাকে বলল যে সে খুব সুন্দরী।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, কমা উঠে <b>that</b>, <i>You</i> → Lina অনুযায়ী <b>she</b> এবং <b>are → was</b> হয়েছে।"
+        },
+        {
+            id: 7,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Mr. Karim said, "Bangladesh\'s economy is developing gradually."',
+            answer: "Mr. Karim said <b>that</b> Bangladesh's economy <b>was developing</b> gradually.",
+            bn: "জনাব করিম বললেন যে বাংলাদেশের অর্থনীতি ধীরে ধীরে উন্নত হচ্ছে।",
+            ex: "<strong>Assertive:</strong> কমা উঠে <b>that</b> বসেছে এবং Present Continuous (<i>is developing</i>) বদলে Past Continuous (<b>was developing</b>) হয়েছে।"
+        },
+        {
+            id: 8,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Wise man says, "Honesty is the best policy."',
+            answer: "Wise man says <b>that</b> honesty <b>is</b> the best policy.",
+            bn: "জ্ঞানী ব্যক্তি বলেন যে সততাই সর্বোৎকৃষ্ট পন্থা।",
+            ex: "<strong>চিরন্তন সত্য ও Present RV:</strong> Reporting Verb (<i>says</i>) Present Tense এবং ভেতরের বাক্যটি চিরন্তন সত্য হওয়ায় Tense অপরিবর্তিত (<b>is</b>) আছে।"
+        },
+        {
+            id: 9,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'Father said to his sons, "Don\'t quarrel."',
+            answer: "Father <b>told</b> his sons <b>not to</b> quarrel. (অথবা: Father <b>forbade</b> his sons <b>to</b> quarrel.)",
+            bn: "বাবা তাঁর ছেলেদের ঝগড়া না করতে বললেন।",
+            ex: "<strong>Imperative (নিষেধ):</strong> <i>Don't</i> থাকলে <b>told/advised + not to + V1</b> বসে (অথবা <b>forbade</b> বসালে আর <i>not</i> বসে না)।"
+        },
+        {
+            id: 10,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'He said to me, "Please give me a glass of water."',
+            answer: "He <b>requested</b> me <b>to</b> give <b>him</b> a glass of water.",
+            bn: "সে আমাকে তাকে এক গ্লাস পানি দিতে অনুরোধ করল।",
+            ex: "<strong>Imperative (অনুরোধ):</strong> <i>Please</i> বাদ দিয়ে <b>said to → requested</b>, কমা উঠে <b>to</b> এবং <i>me</i> → <b>him</b> হয়েছে।"
+        },
+        {
+            id: 11,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He thanked me.",
+            answer: 'He <b>said to</b> me, <b>"Thank you."</b>',
+            bn: "সে আমাকে বলল, 'ধন্যবাদ।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>thanked me</i>-কে Direct করতে <b>said to me, \"Thank you.\"</b> বসাতে হয়।"
+        },
+        {
+            id: 12,
+            ruleId: "R8",
+            target: "Direct",
+            question: "She requested us not to make a noise.",
+            answer: 'She <b>said to</b> us, <b>"Don\'t make a noise."</b>',
+            bn: "সে আমাদের বলল, 'গোলমাল করো না।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>not to</i> থাকায় Direct-এ ইনভার্টেড কমার ভেতরে <b>Don't + V1</b> বসেছে।"
+        },
+        {
+            id: 13,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'She said, "I have done my duty."',
+            answer: "She said <b>that</b> she <b>had done</b> her duty.",
+            bn: "সে বলল যে সে তার দায়িত্ব পালন করেছে।",
+            ex: "<strong>Assertive:</strong> Present Perfect (<i>have done</i>) বদলে Past Perfect (<b>had done</b>) এবং <i>I/my</i> → <b>she/her</b> হয়েছে।"
+        },
+        {
+            id: 14,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'I said to him, "Good morning."',
+            answer: "I <b>wished</b> him <b>good morning</b>.",
+            bn: "আমি তাকে শুভ সকাল জানালাম।",
+            ex: "<strong>বিশেষ শুভেচ্ছা:</strong> <i>Good morning / evening / afternoon</i> থাকলে <b>said to → wished</b> হয় এবং কোনো <i>that</i> বসে না।"
+        },
+        {
+            id: 15,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'He said, "Congratulation!"',
+            answer: "He <b>congratulated</b>.",
+            bn: "সে অভিনন্দন জানাল।",
+            ex: "<strong>বিশেষ শুভেচ্ছা:</strong> <i>Congratulation(s)</i> থাকলে সরাসরি <b>Sub + congratulated (+ Obj)</b> বসে।"
+        },
+        {
+            id: 16,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Anis said, "I must write a letter."',
+            answer: "Anis said <b>that</b> he <b>had to</b> write a letter.",
+            bn: "আনিস বলল যে তাকে একটি চিঠি লিখতে হবে।",
+            ex: "<strong>Assertive (Must-এর নিয়ম):</strong> সাধারণ বাধ্যবাধকতা বোঝালে <b>must → had to</b> হয়ে যায়।"
+        },
+        {
+            id: 17,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He says to me, "I go to school."',
+            answer: "He <b>tells</b> me <b>that</b> he <b>goes</b> to school.",
+            bn: "সে আমাকে বলে যে সে স্কুলে যায়।",
+            ex: "<strong>Present Reporting Verb:</strong> <i>says to → tells</i> (Present Tense) হওয়ায় ভেতরের Tense বদলায়নি, শুধু <i>I → he</i> হওয়ায় <b>go → goes</b> হয়েছে।"
+        },
+        {
+            id: 18,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Where were you going?"',
+            answer: "He <b>asked</b> me <b>where</b> I <b>had been going</b>.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি কোথায় যাচ্ছিলাম।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + where</b> বসেছে। এরপর <i>Sub + Verb</i> সাজিয়ে Past Continuous (<i>were going</i>) → <b>had been going</b> হয়েছে।"
+        },
+        {
+            id: 19,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'He said to me, "May you be happy."',
+            answer: "He <b>prayed that</b> I <b>might</b> be happy. (অথবা: He <b>wished that</b> I <b>might</b> be happy.)",
+            bn: "সে প্রার্থনা করল যে আমি যেন সুখী হই।",
+            ex: "<strong>Optative:</strong> <b>said to → prayed/wished</b> (বাইরের Object বাদ যায়), <b>that + Sub (I) + might + V1</b> বসেছে।"
+        },
+        {
+            id: 20,
+            ruleId: "R1",
+            target: "Indirect",
+            question: "I am sorry, Karim said.",
+            answer: "Karim said <b>that</b> he <b>was</b> sorry.",
+            bn: "করিম বলল যে সে দুঃখিত।",
+            ex: "<strong>Assertive:</strong> Reporting অংশ (<i>Karim said</i>) শেষে থাকলেও Indirect-এ সামনে আসবে; <i>I → he</i> এবং <b>am → was</b> হয়েছে।"
+        },
+        {
+            id: 21,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I would do it tomorrow."',
+            answer: "He said <b>that</b> he <b>would</b> do it <b>the next day</b>.",
+            bn: "সে বলল যে সে পরদিন এটি করবে।",
+            ex: "<strong>Assertive:</strong> <i>would</i> অপরিবর্তিত থাকে এবং <b>tomorrow → the next day</b> হয়েছে।"
+        },
+        {
+            id: 22,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'I said, "Do it."',
+            answer: "I <b>ordered to</b> do it.",
+            bn: "আমি এটি করার আদেশ দিলাম।",
+            ex: "<strong>Imperative:</strong> আদেশ বোঝানোয় <b>said → ordered</b> এবং কমা উঠে <b>to + V1 (do)</b> বসেছে।"
+        },
+        {
+            id: 23,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'He said to me, "Do not do it."',
+            answer: "He <b>told</b> me <b>not to</b> do it. (অথবা: He <b>forbade</b> me <b>to</b> do it.)",
+            bn: "সে আমাকে এটি না করতে বলল।",
+            ex: "<strong>Imperative (নিষেধ):</strong> <i>Do not</i> থাকায় <b>told me not to + V1</b> বসেছে।"
+        },
+        {
+            id: 24,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'He said, "How charming the sight is!"',
+            answer: "He <b>exclaimed that</b> the sight <b>was very</b> charming.",
+            bn: "সে বিস্ময়ে বলল যে দৃশ্যটি খুবই মনোরম।",
+            ex: "<strong>Exclamatory:</strong> <b>exclaimed that</b> + Subject (<i>the sight</i>) + <b>was</b> + Adjective-এর আগে <i>How</i> উঠে <b>very</b> বসেছে।"
+        },
+        {
+            id: 25,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I shall go to Delhi tomorrow."',
+            answer: "He said <b>that</b> he <b>would</b> go to Delhi <b>the next day</b>.",
+            bn: "সে বলল যে সে পরদিন দিল্লি যাবে।",
+            ex: "<strong>Assertive:</strong> <i>I → he</i> হওয়ায় <b>shall → would</b> (3rd Person-এর সাথে <i>would</i> বসে) এবং <b>tomorrow → the next day</b> হয়েছে।"
+        },
+        {
+            id: 26,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'She said to me, "Why don\'t you come on Monday?"',
+            answer: "She <b>asked</b> me <b>why</b> I <b>didn't go</b> on Monday.",
+            bn: "সে আমাকে জিজ্ঞেস করল কেন আমি সোমবার যাইনি।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + why</b> + Sub (<i>I</i>) + <b>don't → didn't</b> এবং <b>come → go</b> হয়েছে।"
+        },
+        {
+            id: 27,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said to me, "We are not guilty."',
+            answer: "He <b>told</b> me <b>that they were</b> not guilty.",
+            bn: "সে আমাকে বলল যে তারা দোষী নয়।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>We</i> → <i>He</i> (বক্তা ও তার দল) অনুযায়ী <b>they</b> এবং <b>are → were</b> হয়েছে।"
+        },
+        {
+            id: 28,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'She said to me, "Stand up."',
+            answer: "She <b>told</b> me <b>to</b> stand up. (অথবা: She <b>ordered</b> me <b>to</b> stand up.)",
+            bn: "সে আমাকে উঠে দাঁড়াতে বলল।",
+            ex: "<strong>Imperative:</strong> <b>said to → told/ordered</b> এবং কমা উঠে <b>to + V1 (stand up)</b> বসেছে।"
+        },
+        {
+            id: 29,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'Mr. Hasan said to Mrs Halima, "You may please admit your son at our computer learning center."',
+            answer: "Mr. Hasan <b>requested</b> Mrs Halima <b>that</b> she <b>might</b> admit her son at <b>their</b> computer learning center.",
+            bn: "জনাব হাসান মিসেস হালিমাকে অনুরোধ করলেন যে তিনি যেন তাঁর ছেলেকে তাঁদের কম্পিউটার লার্নিং সেন্টারে ভর্তি করান।",
+            ex: "<strong>অনুরোধসূচক বাক্য:</strong> <i>please</i> থাকায় <b>requested</b> বসেছে এবং <i>may → might</i>, <i>your → her</i>, <i>our → their</i> হয়েছে।"
+        },
+        {
+            id: 30,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Ruman said, "I will do my homework tomorrow."',
+            answer: "Ruman said <b>that</b> he <b>would</b> do his homework <b>the next day</b>.",
+            bn: "রুমান বলল যে সে পরদিন তার বাড়ির কাজ করবে।",
+            ex: "<strong>Assertive:</strong> <i>I/my → he/his</i>, <b>will → would</b> এবং <b>tomorrow → the next day</b> হয়েছে।"
+        },
+        {
+            id: 31,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'They said, "We went there."',
+            answer: "They said <b>that</b> they <b>had gone</b> there.",
+            bn: "তারা বলল যে তারা সেখানে গিয়েছিল।",
+            ex: "<strong>Assertive:</strong> Past Indefinite (<i>went</i>) বদলে Past Perfect (<b>had gone</b>) হয়েছে।"
+        },
+        {
+            id: 32,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "How did you do this?"',
+            answer: "He <b>asked</b> me <b>how</b> I <b>had done that</b>. (অথবা: He <b>enquired of</b> me...)",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি কীভাবে ওটা করেছিলাম।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + how</b> + Sub (<i>I</i>) + Past Indefinite (<i>did...do</i>) → Past Perfect (<b>had done</b>) এবং <b>this → that</b> হয়েছে।"
+        },
+        {
+            id: 33,
+            ruleId: "R4",
+            target: "Indirect",
+            question: 'He said to me, "Let me come in."',
+            answer: "He <b>requested</b> me <b>that</b> he <b>might</b> come in.",
+            bn: "সে আমাকে অনুরোধ করল যাতে সে ভেতরে আসতে পারে।",
+            ex: "<strong>Imperative (Let + me/him):</strong> <i>Let us</i> না থেকে <i>Let me</i> থাকলে <b>requested/told + that + Sub + might + V1</b> বসে।"
+        },
+        {
+            id: 34,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'The old man said to the boy, "What do you want?"',
+            answer: "The old man <b>asked</b> the boy <b>what</b> he <b>wanted</b>.",
+            bn: "বৃদ্ধ লোকটি ছেলেটিকে জিজ্ঞেস করল সে কী চায়।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + what</b> + <i>do</i> উঠে গিয়ে Sub (<i>he</i>) + Present Indefinite → Past Indefinite (<b>wanted</b>) হয়েছে।"
+        },
+                // ==================== PART 2 (Questions 35 - 68) ====================
+        {
+            id: 35,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'Yes, sir, she replied, "I have done my duty."',
+            answer: "She <b>respectfully replied in the affirmative that</b> she <b>had done</b> her duty.",
+            bn: "তিনি বিনয়ের সাথে হ্যাঁ-সূচক জবাব দিলেন যে তিনি তাঁর দায়িত্ব পালন করেছেন।",
+            ex: "<strong>Sir + Yes:</strong> <i>sir</i> থাকায় <b>respectfully</b>, <i>Yes</i> থাকায় <b>replied in the affirmative</b> এবং <b>have done → had done</b> হয়েছে।"
+        },
+        {
+            id: 36,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'He said, "You had better see a doctor."',
+            answer: "He <b>advised</b> him <b>to</b> see a doctor.",
+            bn: "সে তাকে একজন ডাক্তার দেখানোর পরামর্শ দিল।",
+            ex: "<strong>উপদেশ (had better):</strong> <i>had better</i> দিয়ে পরামর্শ বোঝানো হয়। তাই <b>advised + Object + to + V1 (see)</b> বসেছে।"
+        },
+        {
+            id: 37,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "The train reached at nine."',
+            answer: "He said <b>that</b> the train <b>had reached</b> at nine.",
+            bn: "সে বলল যে ট্রেনটি নয়টায় পৌঁছেছিল।",
+            ex: "<strong>Assertive:</strong> Past Indefinite (<i>reached</i>) বদলে Past Perfect (<b>had reached</b>) হয়েছে।"
+        },
+        {
+            id: 38,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'Mamun said, "What a nice bird it is!"',
+            answer: "Mamun <b>exclaimed that</b> it <b>was a very</b> nice bird.",
+            bn: "মামুন বিস্ময়ে বলল যে এটি খুবই সুন্দর একটি পাখি।",
+            ex: "<strong>Exclamatory:</strong> <b>exclaimed that</b> + Sub (<i>it</i>) + <b>was</b> + Adjective (<i>nice</i>)-এর আগে <i>What</i> উঠে <b>very</b> বসেছে।"
+        },
+        {
+            id: 39,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Sujon said, "I walk for an hour every morning."',
+            answer: "Sujon said <b>that</b> he <b>walks</b> for an hour every morning. (অথবা: he <b>walked</b>...)",
+            bn: "সুজন বলল যে সে প্রতিদিন সকালে এক ঘণ্টা হাঁটে।",
+            ex: "<strong>অভ্যাসগত সত্য:</strong> প্রতিদিনের অভ্যাস বোঝালে Tense অপরিবর্তিত (<b>walks</b>) থাকতে পারে, আবার সাধারণ নিয়মে <b>walked</b>-ও সঠিক।"
+        },
+        {
+            id: 40,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'He said, "Do it."',
+            answer: "He <b>ordered to</b> do it.",
+            bn: "সে এটি করার আদেশ দিল।",
+            ex: "<strong>Imperative:</strong> আদেশ বোঝানোয় <b>said → ordered</b> এবং কমা উঠে <b>to + V1 (do)</b> বসেছে।"
+        },
+        {
+            id: 41,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to his father, "What are you doing?"',
+            answer: "He <b>asked</b> his father <b>what</b> he <b>was doing</b>.",
+            bn: "সে তার বাবাকে জিজ্ঞেস করল তিনি কী করছেন।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + what</b> + <i>Sub + Verb</i> সাজিয়ে <i>you → he</i> এবং <b>are doing → was doing</b> হয়েছে।"
+        },
+        {
+            id: 42,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Azim said to me, "The sun rises in the east."',
+            answer: "Azim <b>told</b> me <b>that</b> the sun <b>rises</b> in the east.",
+            bn: "আজিম আমাকে বলল যে সূর্য পূর্ব দিকে ওঠে।",
+            ex: "<strong>চিরন্তন সত্য:</strong> <i>The sun rises in the east</i> চিরন্তন সত্য হওয়ায় বাইরে <i>said</i> থাকলেও ভেতরের Tense (<b>rises</b>) বদলায়নি।"
+        },
+        {
+            id: 43,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'The man said, "What a fool I am!"',
+            answer: "The man <b>exclaimed that</b> he <b>was a great</b> fool.",
+            bn: "লোকটি বিস্ময়ে বলল যে সে একজন মস্ত বড় বোকা।",
+            ex: "<strong>Exclamatory (Noun-এর আগে):</strong> <i>fool</i> Noun হওয়ায় <i>What</i> উঠে <b>great</b> বসেছে এবং <i>I am → he was</i> হয়েছে।"
+        },
+        {
+            id: 44,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'He said to me, "Please lend me a book."',
+            answer: "He <b>requested</b> me <b>to</b> lend <b>him</b> a book.",
+            bn: "সে আমাকে তাকে একটি বই ধার দিতে অনুরোধ করল।",
+            ex: "<strong>Imperative (অনুরোধ):</strong> <i>Please</i> বাদ দিয়ে <b>requested + me + to + V1 (lend)</b> এবং <i>me → him</i> হয়েছে।"
+        },
+        {
+            id: 45,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Grandmother said, "We all die."',
+            answer: "Grandmother said <b>that we all die</b>.",
+            bn: "দাদি বললেন যে আমরা সবাই মারা যাই।",
+            ex: "<strong>চিরন্তন সত্য (মানবজাতি):</strong> <i>We</i> দ্বারা সমগ্র মানবজাতি ও চিরন্তন সত্য বোঝানোয় Person (<b>we</b>) ও Tense (<b>die</b>) অপরিবর্তিত থাকে।"
+        },
+        {
+            id: 46,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Have you prepared your lesson?"',
+            answer: "He <b>asked</b> me <b>if</b> I <b>had prepared</b> my lesson.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি আমার পড়া তৈরি করেছি কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> Auxiliary (<i>Have</i>) দিয়ে শুরু হওয়ায় <b>if</b> বসেছে, <i>you/your → I/my</i> এবং <b>have prepared → had prepared</b> হয়েছে।"
+        },
+        {
+            id: 47,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'They said, "Long live the king."',
+            answer: "They <b>prayed that</b> the king <b>might live long</b>. (অথবা: They <b>wished that</b>...)",
+            bn: "তারা প্রার্থনা করল যে রাজা যেন দীর্ঘজীবী হন।",
+            ex: "<strong>Optative (Long live):</strong> <b>prayed/wished + that</b> + Subject (<i>the king</i>) + <b>might + live long</b> বসেছে।"
+        },
+        {
+            id: 48,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'Tarin said, "How fine the gift is!"',
+            answer: "Tarin <b>exclaimed with joy that</b> the gift <b>was very</b> fine.",
+            bn: "তারিন আনন্দের সাথে বলল যে উপহারটি খুবই চমৎকার।",
+            ex: "<strong>Exclamatory:</strong> আনন্দ বোঝানোয় <b>exclaimed with joy that</b> + <i>the gift</i> + <b>was very fine</b> হয়েছে।"
+        },
+        {
+            id: 49,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'The teacher said, "Unity is strength."',
+            answer: "The teacher said <b>that</b> unity <b>is</b> strength.",
+            bn: "শিক্ষক বললেন যে একতাই বল।",
+            ex: "<strong>প্রবাদবাক্য:</strong> <i>Unity is strength</i> প্রবাদ হওয়ায় Tense অপরিবর্তিত (<b>is</b>) রয়েছে।"
+        },
+        {
+            id: 50,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He will say to you, "I did the work."',
+            answer: "He <b>will say to</b> you <b>that</b> he <b>did</b> the work. (অথবা: He <b>will tell</b> you...)",
+            bn: "সে তোমাকে বলবে যে সে কাজটি করেছিল।",
+            ex: "<strong>Future Reporting Verb:</strong> বাইরে Future Tense (<i>will say</i>) থাকায় ভেতরের Tense (<b>did</b>) বদলায়নি, শুধু <i>I → he</i> হয়েছে।"
+        },
+        {
+            id: 51,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'I said, "You make me laugh."',
+            answer: "I said <b>that he made</b> me laugh.",
+            bn: "আমি বললাম যে সে আমাকে হাসায়।",
+            ex: "<strong>Assertive:</strong> Object উল্লেখ না থাকায় <i>You → he</i> ধরা হয়েছে এবং Present Indefinite (<i>make</i>) → Past Indefinite (<b>made</b>) হয়েছে।"
+        },
+        {
+            id: 52,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'My father said to me, "Go home."',
+            answer: "My father <b>told</b> me <b>to</b> go home. (অথবা: <b>ordered</b> me <b>to</b>...)",
+            bn: "আমার বাবা আমাকে বাড়ি যেতে বললেন।",
+            ex: "<strong>Imperative:</strong> <b>said to → told/ordered</b> এবং কমা উঠে <b>to + V1 (go)</b> বসেছে।"
+        },
+        {
+            id: 53,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'The girl said to me, "Are you ill?"',
+            answer: "The girl <b>asked</b> me <b>if</b> I <b>was</b> ill.",
+            bn: "মেয়েটি আমাকে জিজ্ঞেস করল আমি অসুস্থ কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> + <i>Sub + Verb</i> সাজিয়ে <i>you → I</i> এবং <b>are → was</b> হয়েছে।"
+        },
+        {
+            id: 54,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'The old tree said, "Please, give me water."',
+            answer: "The old tree <b>requested to</b> give <b>him</b> water.",
+            bn: "বুড়ো গাছটি তাকে পানি দেওয়ার অনুরোধ করল।",
+            ex: "<strong>Imperative (অনুরোধ):</strong> <i>Please</i> বাদ দিয়ে <b>requested + to + V1 (give)</b> এবং <i>me → him</i> হয়েছে।"
+        },
+        {
+            id: 55,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Shakib said, "Cricket is my favorite game."',
+            answer: "Shakib said <b>that</b> cricket <b>was his</b> favorite game.",
+            bn: "সাকিব বলল যে ক্রিকেট তার প্রিয় খেলা।",
+            ex: "<strong>Assertive:</strong> কমা উঠে <b>that</b>, <b>is → was</b> এবং <i>my → his</i> হয়েছে।"
+        },
+        {
+            id: 56,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'He said, "Hurrah! We have won the game."',
+            answer: "He <b>exclaimed with joy that they had won</b> the game.",
+            bn: "সে আনন্দের সাথে বলল যে তারা খেলায় জিতেছে।",
+            ex: "<strong>Exclamatory (Hurrah):</strong> <i>Hurrah!</i> উঠে <b>exclaimed with joy that</b> বসেছে; <i>We → they</i> এবং <b>have won → had won</b> হয়েছে।"
+        },
+        {
+            id: 57,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'She asked me, "Are you happy in your new job?"',
+            answer: "She <b>asked</b> me <b>if</b> I <b>was</b> happy in <b>my</b> new job.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি আমার নতুন চাকরিতে সুখী কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> + <i>you/your → I/my</i> এবং <b>are → was</b> হয়েছে।"
+        },
+        {
+            id: 58,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'He said, "Good morning."',
+            answer: "He <b>wished good morning</b>.",
+            bn: "সে শুভ সকাল জানাল।",
+            ex: "<strong>বিশেষ শুভেচ্ছা:</strong> <i>Good morning</i> থাকায় <b>said → wished</b> এবং কোনো <i>that</i> ছাড়াই সরাসরি <b>good morning</b> বসেছে।"
+        },
+        {
+            id: 59,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He asked me where I had gone the previous day.",
+            answer: 'He <b>said to</b> me, <b>"Where did you go yesterday?"</b>',
+            bn: "সে আমাকে বলল, 'তুমি গতকাল কোথায় গিয়েছিলে?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>asked + where</i> থাকায় প্রশ্নবোধক বাক্য; <b>had gone → did you go</b> এবং <b>the previous day → yesterday</b> হয়েছে।"
+        },
+        {
+            id: 60,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'Faridul said to Fahim, "What a nice bird it is!"',
+            answer: "Faridul <b>exclaimed that</b> it <b>was a very</b> nice bird.",
+            bn: "ফরিদুল বিস্ময়ে বলল যে এটি খুবই সুন্দর একটি পাখি।",
+            ex: "<strong>Exclamatory (Object বাদ):</strong> Exclamatory বাক্যে Reporting Verb-এর Object (<i>Fahim</i>) বাদ যায়; <b>exclaimed that</b> + <i>it was a very nice bird</i> বসেছে।"
+        },
+        {
+            id: 61,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'They said, "Long live our Prime Minister."',
+            answer: "They <b>prayed that</b> our Prime Minister <b>might live long</b>. (অথবা: <b>their</b> Prime Minister...)",
+            bn: "তারা প্রার্থনা করল যে আমাদের/তাদের প্রধানমন্ত্রী যেন দীর্ঘজীবী হন।",
+            ex: "<strong>Optative (Long live):</strong> <b>prayed/wished + that</b> + Subject + <b>might + live long</b> বসেছে।"
+        },
+        {
+            id: 62,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'The English teacher said to his/her students, "Good morning."',
+            answer: "The English teacher <b>wished</b> his/her students <b>good morning</b>.",
+            bn: "ইংরেজি শিক্ষক তাঁর ছাত্রছাত্রীদের শুভ সকাল জানালেন।",
+            ex: "<strong>বিশেষ শুভেচ্ছা:</strong> <i>Good morning</i> থাকায় <b>said to → wished</b> + Object + <b>good morning</b> বসেছে।"
+        },
+        {
+            id: 63,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'The poor man said, "Please, give me a piece of bread."',
+            answer: "The poor man <b>requested to</b> give <b>him</b> a piece of bread.",
+            bn: "গরিব লোকটি তাকে এক টুকরো রুটি দেওয়ার অনুরোধ করল।",
+            ex: "<strong>Imperative (অনুরোধ):</strong> <i>Please</i> বাদ দিয়ে <b>requested + to + V1 (give)</b> এবং <i>me → him</i> হয়েছে।"
+        },
+        {
+            id: 64,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'The players said, "Hurrah! Our team has won the match."',
+            answer: "The players <b>exclaimed with joy that their</b> team <b>had won</b> the match.",
+            bn: "খেলোয়াড়েরা আনন্দের সাথে বলল যে তাদের দল ম্যাচটি জিতেছে।",
+            ex: "<strong>Exclamatory (Hurrah):</strong> <i>Hurrah!</i> উঠে <b>exclaimed with joy that</b>, <i>Our → their</i> এবং <b>has won → had won</b> হয়েছে।"
+        },
+        {
+            id: 65,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'My father said to me, "We are going there tomorrow."',
+            answer: "My father <b>told</b> me <b>that they were going</b> there <b>the next day</b>.",
+            bn: "আমার বাবা আমাকে বললেন যে তাঁরা পরদিন সেখানে যাচ্ছেন।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>We → they</i>, <b>are going → were going</b> এবং <b>tomorrow → the next day</b> হয়েছে।"
+        },
+        {
+            id: 66,
+            ruleId: "R4",
+            target: "Indirect",
+            question: 'He said to me, "Let us go home together."',
+            answer: "He <b>suggested that we should</b> go home together. (অথবা: He <b>proposed to me that we should</b>...)",
+            bn: "সে আমাকে প্রস্তাব দিল যে আমাদের একসাথে বাড়ি যাওয়া উচিত।",
+            ex: "<strong>Imperative (Let us):</strong> <i>Let us</i> থাকলে <b>suggested/proposed + that + we/they + should + V1</b> বসে। এখানে Object (<i>me</i>) 1st Person হওয়ায় <b>we</b> বসেছে।"
+        },
+        {
+            id: 67,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'The teacher said, "We cannot live without oxygen."',
+            answer: "The teacher said <b>that we cannot live</b> without oxygen.",
+            bn: "শিক্ষক বললেন যে আমরা অক্সিজেন ছাড়া বাঁচতে পারি না।",
+            ex: "<strong>চিরন্তন সত্য:</strong> এটি বৈজ্ঞানিক/চিরন্তন সত্য এবং <i>We</i> দ্বারা সব মানুষ বোঝানোয় Person ও Tense অপরিবর্তিত রয়েছে।"
+        },
+        {
+            id: 68,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'You said, "What a happy news it is!"',
+            answer: "You <b>exclaimed that</b> it <b>was very</b> happy news.",
+            bn: "তুমি বিস্ময়ে বললে যে এটি খুবই আনন্দের খবর।",
+            ex: "<strong>Exclamatory:</strong> <b>exclaimed that</b> + Sub (<i>it</i>) + <b>was</b> + <i>What</i> উঠে <b>very</b> + বাকি অংশ (<i>news</i> Uncountable হওয়ায় <i>a</i> বসে না)।"
+        },
+                // ==================== PART 3 (Questions 69 - 102) ====================
+        {
+            id: 69,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'Mother said, "Listen to your elders."',
+            answer: "Mother <b>advised to</b> listen to <b>one's</b> elders.",
+            bn: "মা বড়দের কথা শোনার উপদেশ দিলেন।",
+            ex: "<strong>Imperative (উপদেশ):</strong> Object না থাকায় <b>advised + to + V1</b> বসেছে এবং সাধারণভাবে বোঝানোয় <i>your → one's</i> হয়েছে।"
+        },
+        {
+            id: 70,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Motin said, "I have lost my watch."',
+            answer: "Motin said <b>that</b> he <b>had lost his</b> watch.",
+            bn: "মতিন বলল যে সে তার ঘড়িটি হারিয়ে ফেলেছে।",
+            ex: "<strong>Assertive:</strong> <i>I/my → he/his</i> এবং Present Perfect (<i>have lost</i>) → Past Perfect (<b>had lost</b>) হয়েছে।"
+        },
+        {
+            id: 71,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'Father said to his son, "May God help you."',
+            answer: "Father <b>prayed that</b> God <b>might</b> help <b>his son</b>.",
+            bn: "বাবা প্রার্থনা করলেন যে আল্লাহ যেন তাঁর ছেলেকে সাহায্য করেন।",
+            ex: "<strong>Optative:</strong> <b>prayed + that</b> (বাইরের Object <i>his son</i> শুরুতে বাদ দিয়ে ভেতরে <i>you</i>-এর জায়গায় বসেছে) এবং <b>May → might</b> হয়েছে।"
+        },
+        {
+            id: 72,
+            ruleId: "R8",
+            target: "Direct",
+            question: "Lisa said that she would go back soon.",
+            answer: 'Lisa <b>said, "I will go back soon."</b>',
+            bn: "লিসা বলল, 'আমি শীঘ্রই ফিরে যাব।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>that</i> উঠে কমা-ইনভার্টেড কমা বসেছে, <i>she → I</i> এবং <b>would → will</b> হয়েছে।"
+        },
+        {
+            id: 73,
+            ruleId: "R8",
+            target: "Direct",
+            question: "She asked Jony when he would go.",
+            answer: 'She <b>said to</b> Jony, <b>"When will you go?"</b>',
+            bn: "সে জনিকে বলল, 'তুমি কখন যাবে?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>asked → said to</i>, <i>when</i>-এর পর প্রশ্নবোধক গঠন (<b>will you go?</b>) বসেছে।"
+        },
+        {
+            id: 74,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He cried out in joy that he was a very funny boy.",
+            answer: 'He <b>said, "What a funny boy I am!"</b>',
+            bn: "সে বলল, 'আমি কী মজার ছেলে!'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>cried out in joy + a very funny boy</i> থাকায় Direct-এ <b>What a funny boy I am!</b> হয়েছে।"
+        },
+        {
+            id: 75,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I wrote letters."',
+            answer: "He said <b>that</b> he <b>had written</b> letters.",
+            bn: "সে বলল যে সে চিঠি লিখেছিল।",
+            ex: "<strong>Assertive:</strong> Past Indefinite (<i>wrote</i>) বদলে Past Perfect (<b>had written</b>) হয়েছে।"
+        },
+        {
+            id: 76,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'I said to him, "May you be happy."',
+            answer: "I <b>wished that</b> he <b>might</b> be happy.",
+            bn: "আমি কামনা করলাম যে সে যেন সুখী হয়।",
+            ex: "<strong>Optative:</strong> <b>said to → wished</b> (বাইরের Object বাদ যায়), <b>that + Sub (he) + might + V1</b> বসেছে।"
+        },
+        {
+            id: 77,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I shall go to office."',
+            answer: "He said <b>that</b> he <b>would</b> go to office.",
+            bn: "সে বলল যে সে অফিসে যাবে।",
+            ex: "<strong>Assertive:</strong> <i>I → he</i> (3rd Person) হওয়ায় সাধারণ ভবিষ্যৎ বোঝাতে <b>shall → would</b> হয়েছে।"
+        },
+        {
+            id: 78,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He told me not to do that.",
+            answer: 'He <b>said to</b> me, <b>"Do not do this."</b>',
+            bn: "সে আমাকে বলল, 'এটি করো না।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>not to</i> বদলে <b>Do not</b> এবং দূরত্বের শব্দ <b>that → this</b> হয়েছে।"
+        },
+        {
+            id: 79,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'The man said, "Alas! I am undone."',
+            answer: "The man <b>exclaimed with sorrow that</b> he <b>was</b> undone.",
+            bn: "লোকটি দুঃখের সাথে বলল যে তার সর্বনাশ হয়ে গেছে।",
+            ex: "<strong>Exclamatory (Alas):</strong> <i>Alas!</i> উঠে <b>exclaimed with sorrow that</b>, <i>I → he</i> এবং <b>am → was</b> হয়েছে।"
+        },
+        {
+            id: 80,
+            ruleId: "R8",
+            target: "Direct",
+            question: "I suggested him playing.",
+            answer: 'I <b>said to</b> him, <b>"Let us play."</b>',
+            bn: "আমি তাকে বললাম, 'চলো খেলি।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>suggested + V+ing</i> হলো প্রস্তাব, তাই Direct-এ <b>\"Let us play.\"</b> বসেছে।"
+        },
+        {
+            id: 81,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Iqbal said, "I will do my homework."',
+            answer: "Iqbal said <b>that</b> he <b>would</b> do <b>his</b> homework.",
+            bn: "ইকবাল বলল যে সে তার বাড়ির কাজ করবে।",
+            ex: "<strong>Assertive:</strong> <i>I/my → he/his</i> এবং <b>will → would</b> হয়েছে।"
+        },
+        {
+            id: 82,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'He said to them, "Friends, help me."',
+            answer: "<b>Addressing them as friends</b>, he <b>requested</b> them <b>to</b> help <b>him</b>.",
+            bn: "তাদের বন্ধু হিসেবে সম্বোধন করে সে তাদের তাকে সাহায্য করার অনুরোধ করল।",
+            ex: "<strong>সম্বোধন (Vocative Case):</strong> <i>Friends</i> দিয়ে সম্বোধন করায় শুরুতে <b>Addressing + Obj + as + friends</b> বসেছে, এরপর Imperative-এর নিয়মে <b>requested...to</b> হয়েছে।"
+        },
+        {
+            id: 83,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'The teacher said, "Do it."',
+            answer: "The teacher <b>ordered to</b> do it.",
+            bn: "শিক্ষক এটি করার আদেশ দিলেন।",
+            ex: "<strong>Imperative:</strong> আদেশ বোঝানোয় <b>said → ordered</b> এবং কমা উঠে <b>to + V1 (do)</b> বসেছে।"
+        },
+        {
+            id: 84,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Rony said, "I walk a mile every day."',
+            answer: "Rony said <b>that</b> he <b>walked</b> a mile every day. (অথবা: he <b>walks</b>...)",
+            bn: "রনি বলল যে সে প্রতিদিন এক মাইল হাঁটে।",
+            ex: "<strong>Assertive:</strong> সাধারণ নিয়মে <i>walk → walked</i> (অভ্যাসগত সত্য হিসেবে <b>walks</b>-ও গ্রহণযোগ্য)।"
+        },
+        {
+            id: 85,
+            ruleId: "R8",
+            target: "Direct",
+            question: "They said that they had watched the movie already.",
+            answer: 'They <b>said, "We have already watched the movie."</b>',
+            bn: "তারা বলল, 'আমরা ইতিমধ্যেই সিনেমাটি দেখেছি।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>they → We</i> এবং Past Perfect (<i>had watched</i>) → Present Perfect (<b>have already watched</b>) হয়েছে।"
+        },
+        {
+            id: 86,
+            ruleId: "R8",
+            target: "Direct",
+            question: "John asked me if I knew where he was.",
+            answer: 'John <b>said to</b> me, <b>"Do you know where I am?"</b>',
+            bn: "জন আমাকে বলল, 'তুমি কি জানো আমি কোথায় আছি?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>if + knew</i> থাকায় Direct-এ <b>Do you know</b> এবং <i>where he was → where I am?</i> হয়েছে।"
+        },
+        {
+            id: 87,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'I said to my teacher, "Good morning, sir."',
+            answer: "I <b>respectfully wished</b> my teacher <b>good morning</b>.",
+            bn: "আমি বিনয়ের সাথে আমার শিক্ষককে শুভ সকাল জানালাম।",
+            ex: "<strong>Sir + Good morning:</strong> <i>sir</i> থাকায় <b>respectfully</b> এবং <i>Good morning</i> থাকায় <b>wished + Obj + good morning</b> বসেছে।"
+        },
+        {
+            id: 88,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'Zabir said, "Alas! My father is no more."',
+            answer: "Zabir <b>exclaimed with sorrow that his</b> father <b>was</b> no more.",
+            bn: "জাবির দুঃখের সাথে বলল যে তার বাবা আর বেঁচে নেই।",
+            ex: "<strong>Exclamatory (Alas):</strong> <i>Alas!</i> উঠে <b>exclaimed with sorrow that</b>, <i>My → his</i> এবং <b>is → was</b> হয়েছে।"
+        },
+        {
+            id: 89,
+            ruleId: "R8",
+            target: "Direct",
+            question: "I enquired of him when he had gone.",
+            answer: 'I <b>said to</b> him, <b>"When did you go?"</b>',
+            bn: "আমি তাকে বললাম, 'তুমি কখন গিয়েছিলে?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>enquired of → said to</i>, এবং Past Perfect (<i>had gone</i>) → Past Indefinite প্রশ্ন (<b>When did you go?</b>) হয়েছে।"
+        },
+        {
+            id: 90,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'The man said, "You did the mistake."',
+            answer: "The man said <b>that I had done</b> the mistake.",
+            bn: "লোকটি বলল যে আমি ভুলটি করেছিলাম।",
+            ex: "<strong>Assertive:</strong> Object না থাকায় <i>You → I</i> ধরা হয়েছে এবং Past Indefinite (<i>did</i>) → Past Perfect (<b>had done</b>) হয়েছে।"
+        },
+        {
+            id: 91,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Joe said, "We shall all die."',
+            answer: "Joe said <b>that we shall all die</b>.",
+            bn: "জো বলল যে আমরা সবাই মারা যাব।",
+            ex: "<strong>চিরন্তন সত্য:</strong> <i>We</i> দ্বারা সমগ্র মানবজাতি ও চিরন্তন সত্য বোঝানোয় <b>we</b> এবং Tense (<b>shall all die</b>) অপরিবর্তিত থাকে।"
+        },
+        {
+            id: 92,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Korsu said, "They came and went."',
+            answer: "Korsu said <b>that</b> they <b>had come and gone</b>.",
+            bn: "করসু বলল যে তারা এসেছিল এবং চলে গিয়েছিল।",
+            ex: "<strong>Assertive:</strong> 3rd Person (<i>They</i>) অপরিবর্তিত এবং Past Indefinite (<i>came and went</i>) → Past Perfect (<b>had come and gone</b>) হয়েছে।"
+        },
+        {
+            id: 93,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'She said to me, "You have remembered how she looked all these years."',
+            answer: "She <b>told</b> me <b>that I had remembered</b> how she <b>had looked</b> all <b>those</b> years.",
+            bn: "সে আমাকে বলল যে আমি মনে রেখেছি এই এত বছর ধরে তাকে কেমন দেখাত।",
+            ex: "<strong>Assertive:</strong> <i>have remembered → had remembered</i>, <i>looked → had looked</i> এবং <b>these → those</b> হয়েছে।"
+        },
+        {
+            id: 94,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He bade his friends goodbye.",
+            answer: 'He <b>said, "Friends, goodbye."</b> (অথবা: He <b>said to</b> his friends, <b>"Goodbye."</b>)',
+            bn: "সে বলল, 'বন্ধুরা, বিদায়।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>bade...goodbye</i> থাকায় Direct-এ <b>Goodbye</b> বসেছে।"
+        },
+        {
+            id: 95,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'Rafiq told me, "Do it at once."',
+            answer: "Rafiq <b>told</b> me <b>to</b> do it at once.",
+            bn: "রফিক আমাকে এক্ষুনি এটি করতে বলল।",
+            ex: "<strong>Imperative:</strong> Reporting Verb <i>told</i> ঠিক রেখে কমা উঠে <b>to + V1 (do)</b> বসেছে।"
+        },
+        {
+            id: 96,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'He said, "Alas! How worthless I am!"',
+            answer: "He <b>exclaimed with sorrow that</b> he <b>was very</b> worthless.",
+            bn: "সে দুঃখের সাথে বলল যে সে খুবই অযোগ্য।",
+            ex: "<strong>Exclamatory (Alas + How):</strong> <i>Alas!</i> উঠে <b>exclaimed with sorrow that</b>, <i>How</i> উঠে Adjective-এর আগে <b>very</b> এবং <i>I am → he was</i> হয়েছে।"
+        },
+        {
+            id: 97,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I have done the work."',
+            answer: "He said <b>that</b> he <b>had done</b> the work.",
+            bn: "সে বলল যে সে কাজটি করেছে।",
+            ex: "<strong>Assertive:</strong> <i>I → he</i> এবং Present Perfect (<i>have done</i>) → Past Perfect (<b>had done</b>) হয়েছে।"
+        },
+        {
+            id: 98,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He remarked, "Two and two makes four."',
+            answer: "He remarked <b>that</b> two and two <b>makes</b> four.",
+            bn: "সে মন্তব্য করল যে দুই আর দুইয়ে চার হয়।",
+            ex: "<strong>চিরন্তন / গাণিতিক সত্য:</strong> <i>Two and two makes four</i> চিরন্তন সত্য হওয়ায় Tense (<b>makes</b>) অপরিবর্তিত রয়েছে।"
+        },
+        {
+            id: 99,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'She said to him, "I shall call you as soon as possible."',
+            answer: "She <b>told</b> him <b>that</b> she <b>would</b> call <b>him</b> as soon as possible.",
+            bn: "সে তাকে বলল যে সে যত তাড়াতাড়ি সম্ভব তাকে ফোন করবে।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>I → she</i>, <b>shall → would</b> এবং <i>you → him</i> হয়েছে।"
+        },
+        {
+            id: 100,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said, "I came home yesterday."',
+            answer: "He said <b>that</b> he <b>had come</b> home <b>the previous day</b>.",
+            bn: "সে বলল যে সে আগের দিন বাড়ি এসেছিল।",
+            ex: "<strong>Assertive:</strong> Past Indefinite (<i>came</i>) → Past Perfect (<b>had come</b>) এবং <b>yesterday → the previous day</b> হয়েছে।"
+        },
+        {
+            id: 101,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Afzal said, "I must write a letter."',
+            answer: "Afzal said <b>that</b> he <b>had to</b> write a letter.",
+            bn: "আফজাল বলল যে তাকে একটি চিঠি লিখতে হবে।",
+            ex: "<strong>Assertive (Must):</strong> সাধারণ বাধ্যবাধকতা বোঝানোয় <b>must → had to</b> হয়েছে।"
+        },
+        {
+            id: 102,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'She said to me, "Did you take the examination?"',
+            answer: "She <b>asked</b> me <b>if</b> I <b>had taken</b> the examination.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি পরীক্ষা দিয়েছি কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> বসেছে, <i>Did...take</i> (Past Indefinite) → Past Perfect (<b>had taken</b>) হয়েছে।"
+        },
+                // ==================== PART 4 (Questions 103 - 136 - FINAL) ====================
+        {
+            id: 103,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'He said, "Alas! I am undone."',
+            answer: "He <b>exclaimed with sorrow that</b> he <b>was</b> undone.",
+            bn: "সে দুঃখের সাথে বলল যে তার সর্বনাশ হয়ে গেছে।",
+            ex: "<strong>Exclamatory (Alas):</strong> <i>Alas!</i> উঠে <b>exclaimed with sorrow that</b>, <i>I → he</i> এবং <b>am → was</b> হয়েছে।"
+        },
+        {
+            id: 104,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He desired that he might have some milk.",
+            answer: 'He <b>said, "Let me have some milk."</b>',
+            bn: "সে বলল, 'আমাকে একটু দুধ দাও।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>desired + that + Sub + might + have</i> থাকলে Direct-এ <b>Let me have...</b> বসে।"
+        },
+        {
+            id: 105,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said to me, "You cannot do it."',
+            answer: "He <b>told</b> me <b>that I could not</b> do it.",
+            bn: "সে আমাকে বলল যে আমি এটি করতে পারি না।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>You → I</i> এবং <b>cannot → could not</b> হয়েছে।"
+        },
+        {
+            id: 106,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'Rahim said, "What a fool I am!"',
+            answer: "Rahim <b>exclaimed that</b> he <b>was a great</b> fool.",
+            bn: "রহিম বিস্ময়ে বলল যে সে একজন মস্ত বড় বোকা।",
+            ex: "<strong>Exclamatory (Noun):</strong> <i>fool</i> Noun হওয়ায় <i>What</i> উঠে <b>great</b> বসেছে এবং <i>I am → he was</i> হয়েছে।"
+        },
+        {
+            id: 107,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He asked me to wait until he came.",
+            answer: 'He <b>said to</b> me, <b>"Wait until he comes."</b>',
+            bn: "সে আমাকে বলল, 'সে আসা পর্যন্ত অপেক্ষা করো।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>asked me to wait</i> হলো Imperative (<b>Wait</b>), আর Past Tense (<i>came</i>) বদলে Present (<b>comes</b>) হয়েছে।"
+        },
+        {
+            id: 108,
+            ruleId: "R8",
+            target: "Direct",
+            question: "The girl said that she might have a pen.",
+            answer: 'The girl <b>said, "I may have a pen."</b>',
+            bn: "মেয়েটি বলল, 'আমার কাছে একটি কলম থাকতে পারে।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>that</i> উঠে কমা-ইনভার্টেড কমা, <i>she → I</i> এবং <b>might → may</b> হয়েছে।"
+        },
+        {
+            id: 109,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'My mother said to me, "We are going there tomorrow."',
+            answer: "My mother <b>told</b> me <b>that they were going</b> there <b>the next day</b>.",
+            bn: "আমার মা আমাকে বললেন যে তাঁরা পরদিন সেখানে যাচ্ছেন।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>We → they</i>, <b>are going → were going</b> এবং <b>tomorrow → the next day</b> হয়েছে।"
+        },
+        {
+            id: 110,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Rajib said, "I am leaving Dhaka this morning."',
+            answer: "Rajib said <b>that</b> he <b>was leaving</b> Dhaka <b>that morning</b>.",
+            bn: "রাজীব বলল যে সে সেই সকালে ঢাকা ছাড়ছে।",
+            ex: "<strong>Assertive:</strong> <i>I → he</i>, <b>am leaving → was leaving</b> এবং <b>this morning → that morning</b> হয়েছে।"
+        },
+        {
+            id: 111,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Ahsan said, "I gave him the ring on his birthday."',
+            answer: "Ahsan said <b>that</b> he <b>had given</b> him the ring on his birthday.",
+            bn: "আহসান বলল যে সে তাকে তার জন্মদিনে আংটিটি দিয়েছিল।",
+            ex: "<strong>Assertive:</strong> Past Indefinite (<i>gave</i>) বদলে Past Perfect (<b>had given</b>) হয়েছে।"
+        },
+        {
+            id: 112,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'Shimul said to his brother, "Will you go to school?"',
+            answer: "Shimul <b>asked</b> his brother <b>if</b> he <b>would</b> go to school.",
+            bn: "শিমুল তার ভাইকে জিজ্ঞেস করল সে স্কুলে যাবে কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> বসেছে, <i>you → he</i> এবং <b>Will → would</b> হয়ে সাধারণ বাক্যের মতো সাজানো হয়েছে।"
+        },
+        {
+            id: 113,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He said to me, "You may stay with me."',
+            answer: "He <b>told</b> me <b>that I might</b> stay with <b>him</b>.",
+            bn: "সে আমাকে বলল যে আমি তার সাথে থাকতে পারি।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>You → I</i>, <b>may → might</b> এবং <i>me → him</i> হয়েছে।"
+        },
+        {
+            id: 114,
+            ruleId: "R5",
+            target: "Indirect",
+            question: 'Rahim said to the boy, "May you pass the test."',
+            answer: "Rahim <b>prayed that</b> the boy <b>might</b> pass the test.",
+            bn: "রহিম প্রার্থনা করল যে ছেলেটি যেন পরীক্ষায় পাস করে।",
+            ex: "<strong>Optative:</strong> <b>prayed + that</b> (বাইরের Object <i>the boy</i> ভেতরে <i>you</i>-এর জায়গায় বসেছে) এবং <b>May → might</b> হয়েছে।"
+        },
+        {
+            id: 115,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Aminul said to Karim, "I help you."',
+            answer: "Aminul <b>told</b> Karim <b>that</b> he <b>helped him</b>.",
+            bn: "আমিনুল করিমকে বলল যে সে তাকে সাহায্য করে।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>I → he</i>, <i>you → him</i> এবং Present Indefinite (<i>help</i>) → Past Indefinite (<b>helped</b>) হয়েছে।"
+        },
+        {
+            id: 116,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said, "Akhi, when is the next train?"',
+            answer: "He <b>asked Akhi when</b> the next train <b>was</b>.",
+            bn: "সে আঁখিকে জিজ্ঞেস করল পরবর্তী ট্রেনটি কখন।",
+            ex: "<strong>Interrogative (সম্বোধনসহ):</strong> সম্বোধন করা নাম (<i>Akhi</i>) Reporting Verb-এর Object হয়ে <b>asked Akhi</b> হয়েছে, এরপর <b>when + Sub + was</b> বসেছে।"
+        },
+        {
+            id: 117,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'The teacher said to the students, "Please wait outside."',
+            answer: "The teacher <b>requested</b> the students <b>to</b> wait outside.",
+            bn: "শিক্ষক ছাত্রদের বাইরে অপেক্ষা করার অনুরোধ করলেন।",
+            ex: "<strong>Imperative (অনুরোধ):</strong> <i>Please</i> বাদ দিয়ে <b>requested + Obj + to + V1 (wait)</b> বসেছে।"
+        },
+        {
+            id: 118,
+            ruleId: "R6",
+            target: "Indirect",
+            question: 'He said, "How helpless I am!"',
+            answer: "He <b>exclaimed that</b> he <b>was very</b> helpless.",
+            bn: "সে বিস্ময়ে বলল যে সে খুবই অসহায়।",
+            ex: "<strong>Exclamatory:</strong> <b>exclaimed that</b> + <i>I am → he was</i> এবং Adjective (<i>helpless</i>)-এর আগে <i>How</i> উঠে <b>very</b> বসেছে।"
+        },
+        {
+            id: 119,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to her, "Is not your name Sarah?"',
+            answer: "He <b>asked</b> her <b>if her</b> name <b>was not</b> Sarah.",
+            bn: "সে তাকে জিজ্ঞেস করল তার নাম সারা নয় কি।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> + Subject (<i>her name</i>) + <b>was not</b> Sarah বসেছে।"
+        },
+        {
+            id: 120,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Are you busy?"',
+            answer: "He <b>asked</b> me <b>if</b> I <b>was</b> busy.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি ব্যস্ত কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> + <i>you → I</i> এবং <b>are → was</b> হয়েছে।"
+        },
+        {
+            id: 121,
+            ruleId: "R4",
+            target: "Indirect",
+            question: "Let us wait for the reward, he said.",
+            answer: "He <b>proposed that we should</b> wait for the reward. (অথবা: <b>they should</b>...)",
+            bn: "সে প্রস্তাব দিল যে আমাদের পুরস্কারটির জন্য অপেক্ষা করা উচিত।",
+            ex: "<strong>Imperative (Let us):</strong> <i>Let us</i> থাকায় <b>proposed/suggested + that + we/they + should + V1</b> বসেছে।"
+        },
+        {
+            id: 122,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Where are you going?"',
+            answer: "He <b>asked</b> me <b>where</b> I <b>was going</b>.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি কোথায় যাচ্ছি।",
+            ex: "<strong>Interrogative (WH):</strong> <b>asked + where</b> + <i>you → I</i> এবং <b>are going → was going</b> হয়েছে।"
+        },
+        {
+            id: 123,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He asked his brother where he was going then.",
+            answer: 'He <b>said to</b> his brother, <b>"Where are you going now?"</b>',
+            bn: "সে তার ভাইকে বলল, 'তুমি এখন কোথায় যাচ্ছ?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>asked → said to</i>, <i>was going → are you going</i> এবং <b>then → now</b> হয়েছে।"
+        },
+        {
+            id: 124,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'The teacher said to the students, "Man is mortal."',
+            answer: "The teacher <b>told</b> the students <b>that</b> man <b>is</b> mortal.",
+            bn: "শিক্ষক ছাত্রদের বললেন যে মানুষ মরণশীল।",
+            ex: "<strong>চিরন্তন সত্য:</strong> <i>Man is mortal</i> চিরন্তন সত্য হওয়ায় Tense অপরিবর্তিত (<b>is</b>) রয়েছে।"
+        },
+        {
+            id: 125,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'Atik said to the girl, "You can help the lame man."',
+            answer: "Atik <b>told</b> the girl <b>that she could</b> help the lame man.",
+            bn: "আতিক মেয়েটিকে বলল যে সে খোঁড়া লোকটিকে সাহায্য করতে পারে।",
+            ex: "<strong>Assertive:</strong> <b>said to → told</b>, <i>You → she</i> এবং <b>can → could</b> হয়েছে।"
+        },
+        {
+            id: 126,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'You said to the boy, "Congratulations."',
+            answer: "You <b>congratulated</b> the boy.",
+            bn: "তুমি ছেলেটিকে অভিনন্দন জানালে।",
+            ex: "<strong>বিশেষ শুভেচ্ছা:</strong> <i>Congratulations</i> থাকলে সরাসরি <b>Sub + congratulated + Obj</b> বসে।"
+        },
+        {
+            id: 127,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Do you hear me?"',
+            answer: "He <b>asked</b> me <b>if</b> I <b>heard him</b>.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি তার কথা শুনতে পাচ্ছি কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> বসেছে, <i>Do</i> উঠে গিয়ে Present Indefinite (<i>hear</i>) → Past Indefinite (<b>heard</b>) এবং <i>me → him</i> হয়েছে।"
+        },
+        {
+            id: 128,
+            ruleId: "R8",
+            target: "Direct",
+            question: "He said that he was writing a letter.",
+            answer: 'He <b>said, "I am writing a letter."</b>',
+            bn: "সে বলল, 'আমি একটি চিঠি লিখছি।'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>he → I</i> এবং Past Continuous (<i>was writing</i>) → Present Continuous (<b>am writing</b>) হয়েছে।"
+        },
+        {
+            id: 129,
+            ruleId: "R4",
+            target: "Indirect",
+            question: 'My friend said to me, "Let\'s do more."',
+            answer: "My friend <b>proposed that we should</b> do more. (অথবা: <b>proposed to me that we should</b>...)",
+            bn: "আমার বন্ধু আমাকে প্রস্তাব দিল যে আমাদের আরও বেশি করা উচিত।",
+            ex: "<strong>Imperative (Let's):</strong> <i>Let's</i> থাকায় <b>proposed + that + we + should + V1</b> বসেছে।"
+        },
+        {
+            id: 130,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He has said to me, "I have done the work."',
+            answer: "He <b>has told</b> me <b>that</b> he <b>has done</b> the work.",
+            bn: "সে আমাকে বলেছে যে সে কাজটি করেছে।",
+            ex: "<strong>Present Reporting Verb:</strong> বাইরে Present Perfect (<i>has said</i>) থাকায় ভেতরের Tense বদলায়নি, শুধু <i>I → he</i> হওয়ায় <b>have → has</b> হয়েছে।"
+        },
+        {
+            id: 131,
+            ruleId: "R2",
+            target: "Indirect",
+            question: 'He said to me, "Are you ill?"',
+            answer: "He <b>asked</b> me <b>if</b> I <b>was</b> ill.",
+            bn: "সে আমাকে জিজ্ঞেস করল আমি অসুস্থ কি না।",
+            ex: "<strong>Interrogative (Yes/No):</strong> <b>asked + if</b> + <i>you → I</i> এবং <b>are → was</b> হয়েছে।"
+        },
+        {
+            id: 132,
+            ruleId: "R1",
+            target: "Indirect",
+            question: 'He remarked, "It\'s not so foggy today as it was yesterday."',
+            answer: "He remarked <b>that</b> it <b>was</b> not so foggy <b>that day</b> as it <b>had been the previous day</b>.",
+            bn: "সে মন্তব্য করল যে সেদিন আগের দিনের মতো অতটা কুয়াশাচ্ছন্ন ছিল না।",
+            ex: "<strong>Assertive:</strong> <i>is → was</i>, <b>today → that day</b>, <i>was → had been</i> এবং <b>yesterday → the previous day</b> হয়েছে।"
+        },
+        {
+            id: 133,
+            ruleId: "R8",
+            target: "Direct",
+            question: "I asked Medha where she had gone.",
+            answer: 'I <b>said to</b> Medha, <b>"Where have you gone?"</b> (অথবা: <b>"Where did you go?"</b>)',
+            bn: "আমি মেধাকে বললাম, 'তুমি কোথায় গিয়েছ?'",
+            ex: "<strong>Indirect ➔ Direct:</strong> <i>asked → said to</i>, এবং Past Perfect (<i>had gone</i>) → Present Perfect (<b>have you gone?</b>) বা Past Indefinite (<i>did you go?</i>) হয়।"
+        },
+        {
+            id: 134,
+            ruleId: "R4",
+            target: "Indirect",
+            question: 'He said to her, "Please let me come in."',
+            answer: "He <b>requested</b> her <b>that</b> he <b>might</b> come in.",
+            bn: "সে তাকে অনুরোধ করল যাতে সে ভেতরে আসতে পারে।",
+            ex: "<strong>Imperative (Let me):</strong> <i>Please</i> ও <i>let me</i> থাকায় <b>requested + Obj + that + Sub + might + V1</b> বসেছে।"
+        },
+        {
+            id: 135,
+            ruleId: "R3",
+            target: "Indirect",
+            question: 'I said angrily, "Don\'t disturb me. Please leave me alone."',
+            answer: "I <b>angrily forbade</b> him <b>to</b> disturb me <b>and requested</b> him <b>to</b> leave me alone.",
+            bn: "আমি রেগে গিয়ে তাকে আমাকে বিরক্ত করতে নিষেধ করলাম এবং আমাকে একা ছেড়ে দিতে অনুরোধ করলাম।",
+            ex: "<strong>দুটি Imperative একসাথে:</strong> ১ম অংশে <i>Don't</i> থাকায় <b>forbade...to</b> (এখানে আর <i>not</i> বসে না) এবং ২য় অংশে <i>Please</i> থাকায় <b>and requested...to</b> যুক্ত হয়েছে।"
+        },
+        {
+            id: 136,
+            ruleId: "R7",
+            target: "Indirect",
+            question: 'He said, "No, sir, I have not seen it."',
+            answer: "<b>Addressing him as sir</b>, he <b>replied in the negative that</b> he <b>had not seen</b> it.",
+            bn: "তাঁকে স্যার সম্বোধন করে সে না-সূচক জবাব দিল যে সে এটি দেখেনি।",
+            ex: "<strong>Sir + No:</strong> <i>sir</i> থাকায় <b>Addressing him as sir</b> (অথবা <i>respectfully</i>), <i>No</i> থাকায় <b>replied in the negative</b> এবং <b>have not seen → had not seen</b> হয়েছে।"
+        }
+
+            ];
+            // ===== DATABASE END =====
+
+            // =================================================================
+            // 4. STATE, PERSISTENT BOOKMARKS & NON-REPEATING RANDOM POOL
+            // =================================================================
+            let bookmarks = [];
+            try {
+                const rawBm = safeGet(BM_KEY);
+                if (rawBm) {
+                    const parsed = JSON.parse(rawBm);
+                    if (Array.isArray(parsed)) bookmarks = parsed;
+                }
+            } catch (e) {
+                bookmarks = [];
+            }
+
+            const randomPool = {
+                order: [],
+                cursor: -1,
+                currentItem: null
+            };
+
+            function refillRandomPool(lastShownId) {
+                const ids = narrationData.map(function (q) { return q.id; });
+                for (let i = ids.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const tmp = ids[i];
+                    ids[i] = ids[j];
+                    ids[j] = tmp;
+                }
+                if (ids.length > 1 && lastShownId !== null && ids[0] === lastShownId) {
+                    const swapIdx = Math.floor(Math.random() * (ids.length - 1)) + 1;
+                    const tmp = ids[0];
+                    ids[0] = ids[swapIdx];
+                    ids[swapIdx] = tmp;
+                }
+                randomPool.order = ids;
+                randomPool.cursor = 0;
+            }
+
+            function pickNextRandomQuestion(forceFreshPool) {
+                if (narrationData.length === 0) {
+                    randomPool.currentItem = null;
+                    return null;
+                }
+                const prevId = randomPool.currentItem ? randomPool.currentItem.id : null;
+                if (
+                    forceFreshPool ||
+                    randomPool.order.length !== narrationData.length ||
+                    randomPool.cursor < 0 ||
+                    randomPool.cursor >= randomPool.order.length - 1
+                ) {
+                    refillRandomPool(prevId);
+                } else {
+                    randomPool.cursor += 1;
+                }
+                const targetId = randomPool.order[randomPool.cursor];
+                randomPool.currentItem = narrationData.find(function (q) { return q.id === targetId; }) || narrationData[0];
+                return randomPool.currentItem;
+            }
+
+            const state = {
+                tab: "rules",          // 'rules' | 'all' | 'random' | 'bookmarks'
+                activeRuleId: null,
+                searchQuery: "",
+                targetFilter: "all",   // 'all' | 'Indirect' | 'Direct'
+                revealAll: false,
+                rulesScrollTop: 0
+            };
+
+            const topHeader = document.getElementById("topHeader");
+            const mainView = document.getElementById("mainView");
+            const headerCountPill = document.getElementById("headerCountPill");
+            const dockBmBadge = document.getElementById("dockBmBadge");
+            const confirmModal = document.getElementById("confirmModal");
+
+            function updateCounters() {
+                headerCountPill.textContent = toBn(narrationData.length) + "টি প্রশ্ন";
+                if (bookmarks.length > 0) {
+                    dockBmBadge.textContent = toBn(bookmarks.length);
+                    dockBmBadge.classList.add("show");
+                } else {
+                    dockBmBadge.classList.remove("show");
+                }
+            }
+
+            function syncDock(tabName) {
+                document.querySelectorAll(".dock-tab").forEach(function (btn) {
+                    btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+                });
+            }
+
+            // =================================================================
+            // 5. QUESTION CARD BUILDER (ZERO RULE CLUES BEFORE TAP)
+            // =================================================================
+            function starIconSVG(filled) {
+                return (
+                    '<svg width="18" height="18" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>' +
+                    '</svg>'
+                );
+            }
+
+            function buildQuestionCardHTML(item, isRandomHero) {
+                const isSaved = bookmarks.indexOf(item.id) !== -1;
+                const rule = ruleMap[item.ruleId];
+                const pillLabel = rule ? (rule.id + " • " + rule.shortTitle) : item.ruleId;
+                const openCls = (!isRandomHero && state.revealAll) ? " open" : "";
+                const heroCls = isRandomHero ? " random-hero" : "";
+
+                return (
+                    '<article class="q-card' + heroCls + openCls + '" data-qid="' + item.id + '">' +
+                        '<div class="q-top">' +
+                            '<div style="flex:1;min-width:0;">' +
+                                '<div class="q-meta-row">' +
+                                    '<span class="q-num">#' + toBn(item.id) + '</span>' +
+                                    '<span class="q-target qt-' + item.target + '">' + item.target + '</span>' +
+                                '</div>' +
+                                '<div class="q-text">' + item.question + '</div>' +
+                            '</div>' +
+                            '<button type="button" class="bm-btn' + (isSaved ? ' saved' : '') + '" data-bm-id="' + item.id + '" aria-label="বুকমার্ক">' +
+                                starIconSVG(isSaved) +
+                            '</button>' +
+                        '</div>' +
+
+                        (isRandomHero
+                            ? '<button type="button" class="toggle-reveal-btn" data-action="toggle-random">👁️ উত্তর দেখুন</button>'
+                            : '<div class="tap-hint">উত্তর দেখতে ট্যাপ করুন</div>') +
+
+                        '<div class="ans-drawer">' +
+                            '<button type="button" class="rule-pill-btn" data-jump-rule="' + item.ruleId + '" title="এই রুলটি দেখুন">⚡ ' + pillLabel + '</button>' +
+                            '<div class="ans-box">' +
+                                '<span class="ans-tag">✓ ' + item.target + ' Answer</span>' +
+                                '<div>' + item.answer + '</div>' +
+                            '</div>' +
+                            '<div class="bn-line">🇧🇩 ' + item.bn + '</div>' +
+                            '<div class="ex-box">💡 <strong>ব্যাখ্যা:</strong> ' + item.ex + '</div>' +
+                        '</div>' +
+                    '</article>'
+                );
+            }
+
+            // =================================================================
+            // 6. VIEW RENDERERS
+            // =================================================================
+            function renderRulesHome(restoreScroll) {
+                state.activeRuleId = null;
+                topHeader.classList.remove("header-hidden");
+
+                let cardsHTML = "";
+                masterRules.forEach(function (rule) {
+                    const count = narrationData.filter(function (q) { return q.ruleId === rule.id; }).length;
+                    cardsHTML +=
+                        '<section class="rule-card clickable" data-open-rule="' + rule.id + '">' +
+                            '<div class="rule-head">' +
+                                '<div class="rule-top-row">' +
+                                    '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                    '<span class="r-count">' + toBn(count) + 'টি প্রশ্ন</span>' +
+                                '</div>' +
+                                '<h2 class="rule-title">' + rule.title + '</h2>' +
+                            '</div>' +
+                            '<div class="formula-chip">' + rule.formulaHTML + '</div>' +
+                        '</section>';
+                });
+
+                mainView.innerHTML =
+                    '<div class="legend-row">' +
+                        '<div class="legend-chips">' +
+                            '<span class="legend-chip lc-ind">Indirect</span>' +
+                            '<span class="legend-chip lc-dir">Direct</span>' +
+                        '</div>' +
+                        '<span class="legend-hint">ট্যাপ করে বিস্তারিত ও প্রশ্ন দেখুন</span>' +
+                    '</div>' +
+                    '<div class="rules-stack">' + cardsHTML + '</div>';
+
+                mainView.scrollTop = restoreScroll ? state.rulesScrollTop : 0;
+            }
+
+            function renderRuleDetail(ruleId, keepScroll) {
+                const rule = ruleMap[ruleId];
+                if (!rule) return;
+
+                if (state.tab === "rules" && !state.activeRuleId) {
+                    state.rulesScrollTop = mainView.scrollTop;
+                }
+                const prevScroll = mainView.scrollTop;
+                state.activeRuleId = ruleId;
+                topHeader.classList.remove("header-hidden");
+
+                const list = narrationData.filter(function (q) { return q.ruleId === ruleId; });
+
+                let html =
+                    '<div class="detail-bar">' +
+                        '<button type="button" class="back-btn" id="backRulesBtn">← ফিরে যান</button>' +
+                        '<button type="button" class="reveal-all-btn' + (state.revealAll ? ' active' : '') + '" id="detailRevealBtn">' +
+                            (state.revealAll ? '🙈 সব লুকান' : '👁️ সব উত্তর') +
+                        '</button>' +
+                    '</div>' +
+
+                    '<section class="rule-card">' +
+                        '<div class="rule-head">' +
+                            '<div class="rule-top-row">' +
+                                '<span class="r-badge ' + rule.badgeClass + '">' + rule.id + '</span>' +
+                                '<span class="r-count">' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                            '</div>' +
+                            '<h2 class="rule-title">' + rule.title + '</h2>' +
+                        '</div>' +
+                        '<div class="formula-chip">' + rule.formulaHTML + '</div>' +
+                    '</section>' +
+
+                    /* Collapsed-by-default Details Drawer */
+                    '<button type="button" class="note-toggle-btn" id="noteToggleBtn">' +
+                        '<span>✍️ নিয়মের বিস্তারিত, চার্ট ও Exam Tips দেখুন</span>' +
+                        '<span class="note-chevron">▾</span>' +
+                    '</button>' +
+                    '<div class="note-drawer" id="noteDrawer">' +
+                        rule.detailsHTML +
+                    '</div>' +
+
+                    '<div class="section-heading">' +
+                        '<h3>📝 এই রুলের প্র্যাকটিস প্রশ্ন</h3>' +
+                        '<span>' + toBn(list.length) + 'টি প্রশ্ন</span>' +
+                    '</div>';
+
+                if (list.length === 0) {
+                    html += '<div class="empty-state"><span class="empty-emoji">📭</span>এই রুলের কোনো প্রশ্ন এখনো যুক্ত করা হয়নি।</div>';
+                } else {
+                    list.forEach(function (q) {
+                        html += buildQuestionCardHTML(q, false);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllQuestionsTab(keepScroll) {
+                state.activeRuleId = null;
+                const prevScroll = mainView.scrollTop;
+                topHeader.classList.remove("header-hidden");
+
+                const cAll = narrationData.length;
+                const cInd = narrationData.filter(function (q) { return q.target === "Indirect"; }).length;
+                const cDir = narrationData.filter(function (q) { return q.target === "Direct"; }).length;
+
+                mainView.innerHTML =
+                    '<div class="search-wrap">' +
+                        '<span class="search-icon">' +
+                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' +
+                            '</svg>' +
+                        '</span>' +
+                        '<input type="text" class="search-input" id="allSearchInput" placeholder="প্রশ্ন, উত্তর বা বাংলা অর্থ খুঁজুন..." value="' + state.searchQuery.replace(/"/g, "&quot;") + '">' +
+                        '<button type="button" class="search-clear' + (state.searchQuery ? ' show' : '') + '" id="searchClearBtn" aria-label="Clear">✕</button>' +
+                    '</div>' +
+
+                    '<div class="filter-row">' +
+                        '<div class="filter-group">' +
+                            '<button type="button" class="filter-chip' + (state.targetFilter === 'all' ? ' active-all' : '') + '" data-filter="all">সব (' + toBn(cAll) + ')</button>' +
+                            '<button type="button" class="filter-chip' + (state.targetFilter === 'Indirect' ? ' active-Indirect' : '') + '" data-filter="Indirect">Indirect (' + toBn(cInd) + ')</button>' +
+                            '<button type="button" class="filter-chip' + (state.targetFilter === 'Direct' ? ' active-Direct' : '') + '" data-filter="Direct">Direct (' + toBn(cDir) + ')</button>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div id="allListContainer"></div>';
+
+                renderAllListOnly();
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderAllListOnly() {
+                const container = document.getElementById("allListContainer");
+                if (!container) return;
+
+                const qLower = state.searchQuery.trim().toLowerCase();
+                const filtered = narrationData.filter(function (item) {
+                    if (state.targetFilter !== "all" && item.target !== state.targetFilter) return false;
+                    if (!qLower) return true;
+                    const plainAns = item.answer.replace(/<[^>]*>/g, "").toLowerCase();
+                    return (
+                        item.question.toLowerCase().indexOf(qLower) !== -1 ||
+                        plainAns.indexOf(qLower) !== -1 ||
+                        item.bn.toLowerCase().indexOf(qLower) !== -1 ||
+                        String(item.id) === qLower
+                    );
+                });
+
+                if (filtered.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><span class="empty-emoji">🔍</span>কোনো প্রশ্ন পাওয়া যায়নি। অন্য শব্দ দিয়ে চেষ্টা করুন।</div>';
+                    return;
+                }
+
+                let cards = "";
+                filtered.forEach(function (q) {
+                    cards += buildQuestionCardHTML(q, false);
+                });
+                container.innerHTML = cards;
+            }
+
+            function renderRandomQuizTab(forceNew, forceFreshPool) {
+                state.activeRuleId = null;
+                topHeader.classList.remove("header-hidden");
+
+                if (narrationData.length === 0) {
+                    mainView.innerHTML = '<div class="empty-state"><span class="empty-emoji">📭</span>ডাটাবেজে কোনো প্রশ্ন নেই।</div>';
+                    return;
+                }
+
+                if (forceFreshPool || forceNew || !randomPool.currentItem) {
+                    pickNextRandomQuestion(Boolean(forceFreshPool));
+                }
+
+                const item = randomPool.currentItem;
+                const progressText = "🎯 র‍্যান্ডম কুইজ • " + toBn(randomPool.cursor + 1) + " / " + toBn(narrationData.length);
+
+                mainView.innerHTML =
+                    '<div class="random-stage">' +
+                        '<div class="random-top-bar">' +
+                            '<span class="random-pill">' + progressText + '</span>' +
+                            '<button type="button" class="reshuffle-mini-btn" id="reshufflePoolBtn">↻ রিসেট</button>' +
+                        '</div>' +
+                        buildQuestionCardHTML(item, true) +
+                        '<button type="button" class="next-random-btn" id="nextRandomBtn">🎲 পরের র‍্যান্ডম প্রশ্ন</button>' +
+                    '</div>';
+
+                mainView.scrollTop = 0;
+            }
+
+            function renderBookmarksTab(keepScroll) {
+                state.activeRuleId = null;
+                const prevScroll = mainView.scrollTop;
+                topHeader.classList.remove("header-hidden");
+
+                const savedList = narrationData.filter(function (q) {
+                    return bookmarks.indexOf(q.id) !== -1;
+                });
+
+                let html =
+                    '<div class="section-heading">' +
+                        '<h3>⭐ বুকমার্ক (' + toBn(savedList.length) + 'টি)</h3>' +
+                        (savedList.length > 0
+                            ? '<button type="button" class="clear-bm-btn" id="clearAllBmBtn">সব মুছুন</button>'
+                            : '<span>০টি সেভ করা</span>') +
+                    '</div>';
+
+                if (savedList.length === 0) {
+                    html +=
+                        '<div class="empty-state">' +
+                            '<span class="empty-emoji">⭐</span>' +
+                            'এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি।<br>' +
+                            'কঠিন বা গুরুত্বপূর্ণ প্রশ্ন সেভ করতে কার্ডের তারকা আইকনে ট্যাপ করুন।' +
+                        '</div>';
+                } else {
+                    savedList.forEach(function (q) {
+                        html += buildQuestionCardHTML(q, false);
+                    });
+                }
+
+                mainView.innerHTML = html;
+                mainView.scrollTop = keepScroll ? prevScroll : 0;
+            }
+
+            function renderCurrentView(keepScroll) {
+                if (state.tab === "rules") {
+                    if (state.activeRuleId) renderRuleDetail(state.activeRuleId, Boolean(keepScroll));
+                    else renderRulesHome(false);
+                } else if (state.tab === "all") {
+                    renderAllQuestionsTab(Boolean(keepScroll));
+                } else if (state.tab === "random") {
+                    renderRandomQuizTab(false, false);
+                } else if (state.tab === "bookmarks") {
+                    renderBookmarksTab(Boolean(keepScroll));
+                }
+            }
+
+            function syncRandomToggleButton(card) {
+                if (!card || !card.classList.contains("random-hero")) return;
+                const btn = card.querySelector("[data-action='toggle-random']");
+                if (btn) {
+                    btn.textContent = card.classList.contains("open") ? "🙈 উত্তর লুকান" : "👁️ উত্তর দেখুন";
+                }
+            }
+
+            // =================================================================
+            // 7. AUTO-HIDING FROSTED TOP HEADER ON SCROLL
+            // =================================================================
+            let lastScrollTop = 0;
+            mainView.addEventListener("scroll", function () {
+                const cur = mainView.scrollTop;
+                if (cur <= 28) {
+                    topHeader.classList.remove("header-hidden");
+                } else if (cur > lastScrollTop + 8 && cur > 54) {
+                    topHeader.classList.add("header-hidden");
+                } else if (cur < lastScrollTop - 6) {
+                    topHeader.classList.remove("header-hidden");
+                }
+                lastScrollTop = cur;
+            }, { passive: true });
+
+            // =================================================================
+            // 8. DELEGATED EVENT HANDLERS
+            // =================================================================
+            mainView.addEventListener("click", function (e) {
+                const target = e.target;
+
+                // Back to Rules Home
+                if (target.closest("#backRulesBtn")) {
+                    state.activeRuleId = null;
+                    state.revealAll = false;
+                    if (state.tab === "rules") renderRulesHome(true);
+                    else renderCurrentView(false);
+                    return;
+                }
+
+                // Reveal All inside Rule Detail
+                if (target.closest("#detailRevealBtn")) {
+                    state.revealAll = !state.revealAll;
+                    renderRuleDetail(state.activeRuleId, true);
+                    return;
+                }
+
+                // Next Random Question
+                if (target.closest("#nextRandomBtn")) {
+                    renderRandomQuizTab(true, false);
+                    return;
+                }
+
+                // Reset / Reshuffle Random Pool
+                if (target.closest("#reshufflePoolBtn")) {
+                    renderRandomQuizTab(true, true);
+                    return;
+                }
+
+                // Toggle Reveal Button inside Random Hero Card
+                const toggleRandomBtn = target.closest("[data-action='toggle-random']");
+                if (toggleRandomBtn) {
+                    e.stopPropagation();
+                    const card = toggleRandomBtn.closest(".q-card");
+                    if (card) {
+                        card.classList.toggle("open");
+                        syncRandomToggleButton(card);
+                    }
+                    return;
+                }
+
+                // Collapsible Rule Details Drawer Toggle
+                const noteBtn = target.closest("#noteToggleBtn");
+                if (noteBtn) {
+                    const drawer = document.getElementById("noteDrawer");
+                    if (drawer) {
+                        const isOpen = drawer.classList.toggle("open");
+                        noteBtn.classList.toggle("open", isOpen);
+                    }
+                    return;
+                }
+
+                // Filter Chips on All Questions Tab
+                const fChip = target.closest(".filter-chip");
+                if (fChip) {
+                    state.targetFilter = fChip.getAttribute("data-filter");
+                    document.querySelectorAll(".filter-chip").forEach(function (c) {
+                        const val = c.getAttribute("data-filter");
+                        c.className = "filter-chip" + (val === state.targetFilter ? (" active-" + val) : "");
+                    });
+                    renderAllListOnly();
+                    return;
+                }
+
+                // Clear Search Button
+                if (target.closest("#searchClearBtn")) {
+                    state.searchQuery = "";
+                    const inp = document.getElementById("allSearchInput");
+                    const clr = document.getElementById("searchClearBtn");
+                    if (inp) { inp.value = ""; inp.focus(); }
+                    if (clr) clr.classList.remove("show");
+                    renderAllListOnly();
+                    return;
+                }
+
+                // Clear All Bookmarks -> Open Custom Modal
+                if (target.closest("#clearAllBmBtn")) {
+                    confirmModal.classList.add("show");
+                    return;
+                }
+
+                // Bookmark Star Toggle
+                const bmBtn = target.closest(".bm-btn");
+                if (bmBtn) {
+                    e.stopPropagation();
+                    const qid = Number(bmBtn.getAttribute("data-bm-id"));
+                    const idx = bookmarks.indexOf(qid);
+
+                    if (idx !== -1) {
+                        bookmarks.splice(idx, 1);
+                        bmBtn.classList.remove("saved");
+                        bmBtn.innerHTML = starIconSVG(false);
+                    } else {
+                        bookmarks.push(qid);
+                        bmBtn.classList.add("saved");
+                        bmBtn.innerHTML = starIconSVG(true);
+                    }
+                    safeSet(BM_KEY, JSON.stringify(bookmarks));
+                    updateCounters();
+
+                    if (state.tab === "bookmarks" && !state.activeRuleId) {
+                        renderBookmarksTab(true);
+                    }
+                    return;
+                }
+
+                // Jump to Rule Detail from Violet Rule Pill
+                const jumpPill = target.closest(".rule-pill-btn");
+                if (jumpPill) {
+                    e.stopPropagation();
+                    const rId = jumpPill.getAttribute("data-jump-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Open Rule Detail from Compact Rule Card
+                const ruleCard = target.closest(".rule-card.clickable");
+                if (ruleCard) {
+                    const rId = ruleCard.getAttribute("data-open-rule");
+                    state.revealAll = false;
+                    renderRuleDetail(rId, false);
+                    return;
+                }
+
+                // Allow text selection inside answer/explanation without collapsing
+                if (target.closest(".ex-box") || target.closest(".ans-box")) {
+                    e.stopPropagation();
+                    return;
+                }
+
+                // Toggle Question Card Answer Panel
+                const qCard = target.closest(".q-card");
+                if (qCard) {
+                    qCard.classList.toggle("open");
+                    syncRandomToggleButton(qCard);
+                }
+            });
+
+            // Live Search Input Handler
+            mainView.addEventListener("input", function (e) {
+                if (e.target && e.target.id === "allSearchInput") {
+                    state.searchQuery = e.target.value;
+                    const clr = document.getElementById("searchClearBtn");
+                    if (clr) clr.classList.toggle("show", state.searchQuery.length > 0);
+                    renderAllListOnly();
+                }
+            });
+
+            // Floating 4-Tab Liquid Glass Dock Navigation
+            document.querySelector(".liquid-dock").addEventListener("click", function (e) {
+                const tabBtn = e.target.closest(".dock-tab");
+                if (!tabBtn) return;
+
+                const nextTab = tabBtn.getAttribute("data-tab");
+
+                // Tapping Random while ALREADY on Random immediately loads the next random question
+                if (nextTab === "random" && state.tab === "random" && !state.activeRuleId) {
+                    renderRandomQuizTab(true, false);
+                    return;
+                }
+
+                state.tab = nextTab;
+                state.activeRuleId = null;
+                state.revealAll = false;
+                syncDock(nextTab);
+
+                if (nextTab === "random") {
+                    renderRandomQuizTab(true, false);
+                } else {
+                    renderCurrentView(false);
+                }
+            });
+
+            // Custom Confirmation Modal Listeners
+            document.getElementById("modalCancelBtn").addEventListener("click", function () {
+                confirmModal.classList.remove("show");
+            });
+            document.getElementById("modalConfirmBtn").addEventListener("click", function () {
+                bookmarks = [];
+                safeSet(BM_KEY, JSON.stringify(bookmarks));
+                updateCounters();
+                confirmModal.classList.remove("show");
+                if (state.tab === "bookmarks") renderBookmarksTab(false);
+            });
+            confirmModal.addEventListener("click", function (e) {
+                if (e.target === confirmModal) confirmModal.classList.remove("show");
+            });
+
+            // =================================================================
+            // 9. INITIALIZE APPLICATION
+            // =================================================================
+            function init() {
+                updateCounters();
+                renderRulesHome(false);
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
