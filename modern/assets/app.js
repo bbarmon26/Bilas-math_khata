@@ -15,8 +15,9 @@
       name: 'বাংলা',
       shortName: 'বাংলা',
       subtitle: 'সাহিত্য ও ব্যাকরণ',
-      color: '#059669',
-      soft: 'rgba(5, 150, 105, 0.13)',
+      color: '#28a745',
+      gradient: 'linear-gradient(180deg, #34c759 0%, #248a3d 100%)',
+      soft: 'rgba(52, 199, 89, 0.14)',
       icon: 'feather',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=840059015&single=true&output=csv'
     },
@@ -25,8 +26,9 @@
       name: 'English',
       shortName: 'English',
       subtitle: 'Grammar & Vocab',
-      color: '#e11d48',
-      soft: 'rgba(225, 29, 72, 0.12)',
+      color: '#ff375f',
+      gradient: 'linear-gradient(180deg, #ff4f73 0%, #e11d48 100%)',
+      soft: 'rgba(255, 55, 95, 0.13)',
       icon: 'bookOpen',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=1921260160&single=true&output=csv'
     },
@@ -35,8 +37,9 @@
       name: 'গণিত',
       shortName: 'গণিত',
       subtitle: 'শর্টকাট ও বেসিক',
-      color: '#2563eb',
-      soft: 'rgba(37, 99, 235, 0.12)',
+      color: '#007aff',
+      gradient: 'linear-gradient(180deg, #2b92ff 0%, #0066e6 100%)',
+      soft: 'rgba(0, 122, 255, 0.13)',
       icon: 'calculator',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=566628590&single=true&output=csv'
     },
@@ -45,8 +48,9 @@
       name: 'সাধারণ জ্ঞান',
       shortName: 'সা. জ্ঞান',
       subtitle: 'বাংলাদেশ ও আন্তর্জাতিক',
-      color: '#d97706',
-      soft: 'rgba(217, 119, 6, 0.13)',
+      color: '#ff9500',
+      gradient: 'linear-gradient(180deg, #ffaa2b 0%, #e07b00 100%)',
+      soft: 'rgba(255, 149, 0, 0.15)',
       icon: 'globe',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=570235809&single=true&output=csv'
     },
@@ -55,8 +59,9 @@
       name: 'BCS প্রশ্ন ব্যাংক',
       shortName: 'BCS',
       subtitle: 'বিগত প্রশ্ন সমাধান',
-      color: '#4f46e5',
-      soft: 'rgba(79, 70, 229, 0.12)',
+      color: '#0ea5e9',
+      gradient: 'linear-gradient(180deg, #32ade6 0%, #0284c7 100%)',
+      soft: 'rgba(14, 165, 233, 0.14)',
       icon: 'graduationCap',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=78346882&single=true&output=csv'
     }
@@ -414,7 +419,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#0b1120' : '#0d9488');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f2f7');
     }
     const toggleBtn = document.getElementById('themeToggleBtn');
     if (toggleBtn) {
@@ -591,7 +596,6 @@
     const subEl = document.getElementById('topSubtitle');
 
     const isRootTab = state.view === 'home' || state.view === 'search' || state.view === 'saved';
-    document.body.classList.toggle('is-bookshelf-home', state.view === 'home');
 
     if (isRootTab) {
       backBtn.classList.add('hidden');
@@ -712,104 +716,21 @@
     bindViewEvents(main);
   }
 
-  /* --- Minimalist Braun-Style Wall Clock --- */
-  function renderMiniClock() {
-    const ticks = Array.from({ length: 12 }, (_, i) => {
-      const major = i % 3 === 0 ? ' is-major' : '';
-      return `<span class="mini-clock-tick${major}" style="transform:rotate(${i * 30}deg)"></span>`;
-    }).join('');
-    return `
-      <div class="mini-clock" aria-hidden="true">
-        ${ticks}
-        <span class="mini-hand mini-hour" id="miniHourHand"></span>
-        <span class="mini-hand mini-min" id="miniMinHand"></span>
-        <span class="mini-hand mini-sec" id="miniSecHand"></span>
-        <span class="mini-clock-dot"></span>
-      </div>
-    `;
-  }
-
-  function updateMiniClock() {
-    const hh = document.getElementById('miniHourHand');
-    const mm = document.getElementById('miniMinHand');
-    const ss = document.getElementById('miniSecHand');
-    if (!hh || !mm || !ss) return;
+  function getBnDateString() {
+    const days = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+    const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
     const now = new Date();
-    const s = now.getSeconds();
-    const m = now.getMinutes();
-    const h = now.getHours() % 12;
-    ss.style.transform = `rotate(${s * 6}deg)`;
-    mm.style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
-    hh.style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
+    return `${days[now.getDay()]}, ${toBnNum(now.getDate())} ${months[now.getMonth()]}`;
   }
 
-  let miniClockTimer = null;
-  function ensureMiniClockTicker() {
-    updateMiniClock();
-    if (!miniClockTimer) {
-      miniClockTimer = setInterval(updateMiniClock, 1000);
-    }
-  }
-
-  function renderBookSlot(entry) {
-    if (entry.type === 'tracker') {
-      return `
-        <a href="../Study_Tracker.html" class="book-slot book-theme-tracker" aria-label="Study Tracker খুলুন">
-          <div class="book-ribbon"></div>
-          <div class="book-pages-edge"></div>
-          <div class="book-front">
-            <div class="book-spine-crease"></div>
-            <div class="book-elastic"></div>
-            <div class="book-emblem">${svgIcon('clipboardCheck')}</div>
-            <div class="book-meta-center">
-              <div class="book-title-text">ট্র্যাকার</div>
-              <div class="book-sub-text">Study Tracker</div>
-            </div>
-            <div class="book-foot">
-              <div class="book-foot-labels book-foot-center">
-                <span>দৈনিক রুটিন</span>
-              </div>
-            </div>
-          </div>
-        </a>
-      `;
-    }
-
-    const s = entry.subject;
-    const st = getSubjectStats(s.id);
-    const countLabel = st.total > 0 ? `${toBnNum(st.total)} টি` : (state.loading[s.id] ? 'লোড...' : '০ টি');
-    const idx = registerActionItem({ kind: 'open-subject', subjectId: s.id });
-    return `
-      <button type="button" class="book-slot book-theme-${s.id}" data-click-idx="${idx}" data-book-open="true" aria-label="${escapeHtml(s.name)} বই খুলুন">
-        <div class="book-ribbon"></div>
-        <div class="book-pages-edge"></div>
-        <div class="book-front">
-          <div class="book-spine-crease"></div>
-          <div class="book-frame"></div>
-          <div class="book-emblem">${svgIcon(s.icon)}</div>
-          <div class="book-meta-center">
-            <div class="book-title-text">${escapeHtml(s.shortName)}</div>
-            <div class="book-sub-text">${escapeHtml(s.subtitle)}</div>
-          </div>
-          <div class="book-foot">
-            <div class="book-progress-track">
-              <div class="book-progress-fill" style="width:${st.pct}%"></div>
-            </div>
-            <div class="book-foot-labels">
-              <span>${countLabel}</span>
-              <span>${toBnNum(st.pct)}%</span>
-            </div>
-          </div>
-        </div>
-      </button>
-    `;
-  }
-
-  /* --- Home View: Modern Architectural Gallery Bookshelf --- */
+  /* --- Home View: Modern iOS Premium --- */
   function renderHomeView() {
     const overall = getOverallStats();
+    const radius = 26;
+    const circumference = 2 * Math.PI * radius;
+    const dashOffset = circumference - (overall.pct / 100) * circumference;
 
-    // Compact Continue Reading bar above shelves
+    // Continue Reading iOS Inset Card
     let continueHtml = '';
     if (state.lastRead && state.lastRead.item) {
       const sub = SUBJECT_MAP[state.lastRead.subjectId];
@@ -822,64 +743,127 @@
         item: state.lastRead.item
       });
       continueHtml = `
-        <button type="button" class="shelf-continue" data-click-idx="${idx}">
-          <span class="shelf-continue-badge">সর্বশেষ</span>
-          <span class="shelf-continue-title">${sub ? escapeHtml(sub.shortName) + ' • ' : ''}${escapeHtml(title)}</span>
-          ${svgIcon('chevronRight', 'shelf-continue-arrow')}
+        <div class="ios-section-header">
+          <h2 class="ios-section-title">সর্বশেষ পড়া</h2>
+        </div>
+        <button type="button" class="ios-continue-card" data-click-idx="${idx}">
+          <div class="ios-squircle" style="background:${sub ? sub.gradient : 'linear-gradient(180deg, #2b92ff 0%, #0066e6 100%)'}">
+            ${svgIcon(sub ? sub.icon : 'bookOpen')}
+          </div>
+          <div class="ios-continue-body">
+            <div class="ios-continue-meta">${escapeHtml(sub ? sub.shortName : '')} • ${escapeHtml(relativeTimeBn(state.lastRead.timestamp))}</div>
+            <div class="ios-continue-title">${escapeHtml(title)}</div>
+          </div>
+          ${svgIcon('chevronRight', 'ios-chevron')}
         </button>
       `;
+
+      const extras = state.recent.slice(1, 6);
+      if (extras.length > 0) {
+        const chips = extras.map(rec => {
+          const rSub = SUBJECT_MAP[rec.subjectId];
+          const rTitle = rec.item.Subtopic || rec.item.Topic || 'নোট';
+          const rIdx = registerActionItem({ kind: 'open-item', subjectId: rec.subjectId, item: rec.item });
+          return `
+            <button type="button" class="recent-chip" data-click-idx="${rIdx}">
+              <span class="recent-dot" style="background:${rSub ? rSub.color : 'var(--accent)'}"></span>
+              <span>${escapeHtml(rTitle)}</span>
+            </button>
+          `;
+        }).join('');
+        continueHtml += `<div class="recent-strip">${chips}</div>`;
+      }
     }
 
-    // 5 Subject hardcovers + 1 Study Tracker folio = 6 balanced items
-    const allItems = [
-      ...SUBJECTS.map(s => ({ type: 'subject', subject: s })),
-      { type: 'tracker' }
-    ];
+    // 5 Subjects + Study Tracker = 6 balanced symmetrical iOS tiles (2×3 mobile, 3×2 desktop)
+    const subjectTiles = SUBJECTS.map(s => {
+      const st = getSubjectStats(s.id);
+      const countText = st.total > 0 ? `${toBnNum(st.total)} টি` : (state.loading[s.id] ? 'লোড...' : '০ টি');
+      const idx = registerActionItem({ kind: 'open-subject', subjectId: s.id });
+      return `
+        <button type="button" class="ios-tile" data-click-idx="${idx}">
+          <div class="ios-tile-top">
+            <div class="ios-squircle" style="background:${s.gradient}">
+              ${svgIcon(s.icon)}
+            </div>
+            <span class="ios-tile-count">${countText}</span>
+          </div>
+          <div class="ios-tile-name">${escapeHtml(s.shortName)}</div>
+          <div class="ios-tile-sub">${escapeHtml(s.subtitle)}</div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${st.pct}%; background:${s.color}"></div>
+          </div>
+          <div class="ios-tile-meta">
+            <span>${toBnNum(st.done)}/${toBnNum(st.total)}</span>
+            <span>${toBnNum(st.pct)}%</span>
+          </div>
+        </button>
+      `;
+    }).join('');
 
-    // Desktop/Tablet (>=620px): 2 shelves × 3 books | Mobile: 3 shelves × 2 books
-    const isWide = window.matchMedia && window.matchMedia('(min-width: 620px)').matches;
-    const perShelf = isWide ? 3 : 2;
-    const shelves = [];
-    for (let i = 0; i < allItems.length; i += perShelf) {
-      shelves.push(allItems.slice(i, i + perShelf));
-    }
-
-    const shelvesHtml = shelves.map(row => `
-      <div class="shelf-row">
-        <div class="shelf-items">
-          ${row.map(renderBookSlot).join('')}
+    const trackerTile = `
+      <a href="../Study_Tracker.html" class="ios-tile">
+        <div class="ios-tile-top">
+          <div class="ios-squircle" style="background:linear-gradient(180deg, #5e5ce6 0%, #3a38c2 100%)">
+            ${svgIcon('clipboardCheck')}
+          </div>
+          <span class="ios-tile-count">টুল</span>
         </div>
-        <div class="shelf-ledge" aria-hidden="true">
-          <div class="shelf-ledge-top"></div>
-          <div class="shelf-ledge-front"></div>
+        <div class="ios-tile-name">ট্র্যাকার</div>
+        <div class="ios-tile-sub">দৈনিক রুটিন ও সময়</div>
+        <div class="ios-tile-badge-row">
+          <span>ওপেন করুন</span>
+          ${svgIcon('chevronRight')}
         </div>
-      </div>
-    `).join('');
+      </a>
+    `;
 
     return `
       <div id="pwaBannerSlot"></div>
 
-      <section class="gallery-header" aria-label="পড়াশোনার অগ্রগতি">
-        <div class="gallery-header-text">
-          <p class="gallery-greeting">${getGreeting()}</p>
-          <h1 class="gallery-title">আপনার ডিজিটাল বুকশেলফ</h1>
-          <div class="gallery-progress-row">
-            <div class="gallery-progress-bar">
-              <div class="gallery-progress-fill" style="width:${overall.pct}%"></div>
-            </div>
-            <span class="gallery-progress-meta"><strong>${toBnNum(overall.done)}</strong>/${toBnNum(overall.total)} সম্পন্ন • ${toBnNum(overall.pct)}%</span>
+      <header class="ios-large-header">
+        <p class="ios-date">${getBnDateString()} • ${getGreeting()}</p>
+        <h1 class="ios-large-title">আজকের পড়াশোনা</h1>
+      </header>
+
+      <button type="button" class="ios-spotlight" data-nav-tab="search">
+        ${svgIcon('search')}
+        <span>নোট, অধ্যায় বা কীওয়ার্ড খুঁজুন...</span>
+        <span class="ios-spotlight-kbd">/</span>
+      </button>
+
+      <section class="ios-progress-card" aria-label="পড়াশোনার অগ্রগতি">
+        <div class="ios-ring" aria-label="মোট অগ্রগতি ${overall.pct}%">
+          <svg viewBox="0 0 64 64">
+            <circle class="ios-ring-bg" cx="32" cy="32" r="${radius}"></circle>
+            <circle class="ios-ring-fg" cx="32" cy="32" r="${radius}"
+              stroke-dasharray="${circumference}"
+              stroke-dashoffset="${dashOffset}"></circle>
+          </svg>
+          <span class="ios-ring-label">${toBnNum(overall.pct)}%</span>
+        </div>
+        <div class="ios-progress-body">
+          <div class="ios-progress-label">সামগ্রিক প্রস্তুতি</div>
+          <div class="ios-progress-value">${toBnNum(overall.done)}<span>/${toBnNum(overall.total)} সম্পন্ন</span></div>
+          <div class="ios-progress-chips">
+            <span class="ios-stat-pill is-star">${svgIcon('star')}<span>${toBnNum(overall.starred)} গুরুত্বপূর্ণ</span></span>
+            <span class="ios-stat-pill">${svgIcon('bookOpen')}<span>৫ বিষয়</span></span>
           </div>
         </div>
-        ${renderMiniClock()}
       </section>
 
       ${continueHtml}
 
-      <section class="library-shelves" aria-label="বিষয়ভিত্তিক বইয়ের শেলফ">
-        ${shelvesHtml}
-      </section>
+      <div class="ios-section-header">
+        <h2 class="ios-section-title">বিষয়সমূহ</h2>
+        <button type="button" class="ios-section-link" data-nav-tab="saved">সংরক্ষিত</button>
+      </div>
+      <div class="ios-grid">
+        ${subjectTiles}
+        ${trackerTile}
+      </div>
 
-      <footer class="shelf-footer">
+      <footer class="app-footer">
         BILAS ACADEMY • স্মার্ট চাকরি প্রস্তুতি ২০২৬
       </footer>
     `;
@@ -994,7 +978,7 @@
           </div>
           <p class="subject-banner-stats">${toBnNum(st.done)}/${toBnNum(st.total)} সম্পন্ন (${toBnNum(st.pct)}%) • ${toBnNum(chapters.size)} টি অধ্যায়</p>
         </div>
-        <div class="subject-icon" style="background:${sub.soft}; color:${sub.color}">
+        <div class="ios-squircle" style="background:${sub.gradient}; width:46px; height:46px; border-radius:13px;">
           ${svgIcon(sub.icon)}
         </div>
       </div>
@@ -1359,20 +1343,11 @@
   let searchDebounce = null;
 
   function bindViewEvents(root) {
-    if (state.view === 'home') {
-      ensureMiniClockTicker();
-    }
-
-    // Simple click actions (bookshelf books, continue reading)
+    // Simple click actions (subject tiles, continue reading, recent pills)
     root.querySelectorAll('[data-click-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-click-idx'));
-        if (btn.hasAttribute('data-book-open')) {
-          btn.classList.add('is-opening');
-          setTimeout(() => triggerAction(idx), 220);
-        } else {
-          triggerAction(idx);
-        }
+        triggerAction(idx);
       });
     });
 
@@ -1977,14 +1952,6 @@
       deferredInstallPrompt = e;
       renderPwaBannerIfReady();
     });
-
-    // Reflow bookshelf rows cleanly between mobile (3×2) and desktop (2×3)
-    if (window.matchMedia) {
-      const mq = window.matchMedia('(min-width: 620px)');
-      const onBreak = () => { if (state.view === 'home') render(); };
-      if (mq.addEventListener) mq.addEventListener('change', onBreak);
-      else if (mq.addListener) mq.addListener(onBreak);
-    }
 
     bindSheetEvents();
     bindFullscreenEvents();
