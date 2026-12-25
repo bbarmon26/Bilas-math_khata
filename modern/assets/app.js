@@ -591,6 +591,7 @@
     const subEl = document.getElementById('topSubtitle');
 
     const isRootTab = state.view === 'home' || state.view === 'search' || state.view === 'saved';
+    document.body.classList.toggle('is-bookshelf-home', state.view === 'home');
 
     if (isRootTab) {
       backBtn.classList.add('hidden');
@@ -711,14 +712,104 @@
     bindViewEvents(main);
   }
 
-  /* --- Home View --- */
+  /* --- Minimalist Braun-Style Wall Clock --- */
+  function renderMiniClock() {
+    const ticks = Array.from({ length: 12 }, (_, i) => {
+      const major = i % 3 === 0 ? ' is-major' : '';
+      return `<span class="mini-clock-tick${major}" style="transform:rotate(${i * 30}deg)"></span>`;
+    }).join('');
+    return `
+      <div class="mini-clock" aria-hidden="true">
+        ${ticks}
+        <span class="mini-hand mini-hour" id="miniHourHand"></span>
+        <span class="mini-hand mini-min" id="miniMinHand"></span>
+        <span class="mini-hand mini-sec" id="miniSecHand"></span>
+        <span class="mini-clock-dot"></span>
+      </div>
+    `;
+  }
+
+  function updateMiniClock() {
+    const hh = document.getElementById('miniHourHand');
+    const mm = document.getElementById('miniMinHand');
+    const ss = document.getElementById('miniSecHand');
+    if (!hh || !mm || !ss) return;
+    const now = new Date();
+    const s = now.getSeconds();
+    const m = now.getMinutes();
+    const h = now.getHours() % 12;
+    ss.style.transform = `rotate(${s * 6}deg)`;
+    mm.style.transform = `rotate(${m * 6 + s * 0.1}deg)`;
+    hh.style.transform = `rotate(${h * 30 + m * 0.5}deg)`;
+  }
+
+  let miniClockTimer = null;
+  function ensureMiniClockTicker() {
+    updateMiniClock();
+    if (!miniClockTimer) {
+      miniClockTimer = setInterval(updateMiniClock, 1000);
+    }
+  }
+
+  function renderBookSlot(entry) {
+    if (entry.type === 'tracker') {
+      return `
+        <a href="../Study_Tracker.html" class="book-slot book-theme-tracker" aria-label="Study Tracker খুলুন">
+          <div class="book-ribbon"></div>
+          <div class="book-pages-edge"></div>
+          <div class="book-front">
+            <div class="book-spine-crease"></div>
+            <div class="book-elastic"></div>
+            <div class="book-emblem">${svgIcon('clipboardCheck')}</div>
+            <div class="book-meta-center">
+              <div class="book-title-text">ট্র্যাকার</div>
+              <div class="book-sub-text">Study Tracker</div>
+            </div>
+            <div class="book-foot">
+              <div class="book-foot-labels book-foot-center">
+                <span>দৈনিক রুটিন</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    const s = entry.subject;
+    const st = getSubjectStats(s.id);
+    const countLabel = st.total > 0 ? `${toBnNum(st.total)} টি` : (state.loading[s.id] ? 'লোড...' : '০ টি');
+    const idx = registerActionItem({ kind: 'open-subject', subjectId: s.id });
+    return `
+      <button type="button" class="book-slot book-theme-${s.id}" data-click-idx="${idx}" data-book-open="true" aria-label="${escapeHtml(s.name)} বই খুলুন">
+        <div class="book-ribbon"></div>
+        <div class="book-pages-edge"></div>
+        <div class="book-front">
+          <div class="book-spine-crease"></div>
+          <div class="book-frame"></div>
+          <div class="book-emblem">${svgIcon(s.icon)}</div>
+          <div class="book-meta-center">
+            <div class="book-title-text">${escapeHtml(s.shortName)}</div>
+            <div class="book-sub-text">${escapeHtml(s.subtitle)}</div>
+          </div>
+          <div class="book-foot">
+            <div class="book-progress-track">
+              <div class="book-progress-fill" style="width:${st.pct}%"></div>
+            </div>
+            <div class="book-foot-labels">
+              <span>${countLabel}</span>
+              <span>${toBnNum(st.pct)}%</span>
+            </div>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  /* --- Home View: Modern Architectural Gallery Bookshelf --- */
   function renderHomeView() {
     const overall = getOverallStats();
-    const radius = 24;
-    const circumference = 2 * Math.PI * radius;
-    const dashOffset = circumference - (overall.pct / 100) * circumference;
 
-    // Last Read card
+    // Compact Continue Reading bar above shelves
     let continueHtml = '';
     if (state.lastRead && state.lastRead.item) {
       const sub = SUBJECT_MAP[state.lastRead.subjectId];
@@ -731,124 +822,64 @@
         item: state.lastRead.item
       });
       continueHtml = `
-        <div class="section-header">
-          <h2 class="section-title">সর্বশেষ পড়া</h2>
-        </div>
-        <button type="button" class="continue-card" data-click-idx="${idx}">
-          <div class="continue-icon" style="background:${sub ? sub.soft : 'var(--accent-soft)'}; color:${sub ? sub.color : 'var(--accent)'}">
-            ${svgIcon(sub ? sub.icon : 'bookOpen')}
-          </div>
-          <div class="continue-body">
-            <div class="continue-meta">
-              <span class="continue-dot" style="background:${sub ? sub.color : 'var(--accent)'}"></span>
-              <span>${escapeHtml(sub ? sub.shortName : '')}</span>
-              <span>•</span>
-              <span>${escapeHtml(relativeTimeBn(state.lastRead.timestamp))}</span>
-            </div>
-            <div class="continue-title">${escapeHtml(title)}</div>
-          </div>
-          <div class="continue-arrow">${svgIcon('chevronRight')}</div>
+        <button type="button" class="shelf-continue" data-click-idx="${idx}">
+          <span class="shelf-continue-badge">সর্বশেষ</span>
+          <span class="shelf-continue-title">${sub ? escapeHtml(sub.shortName) + ' • ' : ''}${escapeHtml(title)}</span>
+          ${svgIcon('chevronRight', 'shelf-continue-arrow')}
         </button>
       `;
-
-      // Recent chips (skip first since it's already in Continue Reading)
-      const extras = state.recent.slice(1, 6);
-      if (extras.length > 0) {
-        const chips = extras.map(rec => {
-          const rSub = SUBJECT_MAP[rec.subjectId];
-          const rTitle = rec.item.Subtopic || rec.item.Topic || 'নোট';
-          const rIdx = registerActionItem({ kind: 'open-item', subjectId: rec.subjectId, item: rec.item });
-          return `
-            <button type="button" class="recent-chip" data-click-idx="${rIdx}">
-              <span class="continue-dot" style="background:${rSub ? rSub.color : 'var(--accent)'}"></span>
-              <span>${escapeHtml(rTitle)}</span>
-            </button>
-          `;
-        }).join('');
-        continueHtml += `<div class="recent-strip">${chips}</div>`;
-      }
     }
 
-    // Subject cards
-    const subjectsHtml = SUBJECTS.map(s => {
-      const st = getSubjectStats(s.id);
-      const countText = st.total > 0 ? `${toBnNum(st.total)} টি` : (state.loading[s.id] ? 'লোড...' : '০ টি');
-      const idx = registerActionItem({ kind: 'open-subject', subjectId: s.id });
-      return `
-        <button type="button" class="subject-card" data-click-idx="${idx}">
-          <div class="subject-card-top">
-            <div class="subject-icon" style="background:${s.soft}; color:${s.color}">
-              ${svgIcon(s.icon)}
-            </div>
-            <span class="subject-count">${countText}</span>
-          </div>
-          <div class="subject-name">${escapeHtml(s.shortName)}</div>
-          <div class="subject-sub">${escapeHtml(s.subtitle)}</div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${st.pct}%; background:${s.color}"></div>
-          </div>
-          <div class="subject-progress-meta">
-            <span>${toBnNum(st.done)}/${toBnNum(st.total)} সম্পন্ন</span>
-            <span>${toBnNum(st.pct)}%</span>
-          </div>
-        </button>
-      `;
-    }).join('');
+    // 5 Subject hardcovers + 1 Study Tracker folio = 6 balanced items
+    const allItems = [
+      ...SUBJECTS.map(s => ({ type: 'subject', subject: s })),
+      { type: 'tracker' }
+    ];
+
+    // Desktop/Tablet (>=620px): 2 shelves × 3 books | Mobile: 3 shelves × 2 books
+    const isWide = window.matchMedia && window.matchMedia('(min-width: 620px)').matches;
+    const perShelf = isWide ? 3 : 2;
+    const shelves = [];
+    for (let i = 0; i < allItems.length; i += perShelf) {
+      shelves.push(allItems.slice(i, i + perShelf));
+    }
+
+    const shelvesHtml = shelves.map(row => `
+      <div class="shelf-row">
+        <div class="shelf-items">
+          ${row.map(renderBookSlot).join('')}
+        </div>
+        <div class="shelf-ledge" aria-hidden="true">
+          <div class="shelf-ledge-top"></div>
+          <div class="shelf-ledge-front"></div>
+        </div>
+      </div>
+    `).join('');
 
     return `
       <div id="pwaBannerSlot"></div>
 
-      <section class="hero-card" aria-label="পড়াশোনার অগ্রগতি">
-        <div class="hero-top">
-          <div>
-            <p class="hero-greeting">${getGreeting()} 👋</p>
-            <h1 class="hero-heading">আজকের প্রস্তুতি শুরু করুন</h1>
-          </div>
-          <div class="hero-ring" aria-label="মোট অগ্রগতি ${overall.pct}%">
-            <svg viewBox="0 0 58 58">
-              <circle class="hero-ring-bg" cx="29" cy="29" r="${radius}"></circle>
-              <circle class="hero-ring-fg" cx="29" cy="29" r="${radius}"
-                stroke-dasharray="${circumference}"
-                stroke-dashoffset="${dashOffset}"></circle>
-            </svg>
-            <span class="hero-ring-label">${toBnNum(overall.pct)}%</span>
+      <section class="gallery-header" aria-label="পড়াশোনার অগ্রগতি">
+        <div class="gallery-header-text">
+          <p class="gallery-greeting">${getGreeting()}</p>
+          <h1 class="gallery-title">আপনার ডিজিটাল বুকশেলফ</h1>
+          <div class="gallery-progress-row">
+            <div class="gallery-progress-bar">
+              <div class="gallery-progress-fill" style="width:${overall.pct}%"></div>
+            </div>
+            <span class="gallery-progress-meta"><strong>${toBnNum(overall.done)}</strong>/${toBnNum(overall.total)} সম্পন্ন • ${toBnNum(overall.pct)}%</span>
           </div>
         </div>
-        <div class="hero-stats">
-          <span class="hero-stat">${svgIcon('checkCircle')}<span><strong>${toBnNum(overall.done)}</strong>/${toBnNum(overall.total)} সম্পন্ন</span></span>
-          <span class="hero-stat">${svgIcon('star')}<span><strong>${toBnNum(overall.starred)}</strong> টি গুরুত্বপূর্ণ</span></span>
-        </div>
+        ${renderMiniClock()}
       </section>
-
-      <button type="button" class="home-search-trigger" data-nav-tab="search">
-        ${svgIcon('search')}
-        <span>সব বিষয়ের নোট, অধ্যায় বা কীওয়ার্ড খুঁজুন...</span>
-        <span class="home-search-kbd">/</span>
-      </button>
 
       ${continueHtml}
 
-      <div class="section-header">
-        <h2 class="section-title">বিষয়সমূহ</h2>
-        <button type="button" class="section-link" data-nav-tab="saved">সংরক্ষিত দেখুন</button>
-      </div>
-      <div class="subjects-grid">
-        ${subjectsHtml}
-      </div>
+      <section class="library-shelves" aria-label="বিষয়ভিত্তিক বইয়ের শেলফ">
+        ${shelvesHtml}
+      </section>
 
-      <div class="section-header">
-        <h2 class="section-title">সহায়ক টুল</h2>
-      </div>
-      <a href="../Study_Tracker.html" class="tracker-card">
-        <div class="tracker-card-icon">${svgIcon('clipboardCheck')}</div>
-        <div class="tracker-card-text">
-          <div class="tracker-card-title">Study Tracker</div>
-          <div class="tracker-card-desc">দৈনিক পড়ার সময়, টার্গেট ও রুটিন ট্র্যাক করুন</div>
-        </div>
-        <div class="continue-arrow">${svgIcon('chevronRight')}</div>
-      </a>
-
-      <footer class="app-footer">
+      <footer class="shelf-footer">
         BILAS ACADEMY • স্মার্ট চাকরি প্রস্তুতি ২০২৬
       </footer>
     `;
@@ -1328,11 +1359,20 @@
   let searchDebounce = null;
 
   function bindViewEvents(root) {
-    // Simple click actions (home cards, continue, recent)
+    if (state.view === 'home') {
+      ensureMiniClockTicker();
+    }
+
+    // Simple click actions (bookshelf books, continue reading)
     root.querySelectorAll('[data-click-idx]').forEach(btn => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.getAttribute('data-click-idx'));
-        triggerAction(idx);
+        if (btn.hasAttribute('data-book-open')) {
+          btn.classList.add('is-opening');
+          setTimeout(() => triggerAction(idx), 220);
+        } else {
+          triggerAction(idx);
+        }
       });
     });
 
@@ -1937,6 +1977,14 @@
       deferredInstallPrompt = e;
       renderPwaBannerIfReady();
     });
+
+    // Reflow bookshelf rows cleanly between mobile (3×2) and desktop (2×3)
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(min-width: 620px)');
+      const onBreak = () => { if (state.view === 'home') render(); };
+      if (mq.addEventListener) mq.addEventListener('change', onBreak);
+      else if (mq.addListener) mq.addListener(onBreak);
+    }
 
     bindSheetEvents();
     bindFullscreenEvents();
