@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BILAS ACADEMY | আধুনিক স্টাডি হাব</title>
+  <meta name="description" content="বাংলা, English, গণিত, সাধারণ জ্ঞান ও BCS চাকরি প্রস্তুতির আধুনিক ডিজিটাল স্টাডি নোট, গ্লোবাল সার্চ ও প্রগ্রেস ট্র্যাকার অ্যাপ।">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="BILAS ACADEMY • স্মার্ট পড়াশোনা">
+  <meta property="og:description" content="চাকরি ও BCS প্রস্তুতির জন্য আধুনিক ডিজিটাল স্টাডি নোট ও প্রগ্রেস হাব।">
+  <meta property="og:image" content="https://bbarmon26.github.io/Bilas-math_khata/thumbbacca26v2.jpg?v=2">
+  <meta property="og:url" content="https://bbarmon26.github.io/Bilas-math_khata/modern/index.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- PWA & Theme -->
+  <meta name="theme-color" content="#0d9488">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="BILAS">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+
+  <!-- Typography (matches Study_Tracker.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('bilas_academy_theme');
+        var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./assets/app.css?v=3">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sticky Top App Bar -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button type="button" id="topBackBtn" class="icon-btn hidden" aria-label="পিছনে যান"></button>
+          <div id="topBrandMark" class="brand-mark">
+            <img src="./assets/icon-192.png" alt="BILAS Academy Logo">
+          </div>
+          <div class="topbar-title-wrap">
+            <span id="topTitle" class="topbar-title">BILAS ACADEMY</span>
+            <span id="topSubtitle" class="topbar-subtitle">স্মার্ট পড়াশোনা হাব</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="syncBtn" class="icon-btn" aria-label="নোট আপডেট করুন" title="সিঙ্ক করুন"></button>
+          <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="থিম পরিবর্তন করুন" title="লাইট/ডার্ক মোড"></button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dynamic Main Content -->
+    <main id="appMain" class="main-content" aria-live="polite"></main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav" aria-label="মূল নেভিগেশন">
+      <div class="bottom-nav-inner">
+        <button type="button" class="nav-tab active" data-tab="home" id="navHomeBtn">
+          <span id="navIconHome"></span>
+          <span>হোম</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="search" id="navSearchBtn">
+          <span id="navIconSearch"></span>
+          <span>খুঁজুন</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="saved" id="navSavedBtn">
+          <span id="navIconSaved"></span>
+          <span>সংরক্ষিত</span>
+        </button>
+        <a href="../Study_Tracker.html" class="nav-tab" id="navTrackerLink">
+          <span id="navIconTracker"></span>
+          <span>ট্র্যাকার</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Highlight / Done / Star Action Bottom Sheet -->
+  <div id="contextSheet" class="sheet-overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <h2 id="sheetTitle" class="sheet-title">নোট</h2>
+
+      <p class="sheet-label">হাইলাইট রঙ বেছে নিন</p>
+      <div class="color-swatches">
+        <button type="button" class="swatch-btn swatch-yellow" data-color="hl-yellow" aria-label="হলুদ হাইলাইট"></button>
+        <button type="button" class="swatch-btn swatch-green" data-color="hl-green" aria-label="সবুজ হাইলাইট"></button>
+        <button type="button" class="swatch-btn swatch-rose" data-color="hl-rose" aria-label="গোলাপি হাইলাইট"></button>
+        <button type="button" class="swatch-btn swatch-blue" data-color="hl-blue" aria-label="নীল হাইলাইট"></button>
+        <button type="button" class="swatch-btn swatch-none" data-color="none" aria-label="রঙ রিসেট করুন">✕</button>
+      </div>
+
+      <div class="sheet-actions">
+        <button type="button" id="sheetDoneBtn" class="sheet-action-btn">পড়া শেষ</button>
+        <button type="button" id="sheetStarBtn" class="sheet-action-btn">গুরুত্বপূর্ণ</button>
+      </div>
+
+      <button type="button" id="sheetCloseBtn" class="sheet-close-btn">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- Fullscreen PDF & Pinch-to-Zoom Image Viewer -->
+  <div id="fullscreenViewer" class="fs-viewer" role="dialog" aria-modal="true" aria-label="ফুলস্ক্রিন নোট ভিউয়ার">
+    <div class="fs-topbar">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span id="fsBadge" class="fs-badge">PDF</span>
+        <button type="button" id="fsModeBtn" class="fs-mode-btn hidden">জুম মোড</button>
+      </div>
+      <div class="fs-controls">
+        <div id="fsZoomGroup" class="hidden" style="display:flex;align-items:center;gap:6px">
+          <button type="button" id="fsZoomOutBtn" class="fs-btn" aria-label="জুম আউট"></button>
+          <button type="button" id="fsResetBtn" class="fs-btn" aria-label="রিসেট"></button>
+          <button type="button" id="fsZoomInBtn" class="fs-btn" aria-label="জুম ইন"></button>
+        </div>
+        <button type="button" id="fsCloseBtn" class="fs-btn fs-close" aria-label="বন্ধ করুন"></button>
+      </div>
+    </div>
+    <div id="fsViewport" class="fs-viewport">
+      <img id="fullscreenImg" src="" alt="Note Preview" class="hidden">
+      <iframe id="fullscreenFrame" class="hidden" src="" allow="autoplay" title="PDF Preview"></iframe>
+    </div>
+    <div id="fsFooter" class="fs-footer">নিচে স্ক্রল করে সব পেজ পড়ুন</div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./assets/app.js?v=3" defer></script>
+</body>
+</html>
