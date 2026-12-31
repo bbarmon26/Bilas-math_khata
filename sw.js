@@ -1,10 +1,10 @@
-const CACHE_NAME = 'bilas-academy-v8';
+const CACHE_NAME = 'bilas-academy-v9';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './assets/app.css?v=9',
-  './assets/app.js?v=9',
-  './assets/cloud-sync.js?v=9',
+  './assets/app.css?v=10',
+  './assets/app.js?v=10',
+  './assets/cloud-sync.js?v=10',
   './manifest.json',
   './assets/icon-192.png',
   './assets/icon-512.png',

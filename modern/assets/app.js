@@ -82,6 +82,8 @@
     lastRead: 'bilas_academy_last_read_v1',
     recent: 'bilas_academy_recent_v1',
     streak: 'bilas_academy_streak_v1',
+    profile: 'bilas_academy_profile_v1',
+    heroTheme: 'bilas_academy_hero_theme_v1',
     pwaDismissed: 'bilas_academy_pwa_dismissed'
   };
 
@@ -152,7 +154,7 @@
   }
 
   function toBnNum(val) {
-    return String(val).replace(/\d/g, d => BN_DIGITS[Number(d)]);
+    return String(val ?? '');
   }
 
   function safeParseJSON(raw, fallback) {
@@ -181,7 +183,8 @@
       key === KEYS.marks ||
       key === KEYS.lastRead ||
       key === KEYS.recent ||
-      key === KEYS.streak
+      key === KEYS.streak ||
+      key === KEYS.profile
     ) {
       window.BilasCloud?.schedulePush?.();
     }
@@ -331,6 +334,8 @@
     lastRead: loadStore(KEYS.lastRead, null),
     recent: loadStore(KEYS.recent, []),
     streak: loadStore(KEYS.streak, { count: 1, lastDate: '', todayDone: 0 }),
+    profile: loadStore(KEYS.profile, { displayName: '', bio: '', targetExam: '', avatarDataUrl: '' }),
+    heroThemeIdx: pickInitialHeroTheme(),
     isSyncing: false,
 
     // Context sheet
@@ -361,6 +366,18 @@
     panY: 0
   };
 
+  function pickInitialHeroTheme() {
+    const TOTAL = 6;
+    let prev = -1;
+    try { prev = Number(localStorage.getItem(KEYS.heroTheme)); } catch {}
+    let next = Math.floor(Math.random() * TOTAL);
+    if (!Number.isNaN(prev) && prev >= 0 && prev < TOTAL && next === prev) {
+      next = (prev + 1 + Math.floor(Math.random() * (TOTAL - 1))) % TOTAL;
+    }
+    try { localStorage.setItem(KEYS.heroTheme, String(next)); } catch {}
+    return next;
+  }
+
   function getTodayIso() {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -380,15 +397,11 @@
     if (incrementDone) s.todayDone = (s.todayDone || 0) + 1;
     state.streak = s;
     saveStore(KEYS.streak, s);
-    updateStreakPill();
   }
 
   function updateStreakPill() {
     const el = document.getElementById('streakPill');
-    if (!el) return;
-    const count = Math.max(1, (state.streak && state.streak.count) || 1);
-    el.innerHTML = `${svgIcon('flame')} <span>${toBnNum(count)} দিন</span>`;
-    el.classList.remove('hidden');
+    if (el) el.classList.add('hidden');
   }
 
   /* ------------------------------------------------------------------------
@@ -894,17 +907,24 @@
       </a>
     `;
 
+    const customName = (state.profile?.displayName || '').trim();
+    const greetingTitle = customName ? `${escapeHtml(customName.split(/\s+/)[0])}, আজকের পড়াশোনা` : 'আজকের পড়াশোনা';
+    const heroThemeClass = `hero-theme-${state.heroThemeIdx % 6}`;
+
     return `
       <div id="pwaBannerSlot"></div>
 
       <header class="home-greeting-row">
         <div>
           <p class="ios-date">${getBnDateString()} • ${getGreeting()}</p>
-          <h1 class="ios-large-title">আজকের পড়াশোনা</h1>
+          <h1 class="ios-large-title">${greetingTitle}</h1>
         </div>
       </header>
 
-      <section class="hero-glass-card" aria-label="পড়াশোনার অগ্রগতি">
+      <section class="hero-glass-card ${heroThemeClass}" aria-label="পড়াশোনার অগ্রগতি">
+        <button type="button" id="cycleHeroThemeBtn" class="hero-theme-btn" aria-label="প্রগ্রেস কার্ডের রঙ বদলান" title="রঙ বদলান">
+          ${svgIcon('palette')}
+        </button>
         <div class="hero-inner">
           <div class="ios-ring" aria-label="মোট অগ্রগতি ${overall.pct}%">
             <svg viewBox="0 0 72 72">
@@ -913,24 +933,24 @@
                 stroke-dasharray="${circumference}"
                 stroke-dashoffset="${dashOffset}"></circle>
             </svg>
-            <span class="ios-ring-label">${toBnNum(overall.pct)}%</span>
+            <span class="ios-ring-label">${overall.pct}%</span>
           </div>
           <div class="hero-body">
             <div class="hero-kicker">সামগ্রিক প্রস্তুতি</div>
-            <div class="hero-stat-main">${toBnNum(overall.done)}<span>/${toBnNum(overall.total)} নোট সম্পন্ন</span></div>
+            <div class="hero-stat-main">${overall.done} / ${overall.total} <span class="hero-stat-unit">নোট সম্পন্ন</span></div>
             <div class="hero-goal-track">
               <div class="hero-goal-fill" style="width:${goalPct}%"></div>
             </div>
             <div class="hero-goal-meta">
               <span>আজকের লক্ষ্য</span>
-              <span>${toBnNum(todayDone)}/${toBnNum(DAILY_GOAL)} টি</span>
+              <span class="num-clean">${todayDone}/${DAILY_GOAL} টি</span>
             </div>
           </div>
         </div>
         <div class="hero-footer-bar">
           <div class="hero-mini-pills">
-            <span class="hero-glass-pill">${svgIcon('star')}<span>${toBnNum(overall.starred)} স্টার</span></span>
-            <span class="hero-glass-pill">${svgIcon('bookOpen')}<span>${toBnNum(remaining)} বাকি</span></span>
+            <span class="hero-glass-pill">${svgIcon('star')}<span class="num-clean">${overall.starred} স্টার</span></span>
+            <span class="hero-glass-pill">${svgIcon('bookOpen')}<span class="num-clean">${remaining} বাকি</span></span>
           </div>
           ${heroResumeBtn}
         </div>
@@ -941,13 +961,6 @@
         <span>নোট, অধ্যায় বা কীওয়ার্ড খুঁজুন...</span>
         <span class="ios-spotlight-kbd">/</span>
       </button>
-
-      <div class="quick-strip" aria-label="দ্রুত অপশন">
-        <button type="button" class="quick-chip" data-quick-saved="star">${svgIcon('star')} <span>গুরুত্বপূর্ণ</span></button>
-        <button type="button" class="quick-chip" data-quick-saved="done">${svgIcon('checkCircle')} <span>সম্পন্ন</span></button>
-        <button type="button" class="quick-chip" data-quick-saved="hl-yellow">${svgIcon('palette')} <span>হাইলাইট</span></button>
-        <a href="../Study_Tracker.html" class="quick-chip">${svgIcon('clock')} <span>রুটিন</span></a>
-      </div>
 
       ${continueHtml}
 
@@ -961,7 +974,7 @@
       </div>
 
       <footer class="app-footer">
-        BILAS ACADEMY • স্মার্ট চাকরি প্রস্তুতি ২০২৬
+        BILAS ACADEMY • স্মার্ট চাকরি প্রস্তুতি 2027
       </footer>
     `;
   }
@@ -1016,7 +1029,7 @@
     if (q) {
       const matched = items.filter(item =>
         matchesQuery(item, q, sub)
-      ).filter(item => matchesFilter(makeNoteKey(item, sub.id), state.localFilter));
+      );
 
       listHtml = matched.length === 0
         ? renderEmptyState('search', 'কিছু পাওয়া যায়নি', 'অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন।')
@@ -1039,15 +1052,6 @@
       const cards = [];
       chapters.forEach((chItems, chName) => {
         const chKey = makeItemKey(sub.id, 'chapter', chName);
-        if (!matchesFilter(chKey, state.localFilter)) {
-          // If filtering by done/star, still check if any child matches
-          if (state.localFilter === 'done' || state.localFilter === 'star') {
-            const anyChild = chItems.some(ci => matchesFilter(makeNoteKey(ci, sub.id), state.localFilter));
-            if (!anyChild) return;
-          } else {
-            return;
-          }
-        }
         const doneCount = chItems.filter(ci => getMark(makeNoteKey(ci, sub.id)).done).length;
         const idx = registerActionItem({ kind: 'open-chapter', subjectId: sub.id, chapterName: chName, key: chKey, title: chName });
         const metaHtml = `<span class="meta-pill">${toBnNum(doneCount)}/${toBnNum(chItems.length)} সম্পন্ন</span>`;
@@ -1062,7 +1066,7 @@
       });
 
       listHtml = cards.length === 0
-        ? renderEmptyState('inbox', 'এই ফিল্টারে কোনো অধ্যায় নেই', 'ফিল্টার পরিবর্তন করে সব অধ্যায় দেখুন।')
+        ? renderEmptyState('inbox', 'কোনো অধ্যায় নেই', 'এই বিষয়ে এখনো কোনো অধ্যায় যুক্ত হয়নি।')
         : `<div class="item-list">${cards.join('')}</div>`;
     }
 
@@ -1081,7 +1085,6 @@
       </div>
 
       ${renderSearchBox('localSearchInput', state.localQuery, `${sub.shortName}-এর অধ্যায় বা টপিক খুঁজুন...`)}
-      ${renderFilterRow(state.localFilter, 'data-local-filter')}
       ${listHtml}
     `;
   }
@@ -1105,8 +1108,6 @@
       const itemKey = hasSub
         ? makeItemKey(sub.id, 'topic', `${state.chapterName}_${tName}`)
         : makeNoteKey(tItems[0], sub.id);
-
-      if (!matchesFilter(itemKey, state.localFilter)) return;
 
       const idx = hasSub
         ? registerActionItem({ kind: 'open-subtopics', subjectId: sub.id, chapterName: state.chapterName, topicName: tName, key: itemKey, title: tName })
@@ -1132,8 +1133,7 @@
         <span>▸</span>
         <span class="breadcrumb-current">${escapeHtml(state.chapterName)}</span>
       </div>
-      ${renderFilterRow(state.localFilter, 'data-local-filter')}
-      ${cards.length === 0 ? renderEmptyState('inbox', 'কোনো টপিক নেই', 'অন্য ফিল্টার চেষ্টা করুন।') : `<div class="item-list">${cards.join('')}</div>`}
+      ${cards.length === 0 ? renderEmptyState('inbox', 'কোনো টপিক নেই', 'এই অধ্যায়ে এখনো কোনো টপিক যুক্ত হয়নি।') : `<div class="item-list">${cards.join('')}</div>`}
     `;
   }
 
@@ -1148,7 +1148,6 @@
 
     const cards = items.map(item => {
       const key = makeNoteKey(item, sub.id);
-      if (!matchesFilter(key, state.localFilter)) return '';
       const subName = item.Subtopic || 'নোট';
       const idx = registerActionItem({ kind: 'open-item', subjectId: sub.id, item, key, title: subName });
       return renderItemCard({
@@ -1169,8 +1168,7 @@
         <span>▸</span>
         <span class="breadcrumb-current">${escapeHtml(state.topicName)}</span>
       </div>
-      ${renderFilterRow(state.localFilter, 'data-local-filter')}
-      ${cards.length === 0 ? renderEmptyState('inbox', 'কোনো নোট নেই', 'অন্য ফিল্টার চেষ্টা করুন।') : `<div class="item-list">${cards.join('')}</div>`}
+      ${cards.length === 0 ? renderEmptyState('inbox', 'কোনো নোট নেই', 'এই টপিকে এখনো কোনো নোট যুক্ত হয়নি।') : `<div class="item-list">${cards.join('')}</div>`}
     `;
   }
 
@@ -1618,6 +1616,13 @@
       });
     });
 
+    // Cycle hero card colorful theme
+    root.querySelector('#cycleHeroThemeBtn')?.addEventListener('click', () => {
+      state.heroThemeIdx = (state.heroThemeIdx + 1) % 6;
+      try { localStorage.setItem(KEYS.heroTheme, String(state.heroThemeIdx)); } catch {}
+      render();
+    });
+
     // Home quick saved filter chips
     root.querySelectorAll('[data-quick-saved]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2050,6 +2055,7 @@
     applyFsMode(isDirectImg ? 'image' : preferredMode);
     document.getElementById('fullscreenViewer')?.classList.add('active');
     document.body.style.overflow = 'hidden';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#060911');
   }
 
   function openFullscreen(encodedLink, preferredMode = 'pdf') {
@@ -2066,6 +2072,8 @@
     if (frame) { frame.src = ''; }
     resetFsZoom();
     document.body.style.overflow = '';
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#070b14' : '#f2f5fb');
   }
 
   function bindFullscreenEvents() {
@@ -2255,8 +2263,24 @@
         lastRead: state.lastRead || null,
         recent: Array.isArray(state.recent) ? state.recent : [],
         streak: state.streak || { count: 1, lastDate: '', todayDone: 0 },
+        profile: state.profile || { displayName: '', bio: '', targetExam: '', avatarDataUrl: '' },
         theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
       }),
+      getCustomProfile: () => ({ ...(state.profile || { displayName: '', bio: '', targetExam: '', avatarDataUrl: '' }) }),
+      setCustomProfile: (next) => {
+        if (!next || typeof next !== 'object') return;
+        const safeAvatar = (typeof next.avatarDataUrl === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(next.avatarDataUrl) && next.avatarDataUrl.length <= 65000)
+          ? next.avatarDataUrl
+          : (next.avatarDataUrl === '' ? '' : (state.profile?.avatarDataUrl || ''));
+        state.profile = {
+          displayName: String(next.displayName ?? '').trim().slice(0, 60),
+          targetExam: String(next.targetExam ?? '').trim().slice(0, 60),
+          bio: String(next.bio ?? '').trim().slice(0, 140),
+          avatarDataUrl: safeAvatar
+        };
+        saveStore(KEYS.profile, state.profile);
+        render();
+      },
       applyRemoteSnapshot: (remote) => {
         if (!remote || typeof remote !== 'object') return;
         if (remote.marks && typeof remote.marks === 'object') {
@@ -2271,6 +2295,19 @@
           state.recent = remote.recent.slice(0, 8);
           try { localStorage.setItem(KEYS.recent, JSON.stringify(state.recent)); } catch {}
         }
+        if (remote.profile && typeof remote.profile === 'object') {
+          const safeAvatar = (typeof remote.profile.avatarDataUrl === 'string' && /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(remote.profile.avatarDataUrl) && remote.profile.avatarDataUrl.length <= 65000)
+            ? remote.profile.avatarDataUrl
+            : '';
+          state.profile = {
+            displayName: String(remote.profile.displayName || '').slice(0, 60),
+            targetExam: String(remote.profile.targetExam || '').slice(0, 60),
+            bio: String(remote.profile.bio || '').slice(0, 140),
+            avatarDataUrl: safeAvatar
+          };
+          try { localStorage.setItem(KEYS.profile, JSON.stringify(state.profile)); } catch {}
+          window.BilasCloud?.refreshUI?.();
+        }
         if (remote.streak && typeof remote.streak === 'object') {
           state.streak = {
             count: Number(remote.streak.count) || 1,
@@ -2278,7 +2315,6 @@
             todayDone: Number(remote.streak.todayDone) || 0
           };
           try { localStorage.setItem(KEYS.streak, JSON.stringify(state.streak)); } catch {}
-          updateStreakPill();
         }
         if (remote.theme === 'dark' || remote.theme === 'light') {
           applyTheme(remote.theme, false);

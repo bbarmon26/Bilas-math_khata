@@ -4,25 +4,27 @@ rules_version = '2';
 // - Collection /users/{userId} (ID: Firebase Auth UID)
 //   Fields: uid (string, required, immutable, == userId), displayName (string, required, <= 120),
 //           email (string, optional, valid email <= 320, immutable once set),
-//           photoURL (string, optional, valid https/http URL or '' <= 2048),
-//           createdAt (timestamp, required, immutable), updatedAt (timestamp, required)
+//           photoURL (string, optional, valid https URL or '' <= 2048),
+//           createdAt (timestamp, required, immutable, == request.time on create),
+//           updatedAt (timestamp, required, == request.time on create/update)
 // - Collection /userProgress/{userId} (ID: Firebase Auth UID)
 //   Fields: ownerId (string, required, immutable, == userId),
 //           marksJson (string, required, <= 150000),
 //           lastReadJson (string, required, <= 8000),
 //           recentJson (string, required, <= 40000),
+//           profileJson (string, optional, <= 80000),
 //           streakCount (int, required, 0..10000),
-//           streakLastDate (string, required, '' or YYYY-MM-DD, <= 20),
+//           streakLastDate (string, required, '' or valid YYYY-MM-DD, <= 20),
 //           streakTodayDone (int, required, 0..1000),
 //           theme (string, required, 'light' or 'dark'),
 //           deviceLabel (string, optional, <= 80),
-//           updatedAt (timestamp, required)
+//           updatedAt (timestamp, required, == request.time on create/update)
 //
 // Access Matrix:
 // - /users/{userId}:
 //     get, delete: owner only (request.auth.uid == userId)
 //     list: denied (prevents enumerating user profiles/PII)
-//     create: owner only, uid == userId, valid UserProfile schema
+//     create: owner only, uid == userId, verified email match when present, valid UserProfile schema
 //     update: owner only, immutable ['uid', 'email', 'createdAt'], valid UserProfile schema
 // - /userProgress/{userId}:
 //     get, delete: owner only (request.auth.uid == userId)
@@ -59,16 +61,16 @@ service cloud.firestore {
         && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$");
     }
 
-    function isValidOptionalUrl(url) {
+    function isValidOptionalHttpsUrl(url) {
       return url is string
         && url.size() <= 2048
-        && (url == '' || url.matches("^https://.*") || url.matches("^http://.*"));
+        && (url == '' || url.matches("^https://\\S+$"));
     }
 
     function isValidIsoDateOrEmpty(val) {
       return val is string
         && val.size() <= 20
-        && (val == '' || val.matches("^\\d{4}-\\d{2}-\\d{2}$"));
+        && (val == '' || val.matches("^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$"));
     }
 
     function isValidUser(data, userId) {
@@ -77,7 +79,7 @@ service cloud.firestore {
         && data.uid is string && data.uid.size() > 0 && data.uid.size() <= 128 && data.uid == userId
         && data.displayName is string && data.displayName.size() <= 120
         && (!('email' in data) || data.email == '' || isValidEmail(data.email))
-        && (!('photoURL' in data) || isValidOptionalUrl(data.photoURL))
+        && (!('photoURL' in data) || isValidOptionalHttpsUrl(data.photoURL))
         && data.createdAt is timestamp
         && data.updatedAt is timestamp;
     }
@@ -88,13 +90,14 @@ service cloud.firestore {
           'streakCount', 'streakLastDate', 'streakTodayDone', 'theme', 'updatedAt'
         ])
         && hasOnlyAllowedFields(data, [
-          'ownerId', 'marksJson', 'lastReadJson', 'recentJson',
+          'ownerId', 'marksJson', 'lastReadJson', 'recentJson', 'profileJson',
           'streakCount', 'streakLastDate', 'streakTodayDone', 'theme', 'deviceLabel', 'updatedAt'
         ])
         && data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 && data.ownerId == userId
         && data.marksJson is string && data.marksJson.size() <= 150000
         && data.lastReadJson is string && data.lastReadJson.size() <= 8000
         && data.recentJson is string && data.recentJson.size() <= 40000
+        && (!('profileJson' in data) || (data.profileJson is string && data.profileJson.size() <= 80000))
         && data.streakCount is int && data.streakCount >= 0 && data.streakCount <= 10000
         && isValidIsoDateOrEmpty(data.streakLastDate)
         && data.streakTodayDone is int && data.streakTodayDone >= 0 && data.streakTodayDone <= 1000
@@ -108,11 +111,15 @@ service cloud.firestore {
       allow list: if false;
       allow create: if isOwner(userId)
         && isValidUser(request.resource.data, userId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
         && (!('email' in request.resource.data)
             || request.resource.data.email == ''
-            || (request.auth.token.email_verified == true && request.resource.data.email == request.auth.token.email));
+            || (request.auth.token.get('email_verified', false) == true
+                && request.resource.data.email == request.auth.token.get('email', '')));
       allow update: if isOwner(userId)
         && isValidUser(request.resource.data, userId)
+        && request.resource.data.updatedAt == request.time
         && areImmutableFieldsUnchanged(['uid', 'email', 'createdAt']);
     }
 
@@ -120,9 +127,11 @@ service cloud.firestore {
       allow get, delete: if isOwner(userId);
       allow list: if false;
       allow create: if isOwner(userId)
-        && isValidProgress(request.resource.data, userId);
+        && isValidProgress(request.resource.data, userId)
+        && request.resource.data.updatedAt == request.time;
       allow update: if isOwner(userId)
         && isValidProgress(request.resource.data, userId)
+        && request.resource.data.updatedAt == request.time
         && areImmutableFieldsUnchanged(['ownerId']);
     }
 

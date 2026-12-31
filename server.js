@@ -63,7 +63,7 @@ const server = http.createServer((req, res) => {
   } else if (urlPath === '/modern' || urlPath === '/modern/') {
     candidates = [path.join(MODERN, 'index.html')];
   } else if (urlPath === '/legacy' || urlPath === '/legacy/') {
-    candidates = [path.join(ROOT, 'index-bookshelf-backup.html')];
+    candidates = [path.join(ROOT, 'backup', 'index-bookshelf-backup.html')];
   } else {
     const inModern = safeResolve(MODERN, urlPath);
     const inRoot = safeResolve(ROOT, urlPath);

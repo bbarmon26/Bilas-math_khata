@@ -12,12 +12,12 @@
         },
         "displayName": {
           "type": "string",
-          "description": "User display name from Google Sign-In.",
+          "description": "User display name (editable by owner).",
           "maxLength": 120
         },
         "email": {
           "type": "string",
-          "description": "User email from Google Sign-In (private to owner).",
+          "description": "Verified user email from Google Sign-In (private to owner).",
           "maxLength": 320
         },
         "photoURL": {
@@ -28,19 +28,19 @@
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Timestamp when profile was created."
+          "description": "Server timestamp when profile was created."
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Timestamp when profile was last updated."
+          "description": "Server timestamp when profile was last updated."
         }
       },
       "required": ["uid", "displayName", "createdAt", "updatedAt"]
     },
     "UserProgress": {
       "title": "User Study Progress",
-      "description": "Private cross-device synced study state (highlights, done/star marks, last read, recent history, streak, and theme) for a single learner.",
+      "description": "Private cross-device synced study state (highlights, done/star marks, last read, recent history, streak, custom profile edits, and theme) for a single learner.",
       "type": "object",
       "properties": {
         "ownerId": {
@@ -62,6 +62,11 @@
           "type": "string",
           "description": "JSON-serialized array of up to 8 recent study items.",
           "maxLength": 40000
+        },
+        "profileJson": {
+          "type": "string",
+          "description": "Optional JSON-serialized custom profile (displayName, bio, targetExam, phoneNote, avatarDataUrl).",
+          "maxLength": 80000
         },
         "streakCount": {
           "type": "integer",
@@ -112,7 +117,7 @@
     },
     "/userProgress/{userId}": {
       "schema": "UserProgress",
-      "description": "Strictly private cross-device synced study progress accessible only by the authenticated owner."
+      "description": "Strictly private cross-device synced study progress and custom profile accessible only by the authenticated owner."
     }
   }
 }
