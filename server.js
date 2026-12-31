@@ -56,14 +56,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // Route root '/' and '/modern/' to the modern iOS glass app
+  // Route root '/' to promoted root index.html, '/legacy' to original bookshelf backup
   let candidates = [];
   if (urlPath === '/' || urlPath === '/index.html') {
-    candidates = [path.join(MODERN, 'index.html')];
+    candidates = [path.join(ROOT, 'index.html')];
   } else if (urlPath === '/modern' || urlPath === '/modern/') {
     candidates = [path.join(MODERN, 'index.html')];
   } else if (urlPath === '/legacy' || urlPath === '/legacy/') {
-    candidates = [path.join(ROOT, 'index.html')];
+    candidates = [path.join(ROOT, 'index-bookshelf-backup.html')];
   } else {
     const inModern = safeResolve(MODERN, urlPath);
     const inRoot = safeResolve(ROOT, urlPath);
