@@ -15,9 +15,10 @@
       name: 'বাংলা',
       shortName: 'বাংলা',
       subtitle: 'সাহিত্য ও ব্যাকরণ',
-      color: '#28a745',
-      gradient: 'linear-gradient(180deg, #34c759 0%, #248a3d 100%)',
-      soft: 'rgba(52, 199, 89, 0.14)',
+      color: '#16a34a',
+      glow: 'rgba(34, 197, 94, 0.34)',
+      gradient: 'linear-gradient(145deg, #34d399 0%, #16a34a 100%)',
+      soft: 'rgba(34, 197, 94, 0.14)',
       icon: 'feather',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=840059015&single=true&output=csv'
     },
@@ -26,9 +27,10 @@
       name: 'English',
       shortName: 'English',
       subtitle: 'Grammar & Vocab',
-      color: '#ff375f',
-      gradient: 'linear-gradient(180deg, #ff4f73 0%, #e11d48 100%)',
-      soft: 'rgba(255, 55, 95, 0.13)',
+      color: '#f43f5e',
+      glow: 'rgba(244, 63, 94, 0.34)',
+      gradient: 'linear-gradient(145deg, #fb7185 0%, #e11d48 100%)',
+      soft: 'rgba(244, 63, 94, 0.13)',
       icon: 'bookOpen',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=1921260160&single=true&output=csv'
     },
@@ -37,9 +39,10 @@
       name: 'গণিত',
       shortName: 'গণিত',
       subtitle: 'শর্টকাট ও বেসিক',
-      color: '#007aff',
-      gradient: 'linear-gradient(180deg, #2b92ff 0%, #0066e6 100%)',
-      soft: 'rgba(0, 122, 255, 0.13)',
+      color: '#2563eb',
+      glow: 'rgba(37, 99, 235, 0.34)',
+      gradient: 'linear-gradient(145deg, #60a5fa 0%, #2563eb 100%)',
+      soft: 'rgba(37, 99, 235, 0.13)',
       icon: 'calculator',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=566628590&single=true&output=csv'
     },
@@ -48,9 +51,10 @@
       name: 'সাধারণ জ্ঞান',
       shortName: 'সা. জ্ঞান',
       subtitle: 'বাংলাদেশ ও আন্তর্জাতিক',
-      color: '#ff9500',
-      gradient: 'linear-gradient(180deg, #ffaa2b 0%, #e07b00 100%)',
-      soft: 'rgba(255, 149, 0, 0.15)',
+      color: '#ea580c',
+      glow: 'rgba(245, 158, 11, 0.34)',
+      gradient: 'linear-gradient(145deg, #fbbf24 0%, #ea580c 100%)',
+      soft: 'rgba(245, 158, 11, 0.15)',
       icon: 'globe',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=570235809&single=true&output=csv'
     },
@@ -59,8 +63,9 @@
       name: 'BCS প্রশ্ন ব্যাংক',
       shortName: 'BCS',
       subtitle: 'বিগত প্রশ্ন সমাধান',
-      color: '#0ea5e9',
-      gradient: 'linear-gradient(180deg, #32ade6 0%, #0284c7 100%)',
+      color: '#0284c7',
+      glow: 'rgba(14, 165, 233, 0.34)',
+      gradient: 'linear-gradient(145deg, #38bdf8 0%, #0284c7 100%)',
       soft: 'rgba(14, 165, 233, 0.14)',
       icon: 'graduationCap',
       csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQWvEMlB8yjZ96rWKGPmXIevhTjaFZ_SuLb_42IGHdRNAcljvveIJAPnSHlz13tu6wyr1X8D3lYUxJm/pub?gid=78346882&single=true&output=csv'
@@ -76,11 +81,13 @@
     theme: 'bilas_academy_theme',
     lastRead: 'bilas_academy_last_read_v1',
     recent: 'bilas_academy_recent_v1',
+    streak: 'bilas_academy_streak_v1',
     pwaDismissed: 'bilas_academy_pwa_dismissed'
   };
 
   const PAGES_ORIGIN_PREFIX = 'https://bbarmon26.github.io/Bilas-math_khata/';
   const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  const DAILY_GOAL = 5;
 
   /* ------------------------------------------------------------------------
      2. Inline SVG Icon Registry (100% offline, instant render)
@@ -100,9 +107,11 @@
     refresh: '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
     arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
     chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+    chevronLeft: '<polyline points="15 18 9 12 15 6"/>',
     folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
     layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',
     playCircle: '<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>',
     check: '<polyline points="20 6 9 17 4 12"/>',
     checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
@@ -112,6 +121,13 @@
     zoomIn: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>',
     zoomOut: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>',
     rotateCcw: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+    rotateCw: '<polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>',
+    maximize: '<polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+    contrast: '<circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
     clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
     externalLink: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
     inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
@@ -306,6 +322,7 @@
     marks: loadStore(KEYS.marks, {}),
     lastRead: loadStore(KEYS.lastRead, null),
     recent: loadStore(KEYS.recent, []),
+    streak: loadStore(KEYS.streak, { count: 1, lastDate: '', todayDone: 0 }),
     isSyncing: false,
 
     // Context sheet
@@ -317,14 +334,54 @@
     // Lookup maps for safe click delegation (no fragile inline JSON in HTML)
     actionItems: [],
 
+    // Inline PDF / Picture reading studio state
+    viewerMode: 'pdf', // 'pdf' | 'image'
+    viewerTint: 'normal', // 'normal' | 'bright' | 'sepia' | 'night'
+    viewerIndex: 0,
+
     // Fullscreen viewer
+    fsLinks: [],
+    fsIndex: 0,
+    fsTitle: '',
     fsRawLink: '',
     fsDriveId: '',
     fsMode: 'pdf',
+    fsRotation: 0,
+    fsTint: 'normal',
     zoomScale: 1,
     panX: 0,
     panY: 0
   };
+
+  function getTodayIso() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function recordStudyActivity(incrementDone = false) {
+    const today = getTodayIso();
+    const s = state.streak || { count: 0, lastDate: '', todayDone: 0 };
+    if (s.lastDate !== today) {
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yIso = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+      s.count = s.lastDate === yIso ? (s.count || 0) + 1 : 1;
+      s.lastDate = today;
+      s.todayDone = 0;
+    }
+    if (incrementDone) s.todayDone = (s.todayDone || 0) + 1;
+    state.streak = s;
+    saveStore(KEYS.streak, s);
+    updateStreakPill();
+  }
+
+  function updateStreakPill() {
+    const el = document.getElementById('streakPill');
+    if (!el) return;
+    const count = Math.max(1, (state.streak && state.streak.count) || 1);
+    el.innerHTML = `${svgIcon('flame')} <span>${toBnNum(count)} দিন</span>`;
+    el.classList.remove('hidden');
+  }
 
   /* ------------------------------------------------------------------------
      5. Marks & Progress Helpers (100% backward compatible)
@@ -419,7 +476,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f2f7');
+      metaTheme.setAttribute('content', theme === 'dark' ? '#070b14' : '#f2f5fb');
     }
     const toggleBtn = document.getElementById('themeToggleBtn');
     if (toggleBtn) {
@@ -726,12 +783,18 @@
   /* --- Home View: Modern iOS Premium --- */
   function renderHomeView() {
     const overall = getOverallStats();
-    const radius = 26;
+    const radius = 29;
     const circumference = 2 * Math.PI * radius;
     const dashOffset = circumference - (overall.pct / 100) * circumference;
 
-    // Continue Reading iOS Inset Card
+    const todayIso = getTodayIso();
+    const todayDone = state.streak?.lastDate === todayIso ? (state.streak.todayDone || 0) : 0;
+    const goalPct = Math.min(100, Math.round((todayDone / DAILY_GOAL) * 100));
+    const remaining = Math.max(0, overall.total - overall.done);
+
+    // Last Read action (reused in Hero resume button & Continue card)
     let continueHtml = '';
+    let heroResumeBtn = '';
     if (state.lastRead && state.lastRead.item) {
       const sub = SUBJECT_MAP[state.lastRead.subjectId];
       const title = state.lastRead.item.Subtopic
@@ -742,12 +805,17 @@
         subjectId: state.lastRead.subjectId,
         item: state.lastRead.item
       });
+      heroResumeBtn = `
+        <button type="button" class="hero-resume-btn" data-click-idx="${idx}">
+          ${svgIcon('playCircle')} <span>চালিয়ে যান</span>
+        </button>
+      `;
       continueHtml = `
         <div class="ios-section-header">
           <h2 class="ios-section-title">সর্বশেষ পড়া</h2>
         </div>
         <button type="button" class="ios-continue-card" data-click-idx="${idx}">
-          <div class="ios-squircle" style="background:${sub ? sub.gradient : 'linear-gradient(180deg, #2b92ff 0%, #0066e6 100%)'}">
+          <div class="ios-squircle" style="background:${sub ? sub.gradient : 'linear-gradient(145deg,#60a5fa,#2563eb)'}; --sq-glow:${sub ? sub.glow : 'rgba(37,99,235,0.3)'}">
             ${svgIcon(sub ? sub.icon : 'bookOpen')}
           </div>
           <div class="ios-continue-body">
@@ -775,15 +843,14 @@
       }
     }
 
-    // 5 Subjects + Study Tracker = 6 balanced symmetrical iOS tiles (2×3 mobile, 3×2 desktop)
     const subjectTiles = SUBJECTS.map(s => {
       const st = getSubjectStats(s.id);
       const countText = st.total > 0 ? `${toBnNum(st.total)} টি` : (state.loading[s.id] ? 'লোড...' : '০ টি');
       const idx = registerActionItem({ kind: 'open-subject', subjectId: s.id });
       return `
-        <button type="button" class="ios-tile" data-click-idx="${idx}">
+        <button type="button" class="ios-tile tile-${s.id}" data-click-idx="${idx}">
           <div class="ios-tile-top">
-            <div class="ios-squircle" style="background:${s.gradient}">
+            <div class="ios-squircle" style="background:${s.gradient}; --sq-glow:${s.glow}">
               ${svgIcon(s.icon)}
             </div>
             <span class="ios-tile-count">${countText}</span>
@@ -791,10 +858,10 @@
           <div class="ios-tile-name">${escapeHtml(s.shortName)}</div>
           <div class="ios-tile-sub">${escapeHtml(s.subtitle)}</div>
           <div class="progress-track">
-            <div class="progress-fill" style="width:${st.pct}%; background:${s.color}"></div>
+            <div class="progress-fill" style="width:${st.pct}%; background:${s.gradient}"></div>
           </div>
           <div class="ios-tile-meta">
-            <span>${toBnNum(st.done)}/${toBnNum(st.total)}</span>
+            <span>${toBnNum(st.done)}/${toBnNum(st.total)} সম্পন্ন</span>
             <span>${toBnNum(st.pct)}%</span>
           </div>
         </button>
@@ -802,9 +869,9 @@
     }).join('');
 
     const trackerTile = `
-      <a href="../Study_Tracker.html" class="ios-tile">
+      <a href="../Study_Tracker.html" class="ios-tile tile-tracker">
         <div class="ios-tile-top">
-          <div class="ios-squircle" style="background:linear-gradient(180deg, #5e5ce6 0%, #3a38c2 100%)">
+          <div class="ios-squircle" style="background:linear-gradient(145deg, #2dd4bf 0%, #0d9488 100%); --sq-glow:rgba(20,184,166,0.34)">
             ${svgIcon('clipboardCheck')}
           </div>
           <span class="ios-tile-count">টুল</span>
@@ -821,10 +888,44 @@
     return `
       <div id="pwaBannerSlot"></div>
 
-      <header class="ios-large-header">
-        <p class="ios-date">${getBnDateString()} • ${getGreeting()}</p>
-        <h1 class="ios-large-title">আজকের পড়াশোনা</h1>
+      <header class="home-greeting-row">
+        <div>
+          <p class="ios-date">${getBnDateString()} • ${getGreeting()}</p>
+          <h1 class="ios-large-title">আজকের পড়াশোনা</h1>
+        </div>
       </header>
+
+      <section class="hero-glass-card" aria-label="পড়াশোনার অগ্রগতি">
+        <div class="hero-inner">
+          <div class="ios-ring" aria-label="মোট অগ্রগতি ${overall.pct}%">
+            <svg viewBox="0 0 72 72">
+              <circle class="ios-ring-bg" cx="36" cy="36" r="${radius}"></circle>
+              <circle class="ios-ring-fg" cx="36" cy="36" r="${radius}"
+                stroke-dasharray="${circumference}"
+                stroke-dashoffset="${dashOffset}"></circle>
+            </svg>
+            <span class="ios-ring-label">${toBnNum(overall.pct)}%</span>
+          </div>
+          <div class="hero-body">
+            <div class="hero-kicker">সামগ্রিক প্রস্তুতি</div>
+            <div class="hero-stat-main">${toBnNum(overall.done)}<span>/${toBnNum(overall.total)} নোট সম্পন্ন</span></div>
+            <div class="hero-goal-track">
+              <div class="hero-goal-fill" style="width:${goalPct}%"></div>
+            </div>
+            <div class="hero-goal-meta">
+              <span>আজকের লক্ষ্য</span>
+              <span>${toBnNum(todayDone)}/${toBnNum(DAILY_GOAL)} টি</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-footer-bar">
+          <div class="hero-mini-pills">
+            <span class="hero-glass-pill">${svgIcon('star')}<span>${toBnNum(overall.starred)} স্টার</span></span>
+            <span class="hero-glass-pill">${svgIcon('bookOpen')}<span>${toBnNum(remaining)} বাকি</span></span>
+          </div>
+          ${heroResumeBtn}
+        </div>
+      </section>
 
       <button type="button" class="ios-spotlight" data-nav-tab="search">
         ${svgIcon('search')}
@@ -832,31 +933,18 @@
         <span class="ios-spotlight-kbd">/</span>
       </button>
 
-      <section class="ios-progress-card" aria-label="পড়াশোনার অগ্রগতি">
-        <div class="ios-ring" aria-label="মোট অগ্রগতি ${overall.pct}%">
-          <svg viewBox="0 0 64 64">
-            <circle class="ios-ring-bg" cx="32" cy="32" r="${radius}"></circle>
-            <circle class="ios-ring-fg" cx="32" cy="32" r="${radius}"
-              stroke-dasharray="${circumference}"
-              stroke-dashoffset="${dashOffset}"></circle>
-          </svg>
-          <span class="ios-ring-label">${toBnNum(overall.pct)}%</span>
-        </div>
-        <div class="ios-progress-body">
-          <div class="ios-progress-label">সামগ্রিক প্রস্তুতি</div>
-          <div class="ios-progress-value">${toBnNum(overall.done)}<span>/${toBnNum(overall.total)} সম্পন্ন</span></div>
-          <div class="ios-progress-chips">
-            <span class="ios-stat-pill is-star">${svgIcon('star')}<span>${toBnNum(overall.starred)} গুরুত্বপূর্ণ</span></span>
-            <span class="ios-stat-pill">${svgIcon('bookOpen')}<span>৫ বিষয়</span></span>
-          </div>
-        </div>
-      </section>
+      <div class="quick-strip" aria-label="দ্রুত অপশন">
+        <button type="button" class="quick-chip" data-quick-saved="star">${svgIcon('star')} <span>গুরুত্বপূর্ণ</span></button>
+        <button type="button" class="quick-chip" data-quick-saved="done">${svgIcon('checkCircle')} <span>সম্পন্ন</span></button>
+        <button type="button" class="quick-chip" data-quick-saved="hl-yellow">${svgIcon('palette')} <span>হাইলাইট</span></button>
+        <a href="../Study_Tracker.html" class="quick-chip">${svgIcon('clock')} <span>রুটিন</span></a>
+      </div>
 
       ${continueHtml}
 
       <div class="ios-section-header">
         <h2 class="ios-section-title">বিষয়সমূহ</h2>
-        <button type="button" class="ios-section-link" data-nav-tab="saved">সংরক্ষিত</button>
+        <button type="button" class="ios-section-link" data-nav-tab="saved">সংরক্ষিত দেখুন</button>
       </div>
       <div class="ios-grid">
         ${subjectTiles}
@@ -1213,7 +1301,11 @@
     `;
   }
 
-  /* --- Note Viewer (PDF / Image / Video) --- */
+  /* --- NEW Ultra-Premium PDF Reader & Picture Viewer Studio --- */
+  function getNoteLinks(item) {
+    return (item?.ImageLink || '').split(/[,|\s]+/).map(l => l.trim()).filter(Boolean);
+  }
+
   function renderNoteViewerView() {
     const item = state.activeItem;
     const sub = SUBJECT_MAP[state.subjectId];
@@ -1222,28 +1314,85 @@
     const key = makeNoteKey(item, state.subjectId);
     const mark = getMark(key);
     const title = item.Subtopic ? `${item.Topic} ▸ ${item.Subtopic}` : (item.Topic || 'নোট');
-    const links = (item.ImageLink || '').split(/[,|\s]+/).map(l => l.trim()).filter(Boolean);
+    const links = getNoteLinks(item);
 
-    const embedsHtml = links.length > 0
-      ? links.map((lnk, i) => {
-          const driveId = getDriveFileId(lnk);
-          const previewUrl = driveId ? `https://drive.google.com/file/d/${driveId}/preview` : resolveStudyUrl(lnk);
-          const enc = encodeURIComponent(lnk);
-          return `
-            <div class="note-embed-card">
-              <div class="note-embed-toolbar">
-                <button type="button" class="btn-primary" data-fs-link="${enc}" data-fs-mode="pdf">
-                  ${svgIcon('bookOpen')} <span>সব পেজ পড়ুন (PDF)</span>
-                </button>
-                <button type="button" class="btn-secondary" data-fs-link="${enc}" data-fs-mode="image">
-                  ${svgIcon('zoomIn')} <span>জুম</span>
-                </button>
-              </div>
-              <iframe class="note-iframe" src="${escapeHtml(previewUrl)}" allow="autoplay" loading="lazy" title="${escapeHtml(title)} - ${i + 1}"></iframe>
+    // Clamp active attachment index
+    if (state.viewerIndex >= links.length) state.viewerIndex = 0;
+    const activeLink = links[state.viewerIndex] || '';
+    const activeDriveId = getDriveFileId(activeLink);
+    const isDirectImage = /\.(jpeg|jpg|png|webp|gif)(\?|#|$)/i.test(activeLink);
+
+    // Determine effective mode
+    const mode = isDirectImage ? 'image' : (state.viewerMode || 'pdf');
+    const tint = state.viewerTint || 'normal';
+    const tintClass = tint !== 'normal' ? ` is-tint-${tint}` : '';
+
+    const tintButtons = [
+      { id: 'normal', label: 'স্বাভাবিক' },
+      { id: 'bright', label: 'উজ্জ্বল' },
+      { id: 'sepia', label: 'সেপিয়া' },
+      { id: 'night', label: 'নাইট' }
+    ].map(t => `<button type="button" class="tint-pill ${tint === t.id ? 'active' : ''}" data-viewer-tint="${t.id}">${t.label}</button>`).join('');
+
+    const pagerHtml = links.length > 1
+      ? `<div class="doc-pager" aria-label="ডকুমেন্ট পেজ">
+          ${links.map((_, i) => `<button type="button" class="doc-pill ${i === state.viewerIndex ? 'active' : ''}" data-viewer-idx="${i}">পেজ ${toBnNum(i + 1)}</button>`).join('')}
+        </div>`
+      : '';
+
+    let studioHtml = '';
+    if (links.length > 0) {
+      const encLink = encodeURIComponent(activeLink);
+      const previewUrl = activeDriveId
+        ? `https://drive.google.com/file/d/${activeDriveId}/preview`
+        : resolveStudyUrl(activeLink);
+      const imgUrl = activeDriveId
+        ? `https://drive.google.com/thumbnail?id=${activeDriveId}&sz=w1600`
+        : resolveStudyUrl(activeLink);
+
+      const mediaHtml = mode === 'image'
+        ? `<div class="inline-pic-wrap" data-fs-idx="${state.viewerIndex}" data-fs-mode="image" role="button" tabindex="0" aria-label="ছবি বড় করে দেখুন">
+             <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" class="inline-pic-img studio-media" id="inlineViewerImg">
+             <span class="inline-pic-hint">${svgIcon('maximize')} ট্যাপ করে জুম করুন</span>
+           </div>`
+        : `<iframe class="note-iframe studio-media" src="${escapeHtml(previewUrl)}" allow="autoplay" loading="lazy" title="${escapeHtml(title)}"></iframe>`;
+
+      studioHtml = `
+        <div class="reader-mode-wrap">
+          <div class="segmented-glass" role="tablist" aria-label="ভিউ মোড">
+            <button type="button" class="seg-btn ${mode === 'pdf' ? 'active' : ''}" data-viewer-mode="pdf" role="tab" aria-selected="${mode === 'pdf'}">
+              ${svgIcon('bookOpen')} <span>PDF রিডার</span>
+            </button>
+            <button type="button" class="seg-btn ${mode === 'image' ? 'active' : ''}" data-viewer-mode="image" role="tab" aria-selected="${mode === 'image'}">
+              ${svgIcon('image')} <span>ছবি ভিউয়ার</span>
+            </button>
+          </div>
+          <button type="button" class="btn-primary" data-fs-idx="${state.viewerIndex}" data-fs-mode="${mode}">
+            ${svgIcon('maximize')} <span>ফুলস্ক্রিন</span>
+          </button>
+        </div>
+
+        ${pagerHtml}
+
+        <div class="studio-card">
+          <div class="studio-toolbar">
+            <div class="studio-toolbar-left">
+              ${tintButtons}
             </div>
-          `;
-        }).join('')
-      : renderEmptyState('fileText', 'কোনো ছবি বা PDF যুক্ত নেই', 'নিচে শর্ট নোট বা ভিডিও ক্লাস থাকলে দেখতে পারেন।');
+            <div class="studio-toolbar-right">
+              <a href="${escapeHtml(resolveStudyUrl(activeLink))}" target="_blank" rel="noopener" class="btn-secondary" title="বাইরে খুলুন">
+                ${svgIcon('externalLink')} <span>ওপেন</span>
+              </a>
+            </div>
+          </div>
+          <div class="studio-stage${tintClass}">
+            ${mediaHtml}
+          </div>
+        </div>
+      `;
+    } else {
+      studioHtml = renderEmptyState('fileText', 'কোনো ছবি বা PDF যুক্ত নেই', 'নিচে সংক্ষিপ্ত নোট বা ভিডিও ক্লাস থাকলে দেখতে পারেন।');
+    }
 
     return `
       <div class="breadcrumb-bar">
@@ -1251,20 +1400,25 @@
         ${item.Chapter ? `<span>▸</span><span>${escapeHtml(item.Chapter)}</span>` : ''}
       </div>
 
-      <div class="note-viewer-header">
-        <h1 class="note-viewer-title">${escapeHtml(title)}</h1>
-        <div class="note-action-bar">
+      <div class="reader-header-card">
+        <h1 class="reader-title">${escapeHtml(title)}</h1>
+        <div class="reader-action-row">
           <button type="button" class="action-pill ${mark.done ? 'is-active-done' : ''}" id="viewerDoneBtn" data-key="${escapeHtml(key)}">
-            ${svgIcon('checkCircle')} <span>${mark.done ? 'পড়া শেষ ✓' : 'পড়া শেষ চিহ্নিত করুন'}</span>
+            ${svgIcon('checkCircle')} <span>${mark.done ? 'পড়া শেষ ✓' : 'পড়া শেষ'}</span>
           </button>
           <button type="button" class="action-pill ${mark.star ? 'is-active-star' : ''}" id="viewerStarBtn" data-key="${escapeHtml(key)}">
-            ${svgIcon('star')} <span>${mark.star ? 'গুরুত্বপূর্ণ ⭐' : 'গুরুত্বপূর্ণ'}</span>
+            ${svgIcon('star')} <span>${mark.star ? 'স্টারড ⭐' : 'গুরুত্বপূর্ণ'}</span>
           </button>
+          <button type="button" class="action-pill" id="viewerHighlightBtn" data-key="${escapeHtml(key)}" data-title="${escapeHtml(title)}">
+            ${svgIcon('palette')} <span>হাইলাইট</span>
+          </button>
+          ${activeLink ? `<button type="button" class="action-pill" id="viewerCopyBtn" data-copy-link="${escapeHtml(activeLink)}">${svgIcon('copy')} <span>কপি</span></button>` : ''}
+          ${activeLink ? `<button type="button" class="action-pill" id="viewerShareBtn" data-share-link="${escapeHtml(activeLink)}" data-share-title="${escapeHtml(title)}">${svgIcon('share')} <span>শেয়ার</span></button>` : ''}
         </div>
       </div>
 
       ${item.Short_Note ? `<div class="short-note-box"><strong>সংক্ষিপ্ত নোট:</strong> ${escapeHtml(item.Short_Note)}</div>` : ''}
-      ${embedsHtml}
+      ${studioHtml}
       ${item.Video_Link && item.Video_Link.startsWith('http')
         ? `<a href="${escapeHtml(item.Video_Link)}" target="_blank" rel="noopener" class="video-cta">${svgIcon('playCircle')} <span>ভিডিও ক্লাস দেখুন</span> ${svgIcon('externalLink')}</a>`
         : ''}
@@ -1455,20 +1609,107 @@
       });
     });
 
-    // Fullscreen triggers inside Note Viewer
-    root.querySelectorAll('[data-fs-link]').forEach(btn => {
+    // Home quick saved filter chips
+    root.querySelectorAll('[data-quick-saved]').forEach(btn => {
       btn.addEventListener('click', () => {
-        openFullscreen(btn.getAttribute('data-fs-link'), btn.getAttribute('data-fs-mode') || 'pdf');
+        state.savedFilter = btn.getAttribute('data-quick-saved') || 'star';
+        navigate({ view: 'saved', subjectId: null, chapterName: null, topicName: null });
       });
     });
 
-    // Note viewer quick toggle buttons
+    // Inline Reader Studio mode switcher (PDF Reader | Picture Viewer)
+    root.querySelectorAll('[data-viewer-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.viewerMode = btn.getAttribute('data-viewer-mode') || 'pdf';
+        render();
+      });
+    });
+
+    // Inline Reader Studio reading tint pills
+    root.querySelectorAll('[data-viewer-tint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.viewerTint = btn.getAttribute('data-viewer-tint') || 'normal';
+        render();
+      });
+    });
+
+    // Multi-page attachment switcher inside inline reader
+    root.querySelectorAll('[data-viewer-idx]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.viewerIndex = Number(btn.getAttribute('data-viewer-idx')) || 0;
+        render();
+      });
+    });
+
+    // Graceful fallback if inline Drive image preview cannot load
+    const inlineImg = root.querySelector('#inlineViewerImg');
+    if (inlineImg) {
+      inlineImg.onerror = () => {
+        if (state.viewerMode === 'image') {
+          state.viewerMode = 'pdf';
+          showToast('এই ফাইলটি PDF রিডারে খোলা হচ্ছে');
+          render();
+        }
+      };
+    }
+
+    // Fullscreen triggers inside Note Viewer Studio
+    root.querySelectorAll('[data-fs-idx]').forEach(btn => {
+      const openIt = () => {
+        const idx = Number(btn.getAttribute('data-fs-idx')) || 0;
+        const mode = btn.getAttribute('data-fs-mode') || 'pdf';
+        const links = getNoteLinks(state.activeItem);
+        const title = state.activeItem
+          ? (state.activeItem.Subtopic ? `${state.activeItem.Topic} ▸ ${state.activeItem.Subtopic}` : (state.activeItem.Topic || 'নোট'))
+          : 'নোট';
+        openFullscreenList(links, idx, mode, title);
+      };
+      btn.addEventListener('click', openIt);
+      if (btn.getAttribute('role') === 'button') {
+        btn.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIt(); }
+        });
+      }
+    });
+
+    // Note viewer quick action pills
     root.querySelector('#viewerDoneBtn')?.addEventListener('click', e => {
       const key = e.currentTarget.getAttribute('data-key');
+      const wasDone = !!getMark(key).done;
       setMark(key, m => { m.done = !m.done; });
       const nowDone = getMark(key).done;
+      if (!wasDone && nowDone) recordStudyActivity(true);
       showToast(nowDone ? 'পড়া শেষ হিসেবে চিহ্নিত হয়েছে ✓' : 'অসম্পন্ন হিসেবে রাখা হয়েছে');
       render();
+    });
+
+    root.querySelector('#viewerHighlightBtn')?.addEventListener('click', e => {
+      const key = e.currentTarget.getAttribute('data-key');
+      const title = e.currentTarget.getAttribute('data-title');
+      openContextSheet(key, title);
+    });
+
+    root.querySelector('#viewerCopyBtn')?.addEventListener('click', async e => {
+      const link = e.currentTarget.getAttribute('data-copy-link') || '';
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast('লিংক কপি হয়েছে');
+      } catch {
+        showToast('লিংক কপি করা যায়নি');
+      }
+    });
+
+    root.querySelector('#viewerShareBtn')?.addEventListener('click', async e => {
+      const url = e.currentTarget.getAttribute('data-share-link') || '';
+      const title = e.currentTarget.getAttribute('data-share-title') || 'BILAS ACADEMY';
+      if (navigator.share) {
+        try { await navigator.share({ title, url }); } catch {}
+      } else {
+        try {
+          await navigator.clipboard.writeText(url);
+          showToast('শেয়ার লিংক কপি হয়েছে');
+        } catch {}
+      }
     });
 
     root.querySelector('#viewerStarBtn')?.addEventListener('click', e => {
@@ -1574,12 +1815,15 @@
 
   function openStudyItem(item, subjectId) {
     recordLastRead(item, subjectId);
+    recordStudyActivity(false);
+    state.viewerIndex = 0;
     const primaryLink = (item.ImageLink || item.Video_Link || '').trim();
     if (primaryLink && isInteractiveOrExternal(primaryLink)) {
       const targetUrl = resolveStudyUrl(primaryLink);
       window.location.href = targetUrl;
       return;
     }
+    state.viewerMode = /\.(jpeg|jpg|png|webp|gif)(\?|#|$)/i.test(primaryLink) ? 'image' : 'pdf';
     navigate({
       view: 'viewer',
       subjectId,
@@ -1648,7 +1892,9 @@
 
     document.getElementById('sheetDoneBtn')?.addEventListener('click', () => {
       if (!state.contextKey) return;
+      const wasDone = !!getMark(state.contextKey).done;
       setMark(state.contextKey, m => { m.done = !m.done; });
+      if (!wasDone && getMark(state.contextKey).done) recordStudyActivity(true);
       showToast(getMark(state.contextKey).done ? 'পড়া শেষ হিসেবে চিহ্নিত ✓' : 'অসম্পন্ন করা হয়েছে');
       closeContextSheet();
       render();
@@ -1664,8 +1910,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     14. Fullscreen PDF & Pinch-Zoom Image Viewer
+     14. NEW Fullscreen Liquid-Glass PDF & Picture Viewer
      ------------------------------------------------------------------------ */
+  const TINT_ORDER = ['normal', 'bright', 'sepia', 'night'];
+  const TINT_LABELS = { normal: 'স্বাভাবিক', bright: 'উজ্জ্বল', sepia: 'সেপিয়া', night: 'নাইট' };
+
   function isFullscreenOpen() {
     return document.getElementById('fullscreenViewer')?.classList.contains('active');
   }
@@ -1673,15 +1922,49 @@
   function updateFsTransform() {
     const img = document.getElementById('fullscreenImg');
     const badge = document.getElementById('fsBadge');
-    if (img) img.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoomScale})`;
-    if (badge && state.fsMode === 'image') badge.textContent = `${Math.round(state.zoomScale * 100)}%`;
+    if (img) {
+      img.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoomScale}) rotate(${state.fsRotation}deg)`;
+    }
+    if (badge) {
+      const multi = state.fsLinks.length > 1 ? ` • ${toBnNum(state.fsIndex + 1)}/${toBnNum(state.fsLinks.length)}` : '';
+      badge.textContent = state.fsMode === 'image' ? `${Math.round(state.zoomScale * 100)}%${multi}` : `PDF${multi}`;
+    }
   }
 
   function resetFsZoom() {
     state.zoomScale = 1;
     state.panX = 0;
     state.panY = 0;
+    state.fsRotation = 0;
     updateFsTransform();
+  }
+
+  function applyFsTint(tint) {
+    state.fsTint = tint;
+    const vp = document.getElementById('fsViewport');
+    if (vp) {
+      vp.classList.remove('is-tint-sepia', 'is-tint-night', 'is-tint-bright');
+      if (tint !== 'normal') vp.classList.add(`is-tint-${tint}`);
+    }
+    const tintBtn = document.getElementById('fsTintBtn');
+    if (tintBtn) {
+      tintBtn.classList.toggle('is-active', tint !== 'normal');
+      tintBtn.innerHTML = `${svgIcon('contrast')} <span>${TINT_LABELS[tint] || 'ফিল্টার'}</span>`;
+    }
+  }
+
+  function updateFsPagerButtons() {
+    const hasMulti = state.fsLinks.length > 1;
+    const prevBtn = document.getElementById('fsPrevBtn');
+    const nextBtn = document.getElementById('fsNextBtn');
+    if (prevBtn) {
+      prevBtn.classList.toggle('hidden', !hasMulti);
+      prevBtn.disabled = state.fsIndex <= 0;
+    }
+    if (nextBtn) {
+      nextBtn.classList.toggle('hidden', !hasMulti);
+      nextBtn.disabled = state.fsIndex >= state.fsLinks.length - 1;
+    }
   }
 
   function applyFsMode(mode) {
@@ -1690,18 +1973,20 @@
     const frame = document.getElementById('fullscreenFrame');
     const zoomGroup = document.getElementById('fsZoomGroup');
     const modeBtn = document.getElementById('fsModeBtn');
-    const badge = document.getElementById('fsBadge');
     const footer = document.getElementById('fsFooter');
+    const extBtn = document.getElementById('fsExternalBtn');
 
     resetFsZoom();
+    if (extBtn) extBtn.href = resolveStudyUrl(state.fsRawLink);
 
     if (mode === 'pdf') {
       img.classList.add('hidden');
       frame.classList.remove('hidden');
       zoomGroup.classList.add('hidden');
-      badge.textContent = 'PDF';
-      modeBtn.textContent = 'জুম মোড';
-      footer.textContent = 'নিচে স্ক্রল করে সব পেজ পড়ুন';
+      modeBtn.textContent = 'ছবি মোড';
+      footer.textContent = state.fsLinks.length > 1
+        ? 'নিচে স্ক্রল করে পড়ুন • আগের/পরের পেজ বাটনে চাপুন'
+        : 'নিচে স্ক্রল করে সব পেজ পড়ুন • ফিল্টার বদলে চোখের আরামে পড়ুন';
       const src = state.fsDriveId
         ? `https://drive.google.com/file/d/${state.fsDriveId}/preview`
         : resolveStudyUrl(state.fsRawLink);
@@ -1710,28 +1995,58 @@
       frame.classList.add('hidden');
       img.classList.remove('hidden');
       zoomGroup.classList.remove('hidden');
-      badge.textContent = '100%';
-      modeBtn.textContent = 'সব পেজ (PDF)';
-      footer.textContent = 'দুই আঙুলে বা মাউস হুইলে জুম করুন • ডাবল ট্যাপে রিসেট';
+      modeBtn.textContent = 'PDF মোড';
+      footer.textContent = state.fsLinks.length > 1
+        ? 'পিঞ্চ জুম • ডাবল ট্যাপে রিসেট • সোয়াইপে পরের ছবি'
+        : 'দুই আঙুলে বা মাউস হুইলে জুম করুন • ডাবল ট্যাপে রিসেট';
       img.src = state.fsDriveId
         ? `https://drive.google.com/thumbnail?id=${state.fsDriveId}&sz=w1600`
         : resolveStudyUrl(state.fsRawLink);
-      img.onerror = () => applyFsMode('pdf');
+      img.onerror = () => {
+        showToast('PDF রিডারে খোলা হচ্ছে');
+        applyFsMode('pdf');
+      };
     }
+    updateFsTransform();
+    updateFsPagerButtons();
+  }
+
+  function loadFsAtIndex(index) {
+    if (!state.fsLinks.length) return;
+    state.fsIndex = Math.max(0, Math.min(state.fsLinks.length - 1, index));
+    state.fsRawLink = state.fsLinks[state.fsIndex];
+    state.fsDriveId = getDriveFileId(state.fsRawLink);
+    const modeBtn = document.getElementById('fsModeBtn');
+    const isDirectImg = /\.(jpeg|jpg|png|webp|gif)(\?|#|$)/i.test(state.fsRawLink);
+    if (modeBtn) modeBtn.classList.toggle('hidden', !state.fsDriveId && isDirectImg);
+    applyFsMode(isDirectImg ? 'image' : state.fsMode);
+  }
+
+  function openFullscreenList(links, startIdx = 0, preferredMode = 'pdf', title = 'নোট') {
+    if (!links || !links.length) return;
+    state.fsLinks = links;
+    state.fsIndex = Math.max(0, Math.min(links.length - 1, startIdx));
+    state.fsTitle = title;
+    state.fsMode = preferredMode;
+    state.fsRawLink = links[state.fsIndex];
+    state.fsDriveId = getDriveFileId(state.fsRawLink);
+
+    const docTitleEl = document.getElementById('fsDocTitle');
+    if (docTitleEl) docTitleEl.textContent = title;
+    const modeBtn = document.getElementById('fsModeBtn');
+    const isDirectImg = /\.(jpeg|jpg|png|webp|gif)(\?|#|$)/i.test(state.fsRawLink);
+    if (modeBtn) modeBtn.classList.toggle('hidden', !state.fsDriveId && isDirectImg);
+
+    applyFsTint(state.viewerTint || 'normal');
+    applyFsMode(isDirectImg ? 'image' : preferredMode);
+    document.getElementById('fullscreenViewer')?.classList.add('active');
+    document.body.style.overflow = 'hidden';
   }
 
   function openFullscreen(encodedLink, preferredMode = 'pdf') {
     const raw = decodeURIComponent(encodedLink || '');
     if (!raw) return;
-    state.fsRawLink = raw;
-    state.fsDriveId = getDriveFileId(raw);
-
-    const modeBtn = document.getElementById('fsModeBtn');
-    modeBtn.classList.toggle('hidden', !state.fsDriveId);
-
-    applyFsMode(preferredMode);
-    document.getElementById('fullscreenViewer')?.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    openFullscreenList([raw], 0, preferredMode, 'নোট প্রিভিউ');
   }
 
   function closeFullscreen() {
@@ -1748,19 +2063,29 @@
       applyFsMode(state.fsMode === 'pdf' ? 'image' : 'pdf');
     });
     document.getElementById('fsZoomInBtn')?.addEventListener('click', () => {
-      state.zoomScale = Math.min(4.5, state.zoomScale + 0.35);
+      state.zoomScale = Math.min(5, state.zoomScale + 0.4);
       updateFsTransform();
     });
     document.getElementById('fsZoomOutBtn')?.addEventListener('click', () => {
-      state.zoomScale = Math.max(0.6, state.zoomScale - 0.35);
+      state.zoomScale = Math.max(0.5, state.zoomScale - 0.4);
       if (state.zoomScale <= 1) { state.panX = 0; state.panY = 0; }
       updateFsTransform();
     });
     document.getElementById('fsResetBtn')?.addEventListener('click', resetFsZoom);
+    document.getElementById('fsRotateBtn')?.addEventListener('click', () => {
+      state.fsRotation = (state.fsRotation + 90) % 360;
+      updateFsTransform();
+    });
+    document.getElementById('fsTintBtn')?.addEventListener('click', () => {
+      const nextIdx = (TINT_ORDER.indexOf(state.fsTint) + 1) % TINT_ORDER.length;
+      applyFsTint(TINT_ORDER[nextIdx]);
+    });
+    document.getElementById('fsPrevBtn')?.addEventListener('click', () => loadFsAtIndex(state.fsIndex - 1));
+    document.getElementById('fsNextBtn')?.addEventListener('click', () => loadFsAtIndex(state.fsIndex + 1));
 
     const vp = document.getElementById('fsViewport');
     let isPanning = false;
-    let startX = 0, startY = 0;
+    let startX = 0, startY = 0, swipeStartX = 0, swipeStartY = 0;
     let initDist = 0, initScale = 1, lastTap = 0;
 
     vp?.addEventListener('touchstart', e => {
@@ -1773,11 +2098,13 @@
         const now = Date.now();
         if (now - lastTap < 280) {
           if (state.zoomScale > 1.2) resetFsZoom();
-          else { state.zoomScale = 2.2; updateFsTransform(); }
+          else { state.zoomScale = 2.4; updateFsTransform(); }
           lastTap = 0;
           return;
         }
         lastTap = now;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
         isPanning = true;
         startX = e.touches[0].clientX - state.panX;
         startY = e.touches[0].clientY - state.panY;
@@ -1789,16 +2116,27 @@
       e.preventDefault();
       if (e.touches.length === 2 && initDist > 0) {
         const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        state.zoomScale = Math.min(4.5, Math.max(0.6, initScale * (d / initDist)));
+        state.zoomScale = Math.min(5, Math.max(0.5, initScale * (d / initDist)));
         updateFsTransform();
-      } else if (e.touches.length === 1 && isPanning) {
+      } else if (e.touches.length === 1 && isPanning && state.zoomScale > 1.05) {
         state.panX = e.touches[0].clientX - startX;
         state.panY = e.touches[0].clientY - startY;
         updateFsTransform();
       }
     }, { passive: false });
 
-    vp?.addEventListener('touchend', () => { isPanning = false; initDist = 0; });
+    vp?.addEventListener('touchend', e => {
+      if (state.fsMode === 'image' && state.zoomScale <= 1.05 && state.fsLinks.length > 1 && e.changedTouches.length === 1) {
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dy) < 50) {
+          if (dx < 0 && state.fsIndex < state.fsLinks.length - 1) loadFsAtIndex(state.fsIndex + 1);
+          else if (dx > 0 && state.fsIndex > 0) loadFsAtIndex(state.fsIndex - 1);
+        }
+      }
+      isPanning = false;
+      initDist = 0;
+    });
 
     vp?.addEventListener('mousedown', e => {
       if (state.fsMode !== 'image') return;
@@ -1816,7 +2154,7 @@
     vp?.addEventListener('wheel', e => {
       if (state.fsMode !== 'image') return;
       e.preventDefault();
-      state.zoomScale = Math.min(4.5, Math.max(0.6, state.zoomScale + (e.deltaY < 0 ? 0.2 : -0.2)));
+      state.zoomScale = Math.min(5, Math.max(0.5, state.zoomScale + (e.deltaY < 0 ? 0.25 : -0.25)));
       if (state.zoomScale <= 1) { state.panX = 0; state.panY = 0; }
       updateFsTransform();
     }, { passive: false });
@@ -1883,9 +2221,14 @@
       navIconSearch: 'search',
       navIconSaved: 'bookmark',
       navIconTracker: 'clipboardCheck',
+      fsExternalBtn: 'externalLink',
+      fsPrevBtn: 'chevronLeft',
+      fsNextBtn: 'chevronRight',
       fsZoomOutBtn: 'zoomOut',
       fsResetBtn: 'rotateCcw',
       fsZoomInBtn: 'zoomIn',
+      fsRotateBtn: 'rotateCw',
+      fsTintBtn: 'contrast',
       fsCloseBtn: 'x'
     };
     Object.entries(map).forEach(([id, icon]) => {
@@ -1898,6 +2241,7 @@
     initTheme();
     hydrateStaticIcons();
     hydrateFromCache();
+    updateStreakPill();
 
     // Wire topbar buttons
     document.getElementById('topBackBtn')?.addEventListener('click', handleBack);
@@ -1939,7 +2283,14 @@
       if (e.key === 'Escape') {
         if (isFullscreenOpen()) closeFullscreen();
         else if (isSheetOpen()) closeContextSheet();
-      } else if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !isFullscreenOpen()) {
+      } else if (isFullscreenOpen()) {
+        if (e.key === 'ArrowRight' && state.fsIndex < state.fsLinks.length - 1) loadFsAtIndex(state.fsIndex + 1);
+        else if (e.key === 'ArrowLeft' && state.fsIndex > 0) loadFsAtIndex(state.fsIndex - 1);
+        else if (state.fsMode === 'image' && (e.key === 'r' || e.key === 'R')) { state.fsRotation = (state.fsRotation + 90) % 360; updateFsTransform(); }
+        else if (state.fsMode === 'image' && (e.key === '+' || e.key === '=')) { state.zoomScale = Math.min(5, state.zoomScale + 0.35); updateFsTransform(); }
+        else if (state.fsMode === 'image' && e.key === '-') { state.zoomScale = Math.max(0.5, state.zoomScale - 0.35); updateFsTransform(); }
+        else if (state.fsMode === 'image' && e.key === '0') { resetFsZoom(); }
+      } else if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA') {
         e.preventDefault();
         navigate({ view: 'search', subjectId: null, chapterName: null, topicName: null });
         setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 60);

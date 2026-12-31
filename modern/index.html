@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>BILAS ACADEMY | আধুনিক স্টাডি হাব</title>
-  <meta name="description" content="বাংলা, English, গণিত, সাধারণ জ্ঞান ও BCS চাকরি প্রস্তুতির আধুনিক ডিজিটাল স্টাডি নোট, গ্লোবাল সার্চ ও প্রগ্রেস ট্র্যাকার অ্যাপ।">
+  <meta name="description" content="বাংলা, English, গণিত, সাধারণ জ্ঞান ও BCS চাকরি প্রস্তুতির কালারফুল iOS গ্লাস স্টাডি অ্যাপ, নতুন PDF ও পিকচার রিডার।">
 
   <!-- Open Graph / Social Preview -->
   <meta property="og:title" content="BILAS ACADEMY • স্মার্ট পড়াশোনা">
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- PWA & Theme -->
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#f2f5fb">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -40,11 +40,11 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="./assets/app.css?v=6">
+  <link rel="stylesheet" href="./assets/app.css?v=7">
 </head>
 <body>
   <div class="app-shell">
-    <!-- Sticky Top App Bar -->
+    <!-- Sticky Frosted Top App Bar -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
@@ -58,6 +58,7 @@
           </div>
         </div>
         <div class="topbar-actions">
+          <span id="streakPill" class="streak-pill hidden" aria-label="স্টাডি স্ট্রিক"></span>
           <button type="button" id="syncBtn" class="icon-btn" aria-label="নোট আপডেট করুন" title="সিঙ্ক করুন"></button>
           <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="থিম পরিবর্তন করুন" title="লাইট/ডার্ক মোড"></button>
         </div>
@@ -67,7 +68,7 @@
     <!-- Dynamic Main Content -->
     <main id="appMain" class="main-content" aria-live="polite"></main>
 
-    <!-- Fixed Bottom Navigation Bar -->
+    <!-- Floating Liquid-Glass Bottom Navigation Bar -->
     <nav class="bottom-nav" aria-label="মূল নেভিগেশন">
       <div class="bottom-nav-inner">
         <button type="button" class="nav-tab active" data-tab="home" id="navHomeBtn">
@@ -114,32 +115,45 @@
     </div>
   </div>
 
-  <!-- Fullscreen PDF & Pinch-to-Zoom Image Viewer -->
-  <div id="fullscreenViewer" class="fs-viewer" role="dialog" aria-modal="true" aria-label="ফুলস্ক্রিন নোট ভিউয়ার">
+  <!-- NEW Fullscreen Liquid-Glass PDF & Picture Viewer -->
+  <div id="fullscreenViewer" class="fs-viewer" role="dialog" aria-modal="true" aria-label="ফুলস্ক্রিন PDF ও পিকচার ভিউয়ার">
     <div class="fs-topbar">
-      <div style="display:flex;align-items:center;gap:8px">
+      <div class="fs-title-group">
         <span id="fsBadge" class="fs-badge">PDF</span>
-        <button type="button" id="fsModeBtn" class="fs-mode-btn hidden">জুম মোড</button>
+        <span id="fsDocTitle" class="fs-doc-title">নোট প্রিভিউ</span>
       </div>
       <div class="fs-controls">
-        <div id="fsZoomGroup" class="hidden" style="display:flex;align-items:center;gap:6px">
-          <button type="button" id="fsZoomOutBtn" class="fs-btn" aria-label="জুম আউট"></button>
-          <button type="button" id="fsResetBtn" class="fs-btn" aria-label="রিসেট"></button>
-          <button type="button" id="fsZoomInBtn" class="fs-btn" aria-label="জুম ইন"></button>
-        </div>
+        <button type="button" id="fsModeBtn" class="fs-mode-pill hidden">ছবি মোড</button>
+        <a id="fsExternalBtn" href="#" target="_blank" rel="noopener" class="fs-btn" aria-label="নতুন ট্যাবে খুলুন" title="বাইরে খুলুন"></a>
         <button type="button" id="fsCloseBtn" class="fs-btn fs-close" aria-label="বন্ধ করুন"></button>
       </div>
     </div>
+
     <div id="fsViewport" class="fs-viewport">
       <img id="fullscreenImg" src="" alt="Note Preview" class="hidden">
       <iframe id="fullscreenFrame" class="hidden" src="" allow="autoplay" title="PDF Preview"></iframe>
     </div>
-    <div id="fsFooter" class="fs-footer">নিচে স্ক্রল করে সব পেজ পড়ুন</div>
+
+    <div class="fs-dock-wrap">
+      <div class="fs-dock" id="fsDock">
+        <button type="button" id="fsPrevBtn" class="fs-dock-btn hidden" aria-label="আগের পেজ"></button>
+        <div id="fsZoomGroup" style="display:flex;align-items:center;gap:4px">
+          <button type="button" id="fsZoomOutBtn" class="fs-dock-btn" aria-label="জুম আউট"></button>
+          <button type="button" id="fsResetBtn" class="fs-dock-btn" aria-label="ফিট / রিসেট"></button>
+          <button type="button" id="fsZoomInBtn" class="fs-dock-btn" aria-label="জুম ইন"></button>
+          <button type="button" id="fsRotateBtn" class="fs-dock-btn" aria-label="৯০° ঘোরান"></button>
+        </div>
+        <div class="fs-dock-sep"></div>
+        <button type="button" id="fsTintBtn" class="fs-dock-btn" aria-label="রিডিং ফিল্টার"></button>
+        <button type="button" id="fsNextBtn" class="fs-dock-btn hidden" aria-label="পরের পেজ"></button>
+      </div>
+      <div id="fsFooter" class="fs-hint">নিচে স্ক্রল করে সব পেজ পড়ুন</div>
+    </div>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="./assets/app.js?v=6" defer></script>
+  <script src="./assets/app.js?v=7" defer></script>
 </body>
 </html>
