@@ -1,0 +1,13 @@
+.git/
+.gitignore
+.env*
+.firebaserc
+firebase-applet-config.json
+firebase-blueprint.json
+firestore.rules
+*.map
+*.log
+.DS_Store
+__pycache__/
+node_modules/.cache/
+.cache/

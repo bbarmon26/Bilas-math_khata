@@ -1,0 +1,13 @@
+{
+  "name": "bilas-academy",
+  "version": "2.0.0",
+  "description": "BILAS ACADEMY — Colorful iOS Soft-Glass Study Hub with Firebase Auth & Real-Time Firestore Sync",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "private": true
+}

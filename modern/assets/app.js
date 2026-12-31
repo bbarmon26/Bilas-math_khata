@@ -177,6 +177,14 @@
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch { /* quota or privacy mode */ }
+    if (
+      key === KEYS.marks ||
+      key === KEYS.lastRead ||
+      key === KEYS.recent ||
+      key === KEYS.streak
+    ) {
+      window.BilasCloud?.schedulePush?.();
+    }
   }
 
   function getGreeting() {
@@ -485,6 +493,7 @@
     }
     if (persist) {
       try { localStorage.setItem(KEYS.theme, theme); } catch {}
+      window.BilasCloud?.schedulePush?.();
     }
   }
 
@@ -2240,6 +2249,46 @@
   }
 
   function init() {
+    window.BilasSyncBridge = {
+      getLocalSnapshot: () => ({
+        marks: state.marks || {},
+        lastRead: state.lastRead || null,
+        recent: Array.isArray(state.recent) ? state.recent : [],
+        streak: state.streak || { count: 1, lastDate: '', todayDone: 0 },
+        theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'
+      }),
+      applyRemoteSnapshot: (remote) => {
+        if (!remote || typeof remote !== 'object') return;
+        if (remote.marks && typeof remote.marks === 'object') {
+          state.marks = remote.marks;
+          try { localStorage.setItem(KEYS.marks, JSON.stringify(state.marks)); } catch {}
+        }
+        if ('lastRead' in remote) {
+          state.lastRead = remote.lastRead || null;
+          try { localStorage.setItem(KEYS.lastRead, JSON.stringify(state.lastRead)); } catch {}
+        }
+        if (Array.isArray(remote.recent)) {
+          state.recent = remote.recent.slice(0, 8);
+          try { localStorage.setItem(KEYS.recent, JSON.stringify(state.recent)); } catch {}
+        }
+        if (remote.streak && typeof remote.streak === 'object') {
+          state.streak = {
+            count: Number(remote.streak.count) || 1,
+            lastDate: typeof remote.streak.lastDate === 'string' ? remote.streak.lastDate : '',
+            todayDone: Number(remote.streak.todayDone) || 0
+          };
+          try { localStorage.setItem(KEYS.streak, JSON.stringify(state.streak)); } catch {}
+          updateStreakPill();
+        }
+        if (remote.theme === 'dark' || remote.theme === 'light') {
+          applyTheme(remote.theme, false);
+          try { localStorage.setItem(KEYS.theme, remote.theme); } catch {}
+        }
+        render();
+      },
+      toast: showToast
+    };
+
     initTheme();
     hydrateStaticIcons();
     hydrateFromCache();

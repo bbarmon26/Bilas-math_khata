@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Private profile document for an authenticated BILAS ACADEMY learner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name from Google Sign-In.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "description": "User email from Google Sign-In (private to owner).",
+          "maxLength": 320
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "Profile picture URL (https or empty).",
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "User Study Progress",
+      "description": "Private cross-device synced study state (highlights, done/star marks, last read, recent history, streak, and theme) for a single learner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the progress owner.",
+          "maxLength": 128
+        },
+        "marksJson": {
+          "type": "string",
+          "description": "JSON-serialized map of note highlights, done checks, and stars.",
+          "maxLength": 150000
+        },
+        "lastReadJson": {
+          "type": "string",
+          "description": "JSON-serialized last opened note metadata.",
+          "maxLength": 8000
+        },
+        "recentJson": {
+          "type": "string",
+          "description": "JSON-serialized array of up to 8 recent study items.",
+          "maxLength": 40000
+        },
+        "streakCount": {
+          "type": "integer",
+          "description": "Consecutive daily study streak count."
+        },
+        "streakLastDate": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) or empty string.",
+          "maxLength": 20
+        },
+        "streakTodayDone": {
+          "type": "integer",
+          "description": "Number of notes marked completed today."
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred UI theme (light or dark).",
+          "maxLength": 10
+        },
+        "deviceLabel": {
+          "type": "string",
+          "description": "Optional short label for last synced device.",
+          "maxLength": 80
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last sync update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "marksJson",
+        "lastReadJson",
+        "recentJson",
+        "streakCount",
+        "streakLastDate",
+        "streakTodayDone",
+        "theme",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Strictly private user profile accessible only by the authenticated owner."
+    },
+    "/userProgress/{userId}": {
+      "schema": "UserProgress",
+      "description": "Strictly private cross-device synced study progress accessible only by the authenticated owner."
+    }
+  }
+}
