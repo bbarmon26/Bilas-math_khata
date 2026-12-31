@@ -2051,8 +2051,10 @@
 
   function closeFullscreen() {
     document.getElementById('fullscreenViewer')?.classList.remove('active');
-    document.getElementById('fullscreenImg').src = '';
-    document.getElementById('fullscreenFrame').src = '';
+    const img = document.getElementById('fullscreenImg');
+    const frame = document.getElementById('fullscreenFrame');
+    if (img) { img.onerror = null; img.removeAttribute('src'); }
+    if (frame) { frame.src = ''; }
     resetFsZoom();
     document.body.style.overflow = '';
   }

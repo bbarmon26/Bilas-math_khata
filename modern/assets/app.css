@@ -344,6 +344,12 @@ img { display: block; max-width: 100%; }
   color: #fdba74;
 }
 
+.streak-pill svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
 .icon-btn {
   width: 36px;
   height: 36px;
